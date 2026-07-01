@@ -1,0 +1,174 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+
+/** Fixed navbar with a full-screen overlay menu (GSAP open/close). */
+export default function Navigation() {
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLDivElement>(null);
+  const openLabelRef = useRef<HTMLParagraphElement>(null);
+  const closeLabelRef = useRef<HTMLParagraphElement>(null);
+
+  const isOpen = useRef(false);
+  const isAnimating = useRef(false);
+  const scrollY = useRef(0);
+
+  const handleToggle = () => {
+    const navOverlay = overlayRef.current;
+    const toggleBtn = toggleRef.current;
+    const openLabel = openLabelRef.current;
+    const closeLabel = closeLabelRef.current;
+    if (!navOverlay || !toggleBtn || !openLabel || !closeLabel) return;
+
+    const navItems = Array.from(navOverlay.querySelectorAll(".nav-item"));
+    const headers = Array.from(
+      navOverlay.querySelectorAll(".nav-footer-item-header")
+    );
+    const copies = Array.from(
+      navOverlay.querySelectorAll(".nav-footer-item-copy")
+    );
+    const staggerTargets = [...navItems, ...headers, ...copies];
+
+    if (isAnimating.current) {
+      gsap.killTweensOf([navOverlay, openLabel, closeLabel, ...staggerTargets]);
+      isAnimating.current = false;
+    }
+
+    if (!isOpen.current) {
+      isAnimating.current = true;
+      navOverlay.style.pointerEvents = "all";
+      toggleBtn.classList.add("menu-open");
+
+      scrollY.current = window.scrollY;
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollY.current}px`;
+      document.body.style.width = "100%";
+
+      gsap.to(openLabel, { y: "-1rem", duration: 0.3 });
+      gsap.to(closeLabel, { y: "-1rem", duration: 0.3 });
+      gsap.to(navOverlay, {
+        opacity: 1,
+        duration: 0.3,
+        onComplete: () => {
+          isAnimating.current = false;
+        },
+      });
+      gsap.to(staggerTargets, {
+        opacity: 1,
+        y: "0%",
+        duration: 0.75,
+        stagger: 0.075,
+        ease: "power4.out",
+      });
+
+      isOpen.current = true;
+    } else {
+      isAnimating.current = true;
+      navOverlay.style.pointerEvents = "none";
+      toggleBtn.classList.remove("menu-open");
+
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      window.scrollTo(0, scrollY.current);
+
+      gsap.to(openLabel, { y: "0rem", duration: 0.3 });
+      gsap.to(closeLabel, { y: "0rem", duration: 0.3 });
+      gsap.to(navOverlay, {
+        opacity: 0,
+        duration: 0.3,
+        onComplete: () => {
+          gsap.set(staggerTargets, { opacity: 0, y: "100%" });
+          isAnimating.current = false;
+        },
+      });
+
+      isOpen.current = false;
+    }
+  };
+
+  // Restore body scroll lock if the component unmounts while the menu is open.
+  useEffect(() => {
+    return () => {
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+    };
+  }, []);
+
+  return (
+    <>
+      <nav>
+        <div className="logo">
+          <div className="logo-container">
+            <p className="mn">
+              <a href="/">M ✦ I</a>
+            </p>
+          </div>
+        </div>
+        <div className="menu-toggle-btn" ref={toggleRef} onClick={handleToggle}>
+          <div className="menu-toggle-btn-wrapper">
+            <p className="mn open-label" ref={openLabelRef}>
+              Menu
+            </p>
+            <p className="mn close-label" ref={closeLabelRef}>
+              Close
+            </p>
+          </div>
+        </div>
+      </nav>
+
+      <div className="nav-overlay" ref={overlayRef}>
+        <div className="nav-items">
+          <div className="nav-item active">
+            <p>
+              <a href="/">Home</a>
+            </p>
+          </div>
+          <div className="nav-item">
+            <p>
+              <a href="mailto:hello@maitriiinfotech.com">Contact</a>
+            </p>
+          </div>
+        </div>
+        <div className="nav-footer">
+          <div className="nav-footer-item">
+            <div className="nav-footer-item-header">
+              <p className="mn">Find Us</p>
+            </div>
+            <div className="nav-footer-item-copy">
+              <p className="mn">
+                <a href="#" target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </p>
+              <p className="mn">
+                <a href="#" target="_blank" rel="noopener noreferrer">
+                  Github
+                </a>
+              </p>
+            </div>
+          </div>
+          <div className="nav-footer-item">
+            <div className="nav-footer-item-copy">
+              <p className="mn"></p>
+            </div>
+          </div>
+          <div className="nav-footer-item">
+            <div className="nav-footer-item-header">
+              <p className="mn">Get in Touch</p>
+            </div>
+            <div className="nav-footer-item-copy">
+              <p className="mn">
+                <a href="mailto:hello@maitriiinfotech.com">
+                  hello@maitriiinfotech.com
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

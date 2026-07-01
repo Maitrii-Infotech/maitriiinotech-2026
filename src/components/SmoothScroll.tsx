@@ -1,0 +1,65 @@
+"use client";
+
+import { useEffect } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+/**
+ * Lenis smooth scroll driven by GSAP's ticker, wired into ScrollTrigger.
+ * Rendered once in the root layout.
+ */
+export default function SmoothScroll() {
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const settings = (isMobile: boolean) => ({
+      duration: isMobile ? 1 : 1.2,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: "vertical" as const,
+      gestureOrientation: "vertical" as const,
+      smoothWheel: true,
+      syncTouch: true,
+      touchMultiplier: isMobile ? 1.5 : 2,
+      wheelMultiplier: 1,
+      lerp: isMobile ? 0.05 : 0.1,
+      infinite: false,
+    });
+
+    let isMobile = window.innerWidth <= 900;
+    let lenis = new Lenis(settings(isMobile));
+
+    const onScroll = () => ScrollTrigger.update();
+    lenis.on("scroll", onScroll);
+
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    const handleResize = () => {
+      const wasMobile = isMobile;
+      isMobile = window.innerWidth <= 900;
+      if (wasMobile !== isMobile) {
+        lenis.destroy();
+        lenis = new Lenis(settings(isMobile));
+        lenis.on("scroll", onScroll);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+
+    // Recalculate trigger positions once fonts/images have settled.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    const refreshTimer = window.setTimeout(refresh, 500);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("load", refresh);
+      window.clearTimeout(refreshTimer);
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+    };
+  }, []);
+
+  return null;
+}

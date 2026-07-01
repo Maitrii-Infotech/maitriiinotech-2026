@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+const SERVICES = [
+  { id: "service-card-1", title: "Frontend Development", img: 1 },
+  { id: "service-card-2", title: "Backend Development", img: 2 },
+  { id: "service-card-3", title: "UI/UX Design", img: 3 },
+  { id: "service-card-4", title: "Web Applications", img: 4 },
+];
+
+/** Services header + stacked, pinned service cards (desktop only). */
+export default function Services() {
+  const servicesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const root = servicesRef.current;
+    if (!root) return;
+
+    let instances: ScrollTrigger[] = [];
+
+    const initAnimations = () => {
+      instances.forEach((i) => i.kill());
+      instances = [];
+
+      if (window.innerWidth <= 1000) return;
+
+      const cards = gsap.utils.toArray<HTMLElement>(
+        root.querySelectorAll(".service-card")
+      );
+
+      cards.forEach((card, index) => {
+        const isLast = index === cards.length - 1;
+        if (isLast) return;
+
+        const inner = card.querySelector(".service-card-inner");
+        if (!inner) return;
+
+        const pin = ScrollTrigger.create({
+          trigger: card,
+          start: "top 45%",
+          endTrigger: ".contact-cta",
+          end: "top 90%",
+          pin: true,
+          pinSpacing: false,
+        });
+        instances.push(pin);
+
+        const tween = gsap.to(inner, {
+          y: `-${(cards.length - index) * 14}vh`,
+          ease: "none",
+          scrollTrigger: {
+            trigger: card,
+            start: "top 45%",
+            endTrigger: ".contact-cta",
+            end: "top 90%",
+            scrub: true,
+          },
+        });
+        if (tween.scrollTrigger) instances.push(tween.scrollTrigger);
+      });
+    };
+
+    initAnimations();
+    window.addEventListener("resize", initAnimations);
+
+    return () => {
+      window.removeEventListener("resize", initAnimations);
+      instances.forEach((i) => i.kill());
+    };
+  }, []);
+
+  return (
+    <>
+      <section className="services-header">
+        <div className="services-header-content">
+          <div className="services-profile-icon">
+            <img
+              src="/images/services-header/portrait.jpeg"
+              alt="Maitrii Infotech"
+            />
+          </div>
+          <p>Your Vision. Our Expertise.</p>
+          <div className="services-header-title">
+            <h1>Full-stack development</h1>
+            <h1>&amp; Design Solutions</h1>
+          </div>
+          <div className="services-header-arrow-icon">
+            <h1>&#8595;</h1>
+          </div>
+        </div>
+      </section>
+
+      <div className="services" ref={servicesRef}>
+        {SERVICES.map((s) => (
+          <div className="service-card" id={s.id} key={s.id}>
+            <div className="service-card-inner">
+              <div className="service-card-content">
+                <h1>{s.title}</h1>
+              </div>
+              <div className="service-card-img">
+                <img src={`/images/services/service-${s.img}.jpg`} alt={s.title} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+}
