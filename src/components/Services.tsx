@@ -78,12 +78,7 @@ export default function Services() {
     <>
       <section className="services-header">
         <div className="services-header-content">
-          <div className="services-profile-icon">
-            <img
-              src="/images/services-header/portrait.jpeg"
-              alt="Maitrii Infotech"
-            />
-          </div>
+         
           <p>Your Vision. Our Expertise.</p>
           <div className="services-header-title">
             <h1>Full-stack development</h1>
