@@ -51,10 +51,10 @@ export default function Hero() {
       <section className="hero">
         <div className="hero-header-wrapper">
           <div className="hero-header hero-header-1">
-            <h1>Maitrii</h1>
+            <h1 className="text-maitrii-red">Maitrii</h1>
           </div>
           <div className="hero-header hero-header-2">
-            <h1>Infotech</h1>
+            <h1 className="text-maitrii-navy">Infotech</h1>
           </div>
         </div>
         <div className="hero-footer">

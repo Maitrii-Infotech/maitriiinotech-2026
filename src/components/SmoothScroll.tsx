@@ -1,16 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+// Routes that hijack native wheel/touch scroll themselves (e.g. the 3D blob
+// scene) — Lenis would fight them for control of the scroll, so skip it here.
+const NO_LENIS_ROUTES = ["/do-i-need-ai"];
 
 /**
  * Lenis smooth scroll driven by GSAP's ticker, wired into ScrollTrigger.
  * Rendered once in the root layout.
  */
 export default function SmoothScroll() {
+  const pathname = usePathname();
+  const disabled = NO_LENIS_ROUTES.includes(pathname);
+
   useEffect(() => {
+    if (disabled) return;
+
     gsap.registerPlugin(ScrollTrigger);
 
     const settings = (isMobile: boolean) => ({
@@ -59,7 +69,7 @@ export default function SmoothScroll() {
       gsap.ticker.remove(raf);
       lenis.destroy();
     };
-  }, []);
+  }, [disabled]);
 
   return null;
 }

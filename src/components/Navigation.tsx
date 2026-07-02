@@ -1,11 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { LOGO } from "@/data/media";
 
+const NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "Do I Need AI", href: "/do-i-need-ai" },
+  { label: "Contact", href: "/contact" },
+];
+
 /** Fixed navbar with a full-screen overlay menu (GSAP open/close). */
 export default function Navigation() {
+  const pathname = usePathname();
   const overlayRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLDivElement>(null);
   const openLabelRef = useRef<HTMLParagraphElement>(null);
@@ -120,16 +129,16 @@ export default function Navigation() {
 
       <div className="nav-overlay" ref={overlayRef}>
         <div className="nav-items">
-          <div className="nav-item active">
-            <p>
-              <a href="/">Home</a>
-            </p>
-          </div>
-          <div className="nav-item">
-            <p>
-              <a href="mailto:hello@maitriiinfotech.com">Contact</a>
-            </p>
-          </div>
+          {NAV_ITEMS.map((item) => (
+            <div
+              className={`nav-item${pathname === item.href ? " active" : ""}`}
+              key={item.href}
+            >
+              <p>
+                <Link href={item.href}>{item.label}</Link>
+              </p>
+            </div>
+          ))}
         </div>
         <div className="nav-footer">
           <div className="nav-footer-item">

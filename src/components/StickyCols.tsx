@@ -1,0 +1,195 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+
+const IMG1 = "/stickycols/cap1-square.jpg";
+const IMG2 = "/stickycols/cap2-square.jpg";
+
+/** Pinned sticky-columns project showcase (ported from the capsule reference). */
+export default function StickyCols() {
+  const [reveal, setReveal] = useState(false);
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+    const root = rootRef.current;
+    if (!root) return;
+
+    // Split the col-3 text into lines, each auto-wrapped in an overflow-clip mask.
+    const splits: SplitText[] = [];
+    const wrapper1Lines: Element[] = [];
+    const wrapper2Lines: Element[] = [];
+    const textElements = root.querySelectorAll<HTMLElement>(".col-3 h1, .col-3 p");
+    textElements.forEach((element) => {
+      const split = new SplitText(element, {
+        type: "lines",
+        mask: "lines",
+        linesClass: "line",
+      });
+      splits.push(split);
+      const target = element.closest(".col-content-wrapper-2")
+        ? wrapper2Lines
+        : wrapper1Lines;
+      target.push(...split.lines);
+    });
+
+    ScrollTrigger.refresh();
+
+    gsap.set(wrapper1Lines, { yPercent: 0 });
+    gsap.set(wrapper2Lines, { yPercent: -125 });
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".sticky-cols",
+        start: "top 20%",
+        end: "+=90%",
+        pin: true,
+        scrub: 1,
+      },
+    });
+
+    tl.add(() => setReveal(false));
+    // Phase 1: reveal col-2, hide col-1
+    tl.to(".col-1", { opacity: 0, scale: 0.8, duration: 0.8 })
+      .to(".col-2", { x: "0%", duration: 0.8 }, "<")
+      .to(".col-3", { y: "0%", duration: 0.8 }, "<")
+      .to(".col-img-1 img", { scale: 1, duration: 0.8 }, "<")
+      .to(
+        ".col-img-2",
+        {
+          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+          duration: 0.8,
+        },
+        "<"
+      )
+      .to(".col-img-2 img", { scale: 1.6, duration: 0.8 }, "<");
+
+    tl.add(() => setReveal(false));
+    tl.add(() => setReveal(true));
+    // Phase 2: switch col-2 -> col-3 content
+    tl.to(".col-2", { opacity: 0, scale: 0.8, duration: 0.8 }).to(
+      wrapper1Lines,
+      { yPercent: -125, duration: 0.8 },
+      "<"
+    );
+    tl.to(".col-3", { x: "0%", duration: 0.8 }, "-=0.8")
+      .to(".col-4", { y: "0%", duration: 0.8 }, "<")
+      .to(wrapper2Lines, { yPercent: 0, delay: 0.4, duration: 0.8 }, "<");
+
+    return () => {
+      tl.scrollTrigger?.kill();
+      tl.kill();
+      splits.forEach((s) => s.revert());
+    };
+  }, []);
+
+  return (
+    <section
+      className="sticky-cols w-screen h-dvh overflow-hidden bg-maitrii-navy lg:mb-20"
+      ref={rootRef}
+    >
+      <div className="sticky-cols-wrapper relative w-full h-screen">
+        <div className="col col-1">
+          <div className="col-content">
+            <div className="col-content-wrapper">
+              <h1 className="text-2xl font-bold leading-none">
+                Enjoy the view
+                <br />
+                through—the wide
+                <br />
+                panoramic glass
+                <br />
+                window
+              </h1>
+              <div className="col-content-para flex items-center gap-4 justify-between">
+                <div className="flex items-center gap-0 justify-center">
+                  <h3 className="border px-3 py-1 rounded-full text-maitrii-red">1</h3>
+                  <h3 className="border px-3 py-1 rounded-full text-white/30">3</h3>
+                </div>
+                <p className={`text-[12px] font-medium ${!reveal ? "mr-6" : "mr-0"}`}>
+                  Get closer to the desert nature than ever before
+                  <br />
+                  and admire this unique, breathtaking landscape.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="col col-2">
+          <div className="col-img col-img-1">
+            <div className="col-img-wrapper">
+              <img src={IMG1} alt="project" />
+            </div>
+          </div>
+          <div className="col col-img-2 p-2">
+            <div className="col-img-wrapper">
+              <img src={IMG2} alt="project" />
+            </div>
+          </div>
+        </div>
+
+        <div className="col col-3">
+          <div className="col-content-wrapper">
+            <h1 className="text-2xl font-bold leading-none">
+              Enjoy the view
+              <br />
+              through—the wide
+              <br />
+              panoramic glass
+              <br />
+              window
+            </h1>
+            <div
+              className={`col-content-para flex items-center gap-4 justify-between ${
+                reveal ? "ml-0" : "ml-6"
+              }`}
+            >
+              <div className="flex items-center gap-0 justify-center">
+                <h3 className="border px-3 py-1 rounded-full text-maitrii-red">
+                  {reveal ? "3" : "2"}
+                </h3>
+                <h3 className="border px-3 py-1 rounded-full text-white/30">3</h3>
+              </div>
+              <p className="text-[12px] font-medium">
+                Get closer to the desert nature than ever before
+                <br />
+                and admire this unique, breathtaking landscape.
+              </p>
+            </div>
+          </div>
+          <div className="col-content-wrapper-2">
+            <h1 className="text-2xl font-bold leading-none">
+              Enjoy the view
+              <br />
+              through—the wide
+              <br />
+              panoramic glass
+              <br />
+              window
+            </h1>
+            <div className="col-content-para flex items-center gap-4 justify-between">
+              <div className="flex items-center gap-0 justify-center"></div>
+              <p className={`text-[12px] font-medium ${!reveal ? "mr-0" : "mr-6"}`}>
+                Get closer to the desert nature than ever before
+                <br />
+                and admire this unique, breathtaking landscape.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="col col-4">
+          <div className="col-img col-img-1">
+            <div className="col-img-wrapper">
+              <img src={IMG1} alt="project" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

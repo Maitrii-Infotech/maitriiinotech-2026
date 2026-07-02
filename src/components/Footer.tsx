@@ -3,6 +3,46 @@
 import { useEffect, useRef } from "react";
 import { PROJECT_IMAGES } from "@/data/media";
 
+const CONTACT_ITEMS = [
+  {
+    label: "utkarsh@maitriiinfotech.com",
+    href: "mailto:utkarsh@maitriiinfotech.com",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m4 7 8 6 8-6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "+91 77920 77777",
+    href: "tel:+917792077777",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path
+          d="M6.5 3h2l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L16 13l4 1.5v2c0 1.1-.9 2-2 2C10.6 18.5 5.5 13.4 5.5 7c0-.1 0-.2 0-2 0-1.1.9-2 1-2Z"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  {
+    label: "11/70 Madhyam Marg, Mansarovar, Jaipur - 302020",
+    href: undefined,
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path
+          d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21Z"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="12" cy="9.5" r="2.25" />
+      </svg>
+    ),
+  },
+];
+
 const config = {
   gravity: 0.25,
   friction: 0.99,
@@ -135,9 +175,72 @@ export default function Footer() {
         <div className="footer-header">
           <h1>Maitrii Infotech</h1>
         </div>
+
+        <div className="footer-contact">
+          <p className="footer-contact-line">
+            Feel free to reach out for any kind of query, we are available for
+            you
+          </p>
+          <div className="footer-contact-items">
+            {CONTACT_ITEMS.map((item) =>
+              item.href ? (
+                <a key={item.label} className="footer-contact-item" href={item.href}>
+                  <span className="footer-contact-icon">{item.icon}</span>
+                  <span className="mn footer-contact-label">{item.label}</span>
+                </a>
+              ) : (
+                <div key={item.label} className="footer-contact-item">
+                  <span className="footer-contact-icon">{item.icon}</span>
+                  <span className="mn footer-contact-label">{item.label}</span>
+                </div>
+              )
+            )}
+          </div>
+        </div>
+
+        <div className="footer-row">
+          <div className="footer-col">
+            <p>Explore</p>
+            <p>
+              <a href="#">Home</a>
+            </p>
+            <p>
+              <a href="#">Contact</a>
+            </p>
+          </div>
+          <div className="footer-col">
+            <p>Company</p>
+            <p>
+              <a href="#">About</a>
+            </p>
+            <p>
+              <a href="#">Services</a>
+            </p>
+          </div>
+          <div className="footer-col">
+            <p>Connect</p>
+            <p>
+              <a href="#">LinkedIn</a>
+            </p>
+            <p>
+              <a href="#">Github</a>
+            </p>
+            <p>
+              <a href="#">Twitter</a>
+            </p>
+          </div>
+          <div className="footer-col">
+            <p>Resources</p>
+            <p>
+              <a href="#">Blog</a>
+            </p>
+            <p>
+              <a href="#">Careers</a>
+            </p>
+          </div>
+        </div>
         <div className="copyright-info">
           <p className="mn">© - Maitrii Infotech // 2026</p>
-          <p className="mn"></p>
         </div>
         <div className="explosion-container" ref={explosionRef}></div>
       </div>
