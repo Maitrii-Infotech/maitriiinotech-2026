@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PROJECT_IMAGES } from "@/data/media";
 
 /** Hero title + the scroll-driven rising/scaling image that cycles work items. */
 export default function Hero() {
@@ -18,11 +19,11 @@ export default function Hero() {
     const img = imgRef.current;
     if (!holder || !wrap || !img) return;
 
-    let index = 1;
-    const total = 10;
+    let index = 0;
+    const total = PROJECT_IMAGES.length;
     const cycle = window.setInterval(() => {
-      index = index >= total ? 1 : index + 1;
-      img.src = `/images/work-items/work-item-${index}.jpg`;
+      index = (index + 1) % total;
+      img.src = PROJECT_IMAGES[index];
     }, 250);
 
     const st = ScrollTrigger.create({
@@ -73,7 +74,7 @@ export default function Hero() {
 
       <section className="hero-img-holder" ref={holderRef}>
         <div className="hero-img" ref={imgWrapRef}>
-          <img ref={imgRef} src="/images/work-items/work-item-1.jpg" alt="" />
+          <img ref={imgRef} src={PROJECT_IMAGES[0]} alt="" />
         </div>
       </section>
     </>

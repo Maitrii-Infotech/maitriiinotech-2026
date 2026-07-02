@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { PROJECT_IMAGES } from "@/data/media";
 
 const config = {
   gravity: 0.25,
@@ -11,10 +12,7 @@ const config = {
   rotationSpeed: 10,
 };
 
-const IMAGE_PATHS = Array.from(
-  { length: 10 },
-  (_, i) => `/images/work-items/work-item-${i + 1}.jpg`
-);
+const IMAGE_PATHS = PROJECT_IMAGES;
 
 class Particle {
   el: HTMLElement;
@@ -136,66 +134,6 @@ export default function Footer() {
         </div>
         <div className="footer-header">
           <h1>Maitrii Infotech</h1>
-        </div>
-        <div className="footer-row">
-          <div className="footer-col">
-            <p>Explore</p>
-            <p>
-              <a href="/">Home</a>
-            </p>
-            <p>
-              <a href="mailto:hello@maitriiinfotech.com">Contact</a>
-            </p>
-          </div>
-          <div className="footer-col">
-            <p>Creative Hub</p>
-            <p>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                View Portfolio
-              </a>
-            </p>
-            <p>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                View Blog
-              </a>
-            </p>
-          </div>
-          <div className="footer-col">
-            <p>Connect</p>
-            <p>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            </p>
-            <p>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                Github
-              </a>
-            </p>
-            <p>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                Twitter
-              </a>
-            </p>
-          </div>
-          <div className="footer-col">
-            <p>Extras</p>
-            <p>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                Design Archive
-              </a>
-            </p>
-            <p>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                References
-              </a>
-            </p>
-            <p>
-              <a href="#" target="_blank" rel="noopener noreferrer">
-                Animation Refs
-              </a>
-            </p>
-          </div>
         </div>
         <div className="copyright-info">
           <p className="mn">© - Maitrii Infotech // 2026</p>

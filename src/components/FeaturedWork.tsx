@@ -3,13 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-const PROJECTS = [
-  { title: "Triad Portfolio", img: 1 },
-  { title: "Pinnacle Urja", img: 2 },
-  { title: "Ocean Education", img: 4 },
-  { title: "Sign2Text", img: 5 },
-];
+import { PROJECT_IMAGES, FEATURED_PROJECTS } from "@/data/media";
 
 const POS_SMALL = [
   { y: 100, x: 1000 },
@@ -136,9 +130,9 @@ export default function FeaturedWork() {
   return (
     <section className="featured-work" ref={sectionRef} id="work">
       <div className="featured-images" ref={imagesRef}>
-        {Array.from({ length: 10 }, (_, i) => (
+        {PROJECT_IMAGES.map((src, i) => (
           <div key={i} className={`featured-img-card featured-img-card-${i + 1}`}>
-            <img src={`/images/work-items/work-item-${i + 1}.jpg`} alt="" />
+            <img src={src} alt="" />
           </div>
         ))}
       </div>
@@ -147,10 +141,10 @@ export default function FeaturedWork() {
         <div className="featured-title-wrapper">
           <h1 className="featured-title">Featured Projects</h1>
         </div>
-        {PROJECTS.map((p) => (
+        {FEATURED_PROJECTS.map((p) => (
           <div className="featured-title-wrapper" key={p.title}>
             <div className="featured-title-img">
-              <img src={`/images/work-items/work-item-${p.img}.jpg`} alt="" />
+              <img src={p.img} alt="" />
             </div>
             <h1 className="featured-title">{p.title}</h1>
           </div>

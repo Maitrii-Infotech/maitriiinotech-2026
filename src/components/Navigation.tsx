@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { LOGO } from "@/data/media";
 
 /** Fixed navbar with a full-screen overlay menu (GSAP open/close). */
 export default function Navigation() {
@@ -101,11 +102,9 @@ export default function Navigation() {
     <>
       <nav>
         <div className="logo">
-          <div className="logo-container">
-            <p className="mn">
-              <a href="/">M ✦ I</a>
-            </p>
-          </div>
+          <a href="/" aria-label="Maitrii Infotech home">
+            <img src={LOGO} alt="Maitrii Infotech" />
+          </a>
         </div>
         <div className="menu-toggle-btn" ref={toggleRef} onClick={handleToggle}>
           <div className="menu-toggle-btn-wrapper">

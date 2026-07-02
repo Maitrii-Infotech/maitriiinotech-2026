@@ -136,13 +136,22 @@
   }
 
   nav .logo {
-    padding: 0.5em 0.65em;
-    background-color: var(--fg);
+    padding: 0;
+    background-color: transparent;
+    display: flex;
+    align-items: center;
   }
 
   nav .logo a {
-    color: var(--bg);
+    display: flex;
+    align-items: center;
     user-select: none;
+  }
+
+  nav .logo img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
   }
 
   nav .menu-toggle-btn {
