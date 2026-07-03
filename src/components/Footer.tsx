@@ -242,7 +242,7 @@ export default function Footer() {
               <a href="#">Blog</a>
             </p>
             <p>
-              <a href="#">Careers</a>
+              <Link href="/careers">Careers</Link>
             </p>
           </div>
         </div>

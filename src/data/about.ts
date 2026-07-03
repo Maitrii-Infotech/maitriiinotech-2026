@@ -1,0 +1,64 @@
+// Real content ported from maitriiinfotech.com/about.
+import { Target, Eye, Lightbulb, Award, Users, Heart } from "lucide-react";
+
+export const MISSION_VISION = [
+  {
+    icon: Target,
+    title: "Our Mission",
+    body: "At Maitrii, we focus to integrate AI technology accessible to businesses of all sizes, providing them with the tools to overcome challenges, unlock new potentials, and create a positive impact on their industries.",
+  },
+  {
+    icon: Eye,
+    title: "Our Vision",
+    body: "Our aim is to lead the way in developing transformative AI solutions that improve business efficiency, foster innovation, and drive sustainable growth in industries across the globe.",
+  },
+];
+
+export const ABOUT_STATS = [
+  { value: 10, suffix: "+", label: "Years IT Experience" },
+  { value: 50, suffix: "+", label: "Projects Delivered" },
+  { value: 20, suffix: "+", label: "Happy Clients" },
+  { value: 1200, suffix: "+", label: "Students Trained" },
+];
+
+export const ABOUT_VALUES = [
+  {
+    icon: Lightbulb,
+    title: "Innovation",
+    description: "Constantly pushing boundaries to deliver cutting-edge solutions.",
+  },
+  {
+    icon: Award,
+    title: "Excellence",
+    description: "Committed to the highest standards of quality in everything we do.",
+  },
+  {
+    icon: Users,
+    title: "Collaboration",
+    description: "Working together with clients as true partners in success.",
+  },
+  {
+    icon: Heart,
+    title: "Integrity",
+    description: "Building trust through transparency and ethical practices.",
+  },
+];
+
+export const LEADERSHIP_TEAM = [
+  {
+    name: "Kanishk Goyal",
+    role: "Director",
+    bio: "Building great products goes beyond writing code — it's about merging innovation with business vision. True success comes when technology partners and clients collaborate toward a shared, scalable goal.",
+    image: "/maitriiinfotechmedia/team/kanishk-goyal.jpg",
+    linkedin: "#",
+    email: "info@maitriiinfotech.com",
+  },
+  {
+    name: "Utkarsh Goyal",
+    role: "Director",
+    bio: "Technology has immense potential to uplift human capabilities. What truly matters is how we identify the right problems to solve and apply tech with clarity and purpose.",
+    image: "/maitriiinfotechmedia/team/utkarsh-goyal.png",
+    linkedin: "#",
+    email: "utkarsh@maitriiinfotech.com",
+  },
+];
