@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# reference-only clones, not part of the shipped app
+/temp_calsul
+/maitriiinfotech-main

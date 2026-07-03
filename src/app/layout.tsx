@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import PageTransition from "@/components/PageTransition";
 import SmoothScroll from "@/components/SmoothScroll";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Maitrii Infotech | Portfolio",
@@ -20,7 +22,9 @@ export default function RootLayout({
       <body>
         <PageTransition />
         <SmoothScroll />
+        <Navigation />
         {children}
+        <Footer />
       </body>
     </html>
   );

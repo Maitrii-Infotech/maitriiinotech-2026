@@ -43,7 +43,7 @@ export default function Services() {
         const pin = ScrollTrigger.create({
           trigger: card,
           start: "top 45%",
-          endTrigger: ".contact-cta",
+          endTrigger: ".testimonials",
           end: "top 90%",
           pin: true,
           pinSpacing: false,
@@ -56,7 +56,7 @@ export default function Services() {
           scrollTrigger: {
             trigger: card,
             start: "top 45%",
-            endTrigger: ".contact-cta",
+            endTrigger: ".testimonials",
             end: "top 90%",
             scrub: true,
           },
