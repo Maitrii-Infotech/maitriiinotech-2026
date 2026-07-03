@@ -26,17 +26,17 @@ export default function ContactHero() {
         style={{ animationDelay: "1s" }}
       />
 
-      <div className="relative z-10 max-w-3xl mx-auto px-6 animate-fade-up">
+      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center animate-fade-up">
         <span className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 mb-8">
           <span className="w-2 h-2 bg-maitrii-red rounded-full animate-pulse" />
           <span className="mn text-white/90">Contact Us</span>
         </span>
 
-        <h1 className="text-4xl md:text-5xl lg:text-6xl text-bg mb-6">
+        <h1 className="font-rader text-4xl md:text-5xl lg:text-6xl text-bg mb-6">
           Let&apos;s Start a Conversation
         </h1>
 
-        <p className="text-lg md:text-xl text-bg/80 max-w-2xl">
+        <p className="font-narrow text-lg md:text-xl text-bg/80 max-w-2xl mx-auto">
           Have a project in mind or want to learn more about our services?
           We&apos;d love to hear from you. Get in touch with our team.
         </p>

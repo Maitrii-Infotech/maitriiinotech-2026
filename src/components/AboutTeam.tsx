@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Mail } from "lucide-react";
+import { LEADERSHIP_TEAM } from "@/data/about";
+
+// lucide-react dropped brand/platform icons — inline SVG instead.
+function LinkedinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91V8.48Z" />
+    </svg>
+  );
+}
+
+/** "Meet Our Visionaries" — leadership profile cards, batch stagger reveal. */
+export default function AboutTeam() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const root = rootRef.current;
+    if (!root) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.batch(".abt-team-card", {
+        start: "top 88%",
+        onEnter: (batch) =>
+          gsap.from(batch, {
+            y: 60,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: "power3.out",
+          }),
+        once: true,
+      });
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="abt-team" ref={rootRef}>
+      <div className="abt-section-header">
+        <p className="mn abt-eyebrow">( Leadership )</p>
+        <h2>Meet Our Visionaries</h2>
+        <p className="abt-section-sub">
+          The passionate leaders driving innovation and excellence at Maitrii
+          Infotech
+        </p>
+      </div>
+
+      <div className="abt-team-grid">
+        {LEADERSHIP_TEAM.map((person) => (
+          <div className="abt-team-card" key={person.name}>
+            <div className="abt-team-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={person.image} alt={person.name} loading="lazy" decoding="async" />
+            </div>
+            <h3>{person.name}</h3>
+            <span className="mn abt-team-role">{person.role}</span>
+            <p>{person.bio}</p>
+            <div className="abt-team-social">
+              <a
+                href={person.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${person.name} on LinkedIn`}
+              >
+                <LinkedinIcon />
+              </a>
+              <a href={`mailto:${person.email}`} aria-label={`Email ${person.name}`}>
+                <Mail />
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -43,3 +43,10 @@ next-env.d.ts
 # reference-only clones, not part of the shipped app
 /temp_calsul
 /maitriiinfotech-main
+
+# local-only stock video assets — do not push
+/public/video/
+
+# third-party agent skills (installed locally via `npx skills add`)
+/.agents/
+skills-lock.json

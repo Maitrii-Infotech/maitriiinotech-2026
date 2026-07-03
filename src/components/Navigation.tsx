@@ -8,8 +8,10 @@ import { LOGO } from "@/data/media";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Do I Need AI", href: "/do-i-need-ai" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -142,14 +144,37 @@ export default function Navigation() {
             <img src={LOGO} alt="Maitrii Infotech" />
           </a>
         </div>
-        <div className="menu-toggle-btn" ref={toggleRef} onClick={handleToggle}>
-          <div className="menu-toggle-btn-wrapper">
-            <p className="mn open-label" ref={openLabelRef}>
-              Menu
-            </p>
-            <p className="mn close-label" ref={closeLabelRef}>
-              Close
-            </p>
+
+        <div className="nav-links-desktop">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={pathname === item.href ? "active" : ""}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="nav-right">
+          <Link href="/contact" className="nav-cta mn">
+            Get Started
+          </Link>
+          <div
+            className="menu-toggle-btn"
+            ref={toggleRef}
+            onClick={handleToggle}
+            aria-label="Toggle menu"
+          >
+            <div className="menu-toggle-btn-wrapper">
+              <p className="mn open-label" ref={openLabelRef}>
+                Menu
+              </p>
+              <p className="mn close-label" ref={closeLabelRef}>
+                Close
+              </p>
+            </div>
           </div>
         </div>
       </nav>
