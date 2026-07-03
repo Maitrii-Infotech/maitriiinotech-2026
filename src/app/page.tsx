@@ -14,7 +14,7 @@ export default function Home() {
 
       {/* <AboutHero /> */}
     <WhyChooseUs />
-      <FeaturedWork />
+      {/* <FeaturedWork /> */}
 
       <StickyCols />
 

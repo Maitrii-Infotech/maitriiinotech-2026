@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Routes that hijack native wheel/touch scroll themselves (e.g. the 3D blob
 // scene) — Lenis would fight them for control of the scroll, so skip it here.
-const NO_LENIS_ROUTES = ["/do-i-need-ai"];
+const NO_LENIS_ROUTES = ["/do-i-need-ai", "/portfolio"];
 
 /**
  * Lenis smooth scroll driven by GSAP's ticker, wired into ScrollTrigger.

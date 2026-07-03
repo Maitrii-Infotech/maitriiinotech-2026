@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { PROJECT_IMAGES } from "@/data/media";
 
 const CONTACT_ITEMS = [
@@ -202,10 +203,16 @@ export default function Footer() {
           <div className="footer-col">
             <p>Explore</p>
             <p>
-              <a href="#">Home</a>
+              <Link href="/">Home</Link>
             </p>
             <p>
-              <a href="#">Contact</a>
+              <Link href="/portfolio">Portfolio</Link>
+            </p>
+            <p>
+              <Link href="/do-i-need-ai">Do I Need AI</Link>
+            </p>
+            <p>
+              <Link href="/contact">Contact</Link>
             </p>
           </div>
           <div className="footer-col">

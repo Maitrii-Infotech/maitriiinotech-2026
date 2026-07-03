@@ -1,0 +1,219 @@
+/* Spotlight gallery — ported from gsap-ui.shrid.in (registry CSS was missing,
+   re-authored from the live demo) and themed to the brand palette + fonts. */
+
+.spotlight-gallery {
+  position: relative;
+  width: 100vw;
+  background-color: var(--maitrii-navy);
+}
+
+.spotlight-gallery .intro,
+.spotlight-gallery .outro {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2em;
+  background-color: var(--bg);
+  text-align: center;
+}
+
+.spotlight-gallery .intro h1,
+.spotlight-gallery .outro h1 {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--maitrii-navy);
+}
+
+.spotlight-gallery .spotlight {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--maitrii-navy);
+}
+
+/* intro words that split apart on scroll-in */
+.spotlight-gallery .spotlight-intro-text-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  pointer-events: none;
+}
+
+.spotlight-gallery .spotlight-intro-text p {
+  font-family: "rader", sans-serif;
+  font-style: italic;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 9vw, 8rem);
+  line-height: 0.9;
+  color: var(--bg);
+  white-space: nowrap;
+}
+
+/* full-bleed background image, scaled in via JS — bright, no heavy tint */
+.spotlight-gallery .spotlight-bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  transform-origin: center;
+  will-change: transform;
+  transform: scale(0);
+}
+
+/* navy backdrop scrim — heavier on the left where the titles sit, so text
+   stays readable on any project screenshot without fully hiding it */
+.spotlight-gallery .spotlight-bg-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 20, 40, 0.85) 0%,
+      rgba(11, 20, 40, 0.55) 45%,
+      rgba(11, 20, 40, 0.35) 100%
+    ),
+    linear-gradient(180deg, rgba(11, 20, 40, 0.35) 0%, transparent 30%, transparent 65%, rgba(11, 20, 40, 0.55) 100%);
+}
+
+.spotlight-gallery .spotlight-bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  will-change: transform;
+}
+
+/* "Discover" label — left middle, toggled by JS opacity */
+.spotlight-gallery .spotlight-header {
+  position: absolute;
+  top: 50%;
+  left: 7vw;
+  transform: translateY(-50%);
+  z-index: 10;
+  opacity: 0;
+}
+
+.spotlight-gallery .spotlight-header p {
+  font-family: "supply-mono", monospace;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  color: var(--bg);
+}
+
+/* full-viewport title window; titles start below the fold and are
+   scrolled up through it by JS */
+.spotlight-gallery .spotlight-titles-container {
+  --before-opacity: 0;
+  --after-opacity: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  padding-left: 22vw;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* diagonal accent lines diverging from the "Discover" point,
+   faded in/out via the CSS vars set from JS */
+.spotlight-gallery .spotlight-titles-container::before,
+.spotlight-gallery .spotlight-titles-container::after {
+  content: "";
+  position: absolute;
+  left: 15vw;
+  width: 34vw;
+  height: 1px;
+  background: rgba(237, 241, 232, 0.85);
+  transform-origin: left center;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.spotlight-gallery .spotlight-titles-container::before {
+  top: 43%;
+  transform: rotate(-45deg);
+  opacity: var(--before-opacity);
+}
+
+.spotlight-gallery .spotlight-titles-container::after {
+  top: 57%;
+  transform: rotate(45deg);
+  opacity: var(--after-opacity);
+}
+
+.spotlight-gallery .spotlight-titles {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  will-change: transform;
+  /* start below the viewport so nothing shows before JS drives the scroll */
+  transform: translateY(100vh);
+}
+
+.spotlight-gallery .spotlight-titles h1 {
+  font-family: "rader", sans-serif;
+  font-size: clamp(2.25rem, 4.5vw, 4.25rem);
+  line-height: 1.1;
+  color: rgba(237, 241, 232, 0.38);
+  transition: color 0.4s ease;
+  text-shadow: 0 2px 18px rgba(11, 20, 40, 0.85);
+}
+
+.spotlight-gallery .spotlight-titles h1.active {
+  color: var(--bg);
+  text-shadow: 0 2px 22px rgba(11, 20, 40, 0.95), 0 0 40px rgba(230, 55, 70, 0.35);
+}
+
+/* right-side panel the bezier arc runs through
+   (JS containerWidth = innerWidth * 0.3 → this panel's width).
+   The arc bulges ~250px past the panel's right edge (control point sits
+   +500px right of the start), so inset the panel enough that thumbnails
+   never clip off-screen. */
+.spotlight-gallery .spotlight-images {
+  position: absolute;
+  top: 0;
+  right: max(340px, 18vw);
+  width: 30vw;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.spotlight-gallery .spotlight-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 150px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(11, 20, 40, 0.35);
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.spotlight-gallery .spotlight-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* desktop-only section — hidden entirely on mobile & tablet */
+@media (max-width: 1024px) {
+  .spotlight-gallery {
+    display: none;
+  }
+}

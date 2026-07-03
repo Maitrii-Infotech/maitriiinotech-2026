@@ -8,6 +8,7 @@ import { LOGO } from "@/data/media";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Do I Need AI", href: "/do-i-need-ai" },
   { label: "Contact", href: "/contact" },
 ];
@@ -24,13 +25,7 @@ export default function Navigation() {
   const isAnimating = useRef(false);
   const scrollY = useRef(0);
 
-  const handleToggle = () => {
-    const navOverlay = overlayRef.current;
-    const toggleBtn = toggleRef.current;
-    const openLabel = openLabelRef.current;
-    const closeLabel = closeLabelRef.current;
-    if (!navOverlay || !toggleBtn || !openLabel || !closeLabel) return;
-
+  const getStaggerTargets = (navOverlay: HTMLDivElement) => {
     const navItems = Array.from(navOverlay.querySelectorAll(".nav-item"));
     const headers = Array.from(
       navOverlay.querySelectorAll(".nav-footer-item-header")
@@ -38,63 +33,95 @@ export default function Navigation() {
     const copies = Array.from(
       navOverlay.querySelectorAll(".nav-footer-item-copy")
     );
-    const staggerTargets = [...navItems, ...headers, ...copies];
+    return [...navItems, ...headers, ...copies];
+  };
+
+  const openMenu = () => {
+    const navOverlay = overlayRef.current;
+    const toggleBtn = toggleRef.current;
+    const openLabel = openLabelRef.current;
+    const closeLabel = closeLabelRef.current;
+    if (!navOverlay || !toggleBtn || !openLabel || !closeLabel) return;
+
+    const staggerTargets = getStaggerTargets(navOverlay);
 
     if (isAnimating.current) {
       gsap.killTweensOf([navOverlay, openLabel, closeLabel, ...staggerTargets]);
       isAnimating.current = false;
     }
 
-    if (!isOpen.current) {
-      isAnimating.current = true;
-      navOverlay.style.pointerEvents = "all";
-      toggleBtn.classList.add("menu-open");
+    isAnimating.current = true;
+    navOverlay.style.pointerEvents = "all";
+    toggleBtn.classList.add("menu-open");
 
-      scrollY.current = window.scrollY;
-      document.body.style.position = "fixed";
-      document.body.style.top = `-${scrollY.current}px`;
-      document.body.style.width = "100%";
+    scrollY.current = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${scrollY.current}px`;
+    document.body.style.width = "100%";
 
-      gsap.to(openLabel, { y: "-1rem", duration: 0.3 });
-      gsap.to(closeLabel, { y: "-1rem", duration: 0.3 });
-      gsap.to(navOverlay, {
-        opacity: 1,
-        duration: 0.3,
-        onComplete: () => {
-          isAnimating.current = false;
-        },
-      });
-      gsap.to(staggerTargets, {
-        opacity: 1,
-        y: "0%",
-        duration: 0.75,
-        stagger: 0.075,
-        ease: "power4.out",
-      });
+    gsap.to(openLabel, { y: "-1rem", duration: 0.3 });
+    gsap.to(closeLabel, { y: "-1rem", duration: 0.3 });
+    gsap.to(navOverlay, {
+      opacity: 1,
+      duration: 0.3,
+      onComplete: () => {
+        isAnimating.current = false;
+      },
+    });
+    gsap.to(staggerTargets, {
+      opacity: 1,
+      y: "0%",
+      duration: 0.75,
+      stagger: 0.075,
+      ease: "power4.out",
+    });
 
-      isOpen.current = true;
+    isOpen.current = true;
+  };
+
+  const closeMenu = () => {
+    const navOverlay = overlayRef.current;
+    const toggleBtn = toggleRef.current;
+    const openLabel = openLabelRef.current;
+    const closeLabel = closeLabelRef.current;
+    if (!navOverlay || !toggleBtn || !openLabel || !closeLabel) return;
+    if (!isOpen.current) return;
+
+    const staggerTargets = getStaggerTargets(navOverlay);
+
+    if (isAnimating.current) {
+      gsap.killTweensOf([navOverlay, openLabel, closeLabel, ...staggerTargets]);
+      isAnimating.current = false;
+    }
+
+    isAnimating.current = true;
+    navOverlay.style.pointerEvents = "none";
+    toggleBtn.classList.remove("menu-open");
+
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+    window.scrollTo(0, scrollY.current);
+
+    gsap.to(openLabel, { y: "0rem", duration: 0.3 });
+    gsap.to(closeLabel, { y: "0rem", duration: 0.3 });
+    gsap.to(navOverlay, {
+      opacity: 0,
+      duration: 0.3,
+      onComplete: () => {
+        gsap.set(staggerTargets, { opacity: 0, y: "100%" });
+        isAnimating.current = false;
+      },
+    });
+
+    isOpen.current = false;
+  };
+
+  const handleToggle = () => {
+    if (isOpen.current) {
+      closeMenu();
     } else {
-      isAnimating.current = true;
-      navOverlay.style.pointerEvents = "none";
-      toggleBtn.classList.remove("menu-open");
-
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-      window.scrollTo(0, scrollY.current);
-
-      gsap.to(openLabel, { y: "0rem", duration: 0.3 });
-      gsap.to(closeLabel, { y: "0rem", duration: 0.3 });
-      gsap.to(navOverlay, {
-        opacity: 0,
-        duration: 0.3,
-        onComplete: () => {
-          gsap.set(staggerTargets, { opacity: 0, y: "100%" });
-          isAnimating.current = false;
-        },
-      });
-
-      isOpen.current = false;
+      openMenu();
     }
   };
 
@@ -135,7 +162,9 @@ export default function Navigation() {
               key={item.href}
             >
               <p>
-                <Link href={item.href}>{item.label}</Link>
+                <Link href={item.href} onClick={closeMenu}>
+                  {item.label}
+                </Link>
               </p>
             </div>
           ))}
@@ -156,11 +185,6 @@ export default function Navigation() {
                   Github
                 </a>
               </p>
-            </div>
-          </div>
-          <div className="nav-footer-item">
-            <div className="nav-footer-item-copy">
-              <p className="mn"></p>
             </div>
           </div>
           <div className="nav-footer-item">

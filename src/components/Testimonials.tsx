@@ -8,21 +8,27 @@ import { SplitText } from "gsap/SplitText";
 const TESTIMONIALS = [
   {
     quote:
-      "Maitrii took our scattered idea and shipped a product that feels world-class.",
-    name: "Rohit Sharma",
-    role: "Founder — FundFlick",
+      "Maitrii really listens. They addressed our concerns quickly and provided constant support throughout the project. The result is a seamless system that has made our daily operations much easier.",
+    name: "Dhruv Ajmera",
+    role: "Chief Operation — Banglow 108",
   },
   {
     quote:
-      "They don't just build, they think with you. We scaled from hundreds to thousands without a hiccup.",
-    name: "Ananya Verma",
-    role: "CEO — SkillLink",
+      "The team built an incredible app that identifies plant diseases and analyzes nutrition levels instantly. Their innovative approach and on-time delivery were key to our growth.",
+    name: "Naresh Gupta",
+    role: "Founder — Hydro Farms Technology",
   },
   {
     quote:
-      "The fastest, cleanest delivery we've had. Design reviews felt like watching craftsmen at work.",
-    name: "Karan Mehta",
-    role: "Product Head — AI2Go",
+      "Working with Maitrii has been a great experience. They understood our vision from the start and delivered creative solutions that went well beyond what we expected.",
+    name: "Garvit Kabra",
+    role: "Founder — ANJ Enterprises",
+  },
+  {
+    quote:
+      "They moved our clinic operations online flawlessly. Thanks to their tech expertise, appointment scheduling and patient records are now handled with zero stress.",
+    name: "Dr. Gunjan Mittal",
+    role: "Founder — Mittal Clinic",
   },
 ];
 
@@ -52,10 +58,18 @@ export default function Testimonials() {
       return;
     }
 
+    let cancelled = false;
     const splits: SplitText[] = [];
     const slideLines: Element[][] = [];
+    let ctxRef: gsap.Context | null = null;
 
-    const ctx = gsap.context(() => {
+    // Wait for the rader font so SplitText measures real line breaks, not
+    // fallback-font ones — otherwise the font swap reflows lines after the
+    // yPercent-based hide is already set, leaving stale/misaligned masks
+    // (very visible with long real quotes wrapping into many lines).
+    document.fonts.ready.then(() => {
+      if (cancelled) return;
+      const ctx = gsap.context(() => {
       // Split every quote into lines, each auto-wrapped in an overflow-clip mask.
       slides.forEach((slide) => {
         const quote = slide.querySelector<HTMLElement>(".tst-quote");
@@ -161,9 +175,12 @@ export default function Testimonials() {
         },
       });
     }, root);
+    ctxRef = ctx;
+    });
 
     return () => {
-      ctx.revert();
+      cancelled = true;
+      ctxRef?.revert();
       splits.forEach((s) => s.revert());
     };
   }, []);
