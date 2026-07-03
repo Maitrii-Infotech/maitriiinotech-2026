@@ -3,8 +3,17 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Linkedin, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { LEADERSHIP_TEAM } from "@/data/about";
+
+// lucide-react dropped brand/platform icons — inline SVG instead.
+function LinkedinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91V8.48Z" />
+    </svg>
+  );
+}
 
 /** "Meet Our Visionaries" — leadership profile cards, batch stagger reveal. */
 export default function AboutTeam() {
@@ -63,7 +72,7 @@ export default function AboutTeam() {
                 rel="noopener noreferrer"
                 aria-label={`${person.name} on LinkedIn`}
               >
-                <Linkedin />
+                <LinkedinIcon />
               </a>
               <a href={`mailto:${person.email}`} aria-label={`Email ${person.name}`}>
                 <Mail />

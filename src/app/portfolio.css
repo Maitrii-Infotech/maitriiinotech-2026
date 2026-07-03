@@ -2473,4 +2473,364 @@
       grid-template-columns: 1fr;
     }
   }
+
+  /* ---------- about page ---------- */
+  .abt-eyebrow {
+    color: var(--maitrii-red);
+  }
+
+  .abt-section-header {
+    max-width: 42rem;
+    margin: 0 auto 3.5em auto;
+    text-align: center;
+  }
+
+  .abt-section-header h2 {
+    margin-top: 0.4em;
+  }
+
+  .abt-section-sub {
+    margin-top: 0.75em;
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+
+  /* -- hero -- */
+  .abt-hero {
+    position: relative;
+    width: 100vw;
+    padding: 10em 2em 5em 2em;
+    background-color: var(--bg);
+    overflow: clip;
+  }
+
+  .abt-hero:not(.abt-hero--ready):not(.abt-hero--static)
+    :is(.abt-hero-eyebrow, .abt-hero-sub, .abt-hero-rule) {
+    visibility: hidden;
+  }
+
+  .abt-hero-heading {
+    max-width: 20ch;
+    margin-top: 0.6em;
+    font-size: clamp(2.75rem, 6.5vw, 6rem);
+    line-height: 1.02;
+  }
+
+  .abt-hero-heading .line {
+    display: block;
+  }
+
+  .abt-hero-navy {
+    color: var(--maitrii-navy);
+  }
+
+  .abt-hero-red {
+    color: var(--maitrii-red);
+  }
+
+  .abt-hero-rule {
+    display: block;
+    width: 6rem;
+    height: 2px;
+    margin-top: 1.75em;
+    background-color: var(--maitrii-red);
+  }
+
+  .abt-hero-sub {
+    margin-top: 1.5em;
+    max-width: 34ch;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--fg);
+    opacity: 0.6;
+  }
+
+  /* -- mission & vision -- */
+  .abt-mv {
+    padding: 3em 2em 6em 2em;
+  }
+
+  .abt-mv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2em;
+    max-width: 76rem;
+    margin: 0 auto;
+  }
+
+  .abt-mv-card {
+    padding: 2.75em;
+    background: var(--gradient-navy);
+    color: var(--bg);
+    border-radius: 1.75em;
+  }
+
+  .abt-mv-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2em;
+    height: 3.2em;
+    margin-bottom: 1.25em;
+    border-radius: 1em;
+    background-color: rgba(230, 55, 70, 0.18);
+    border: 1px solid rgba(230, 55, 70, 0.3);
+    color: var(--maitrii-red);
+  }
+
+  .abt-mv-icon svg {
+    width: 1.6em;
+    height: 1.6em;
+  }
+
+  .abt-mv-card h2 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5em;
+  }
+
+  .abt-mv-card p {
+    font-size: 1.05rem;
+    opacity: 0.75;
+  }
+
+  /* -- story + stats -- */
+  .abt-story {
+    padding: 6em 2em;
+  }
+
+  .abt-story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4em;
+    align-items: center;
+    max-width: 76rem;
+    margin: 0 auto;
+  }
+
+  .abt-story-heading {
+    margin-top: 0.4em;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .abt-story-heading .line {
+    display: block;
+  }
+
+  .abt-story-para {
+    margin-top: 1.1em;
+    font-size: 1.1rem;
+    opacity: 0.75;
+  }
+
+  .abt-stats-panel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5em;
+    padding: 2.5em;
+    background-color: var(--bg2);
+    border: 1px solid rgba(11, 20, 40, 0.08);
+    border-radius: 1.75em;
+  }
+
+  .abt-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+  }
+
+  .abt-stat-value {
+    font-family: "rader", sans-serif;
+    font-style: italic;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    color: var(--maitrii-red);
+    line-height: 1;
+  }
+
+  .abt-stat-label {
+    opacity: 0.6;
+  }
+
+  /* -- values -- */
+  .abt-values {
+    padding: 6em 2em;
+  }
+
+  .abt-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5em;
+    max-width: 84rem;
+    margin: 0 auto;
+  }
+
+  .abt-value-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 2em;
+    text-align: center;
+    align-items: center;
+    background-color: var(--bg2);
+    border: 1px solid rgba(11, 20, 40, 0.08);
+    border-radius: 1.5em;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  }
+
+  .abt-value-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(11, 20, 40, 0.1);
+  }
+
+  .abt-value-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2em;
+    height: 3.2em;
+    border-radius: 1em;
+    background-color: rgba(230, 55, 70, 0.1);
+    border: 1px solid rgba(230, 55, 70, 0.2);
+    color: var(--maitrii-red);
+  }
+
+  .abt-value-icon svg {
+    width: 1.6em;
+    height: 1.6em;
+  }
+
+  .abt-value-card h3 {
+    color: var(--maitrii-navy);
+    font-size: 1.3rem;
+  }
+
+  .abt-value-card p {
+    font-size: 0.95rem;
+    opacity: 0.65;
+  }
+
+  /* -- leadership -- */
+  .abt-team {
+    padding: 6em 2em 8em 2em;
+  }
+
+  .abt-team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2em;
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+
+  .abt-team-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3em 2.5em;
+    background-color: var(--bg2);
+    border: 1px solid rgba(11, 20, 40, 0.08);
+    border-radius: 1.75em;
+  }
+
+  .abt-team-photo {
+    width: 8rem;
+    height: 8rem;
+    margin-bottom: 1.25em;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--bg);
+    box-shadow: 0 12px 30px rgba(11, 20, 40, 0.15);
+  }
+
+  .abt-team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .abt-team-card h3 {
+    font-size: 1.4rem;
+    color: var(--maitrii-navy);
+  }
+
+  .abt-team-role {
+    display: block;
+    margin-top: 0.3em;
+    color: var(--maitrii-red);
+  }
+
+  .abt-team-card p {
+    margin-top: 1.1em;
+    font-size: 1rem;
+    opacity: 0.7;
+  }
+
+  .abt-team-social {
+    display: flex;
+    gap: 0.75em;
+    margin-top: 1.5em;
+  }
+
+  .abt-team-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 50%;
+    background-color: var(--bg);
+    color: var(--maitrii-navy);
+    border: 1px solid rgba(11, 20, 40, 0.1);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  }
+
+  .abt-team-social a:hover {
+    background: var(--gradient-coral);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .abt-team-social svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  /* reduced-motion fallback */
+  .abt-hero--static .abt-hero-eyebrow,
+  .abt-hero--static .abt-hero-sub,
+  .abt-hero--static .abt-hero-rule {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 1000px) {
+    .abt-hero {
+      padding: 7.5em 1.25em 3.5em 1.25em;
+    }
+
+    .abt-mv-grid,
+    .abt-story-grid,
+    .abt-team-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .abt-values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .abt-story-grid {
+      gap: 2.5em;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .abt-values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .abt-stats-panel {
+      grid-template-columns: 1fr 1fr;
+      padding: 1.75em;
+    }
+  }
 }

@@ -8,6 +8,7 @@ import { LOGO } from "@/data/media";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Do I Need AI", href: "/do-i-need-ai" },
   { label: "Careers", href: "/careers" },
