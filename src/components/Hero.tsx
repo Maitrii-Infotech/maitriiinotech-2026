@@ -14,12 +14,7 @@ const MARQUEE_ITEMS = [
   "Cloud & DevOps",
 ];
 
-/**
- * Home hero — pure typographic monument on cream.
- * Four colossal staggered lines (navy → red italic), char-cascade reveal,
- * "Business" lands as an outline then ink-fills solid red (signature beat),
- * velocity-reactive coral marquee seam, magnetic CTA. No pin.
- */
+
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
 
@@ -237,25 +232,7 @@ export default function Hero() {
   return (
     <section className="hero" ref={rootRef}>
       <div className="hero-stage">
-        <span className="hero-accent hero-accent--1" aria-hidden>
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0l2.2 8.2L22 10l-7.8 1.8L12 20l-2.2-8.2L2 10l7.8-1.8L12 0z" />
-          </svg>
-        </span>
-        <span className="hero-accent hero-accent--2" aria-hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-            <path
-              d="M2 12l19-9-7 19-3-8-9-2z"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-        <span className="hero-accent hero-accent--3" aria-hidden>
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 0l2.2 8.2L22 10l-7.8 1.8L12 20l-2.2-8.2L2 10l7.8-1.8L12 0z" />
-          </svg>
-        </span>
+       
 
         <h1 className="hero-headline">
           <span className="hero-line hero-line--1">We Manage Your</span>
