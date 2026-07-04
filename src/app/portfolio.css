@@ -169,14 +169,15 @@
   nav .nav-links-desktop {
     display: flex;
     align-items: center;
-    gap: 2em;
+    gap: 1.4em;
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    padding: 0.6em 1.5em;
+    padding: 1em 1.25em;
     background-color: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(12px);
     border-radius: 999px;
+    white-space: nowrap;
   }
 
   nav .nav-links-desktop a {
@@ -186,12 +187,13 @@
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--fg);
-    padding-bottom: 0.2em;
+  
     transition: color 0.25s ease;
   }
 
   nav .nav-links-desktop a::after {
     content: "";
+    
     position: absolute;
     left: 0;
     bottom: 0;
@@ -214,25 +216,83 @@
     transform-origin: left;
   }
 
+  /* 8 links — tighten the pill before the mobile switch so it clears
+     the logo and CTA on mid-size screens */
+  @media (max-width: 1280px) {
+    nav .nav-links-desktop {
+      gap: 1.1em;
+      padding: 0.55em 1.1em;
+    }
+
+    nav .nav-links-desktop a {
+      font-size: 0.72rem;
+    }
+  }
+
   nav .nav-right {
     display: flex;
     align-items: center;
     gap: 1em;
   }
 
+  /* CTA — same coral pill + navy fill-rise + label-roll device as .hero-cta */
   nav .nav-cta {
-    background: var(--gradient-navy);
-    color: #fff;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
     padding: 0.75em 1.5em;
-    border-radius: 999px;
+    background: var(--gradient-coral);
+    color: #fff;
+    font-family: "supply-mono", monospace;
+    font-weight: 500;
     font-size: 0.8rem;
     text-transform: uppercase;
-    transition: transform 0.25s ease, background 0.3s ease;
+    letter-spacing: 0.05em;
+    border-radius: 999px;
+    will-change: transform;
   }
 
-  nav .nav-cta:hover {
-    background: var(--gradient-coral);
-    transform: translateY(-2px);
+  nav .nav-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--maitrii-navy);
+    border-radius: inherit;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  nav .nav-cta:hover::after {
+    transform: scaleY(1);
+  }
+
+  nav .nav-cta-roll {
+    position: relative;
+    z-index: 1;
+    display: block;
+    overflow: hidden;
+  }
+
+  nav .nav-cta-roll > span {
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  nav .nav-cta-roll > span:last-child {
+    position: absolute;
+    inset: 0;
+    transform: translateY(100%);
+  }
+
+  nav .nav-cta:hover .nav-cta-roll > span:first-child {
+    transform: translateY(-100%);
+  }
+
+  nav .nav-cta:hover .nav-cta-roll > span:last-child {
+    transform: translateY(0);
   }
 
   nav .menu-toggle-btn {
@@ -2096,6 +2156,460 @@
   }
 }
 
+/* ---------- services page ---------- */
+@layer components {
+  /* hero: pre-hide animated bits until SplitText initial states are set */
+  .svc-hero:not(.svc-hero--ready)
+    :is(.svc-hero-title, .svc-hero-fade, .svc-hero-cue) {
+    visibility: hidden;
+  }
+
+  .svc-hero-title {
+    line-height: 1.05;
+  }
+
+  /* card-deck stage — navy canvas continues from the hero */
+  .svc-stack-section {
+    position: relative;
+    background: var(--gradient-navy);
+    padding: 6em 2em 8em 2em;
+  }
+
+  .svc-stack {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4em;
+  }
+
+  .svc-panel {
+    position: sticky;
+    top: 5.5em;
+    background-color: var(--bg);
+    border: 1px solid rgba(237, 241, 232, 0.08);
+    border-radius: 2em;
+    padding: 3em;
+    box-shadow: 0 -20px 60px rgba(11, 20, 40, 0.45);
+    will-change: transform;
+  }
+
+  .svc-panel-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 3em;
+    align-items: center;
+  }
+
+  .svc-panel-grid--flip .svc-panel-copy {
+    order: 2;
+  }
+
+  .svc-panel-grid--flip .svc-panel-tile {
+    order: 1;
+  }
+
+  .svc-panel-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25em;
+    align-items: flex-start;
+  }
+
+  .svc-panel-head {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .svc-panel-index {
+    font-size: 1.1rem;
+    color: var(--maitrii-red);
+  }
+
+  .svc-panel-icon {
+    width: 3em;
+    height: 3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.9em;
+    background-color: rgba(230, 55, 70, 0.1);
+    border: 1px solid rgba(230, 55, 70, 0.2);
+    color: var(--maitrii-red);
+  }
+
+  .svc-panel-icon svg {
+    width: 1.5em;
+    height: 1.5em;
+  }
+
+  .svc-panel h2 {
+    font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+    color: var(--maitrii-navy);
+  }
+
+  .svc-panel h2 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .svc-panel h2 a:hover {
+    color: var(--maitrii-red);
+  }
+
+  .svc-panel-desc {
+    font-size: 1.1rem;
+    opacity: 0.7;
+    max-width: 52ch;
+  }
+
+  .svc-features {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6em;
+  }
+
+  .svc-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.7em 0.9em;
+    background-color: rgba(11, 20, 40, 0.04);
+    border: 1px solid rgba(11, 20, 40, 0.08);
+    border-radius: 0.75em;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .svc-feature:hover {
+    background-color: rgba(230, 55, 70, 0.07);
+    transform: translateX(4px);
+  }
+
+  .svc-feature svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    color: var(--maitrii-red);
+  }
+
+  .svc-feature span {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .svc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+  }
+
+  .svc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.4em 0.9em;
+    background-color: var(--bg2);
+    border: 1px solid rgba(11, 20, 40, 0.1);
+    border-radius: 999px;
+    color: var(--maitrii-navy);
+    font-size: 0.7rem;
+  }
+
+  .svc-tag-icon {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+  }
+
+  /* right-hand visual — navy tile with the service icon */
+  .svc-panel-tile {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1.5em;
+    background: var(--gradient-navy);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .svc-panel-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 30% 20%,
+      rgba(230, 55, 70, 0.25) 0%,
+      transparent 60%
+    );
+  }
+
+  .svc-panel-tile svg {
+    position: relative;
+    width: 5.5em;
+    height: 5.5em;
+    color: rgba(237, 241, 232, 0.35);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
+  }
+
+  .svc-panel:hover .svc-panel-tile svg {
+    transform: scale(1.12) rotate(-4deg);
+    color: rgba(237, 241, 232, 0.55);
+  }
+
+  @media (max-width: 1000px) {
+    .svc-stack-section {
+      padding: 4em 1.25em 5em 1.25em;
+    }
+
+    .svc-stack {
+      gap: 2em;
+    }
+
+    /* plain stacked cards on mobile — no deck, no scrub */
+    .svc-panel {
+      position: static;
+      padding: 1.75em;
+      border-radius: 1.25em;
+    }
+
+    .svc-panel-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75em;
+    }
+
+    .svc-panel-grid--flip .svc-panel-copy {
+      order: 1;
+    }
+
+    .svc-panel-grid--flip .svc-panel-tile {
+      order: 2;
+    }
+
+    .svc-features {
+      grid-template-columns: 1fr;
+    }
+
+    .svc-panel-tile {
+      aspect-ratio: 16 / 9;
+    }
+
+    .svc-panel-tile svg {
+      width: 4em;
+      height: 4em;
+    }
+  }
+}
+
+/* ---------- individual service page ---------- */
+@layer components {
+  .svcd-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25em;
+    background: var(--gradient-navy);
+    color: var(--bg);
+    padding: 9em 2em 5em 2em;
+  }
+
+  .svcd-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: "supply-mono", monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--bg) 70%, transparent);
+    transition: color 0.25s ease;
+  }
+
+  .svcd-back:hover {
+    color: var(--bg);
+  }
+
+  .svcd-back svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  .svcd-icon {
+    width: 3.5em;
+    height: 3.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1em;
+    background-color: rgba(230, 55, 70, 0.12);
+    border: 1px solid rgba(230, 55, 70, 0.25);
+    color: var(--maitrii-red);
+  }
+
+  .svcd-icon svg {
+    width: 1.75em;
+    height: 1.75em;
+  }
+
+  .svcd-hero h1 {
+    font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+    max-width: 16ch;
+  }
+
+  .svcd-hero p {
+    font-size: 1.1rem;
+    max-width: 55ch;
+    opacity: 0.75;
+  }
+
+  .svcd-body {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4em 2em;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .svcd-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 3em;
+  }
+
+  .svcd-block-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--maitrii-red);
+    margin-bottom: 1em;
+    display: block;
+  }
+
+  .svcd-feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6em;
+  }
+
+  .svcd-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.7em 0.9em;
+    background-color: rgba(11, 20, 40, 0.04);
+    border: 1px solid rgba(11, 20, 40, 0.08);
+    border-radius: 0.75em;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .svcd-feature svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    color: var(--maitrii-red);
+  }
+
+  .svcd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+  }
+
+  .svcd-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.4em 0.9em;
+    background-color: var(--bg2);
+    border: 1px solid rgba(11, 20, 40, 0.1);
+    border-radius: 999px;
+    color: var(--maitrii-navy);
+    font-size: 0.7rem;
+  }
+
+  .svcd-tag-icon {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+  }
+
+  .svcd-related {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2em 5em 2em;
+  }
+
+  .svcd-related-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--maitrii-red);
+    margin-bottom: 1em;
+    display: block;
+  }
+
+  .svcd-related-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75em;
+  }
+
+  .svcd-related-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    padding: 1em 1.25em;
+    background-color: var(--bg2);
+    border-radius: 1em;
+    color: var(--maitrii-navy);
+    font-weight: 600;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+
+  .svcd-related-item:hover {
+    background-color: color-mix(in srgb, var(--maitrii-red) 12%, var(--bg2));
+    transform: translateX(4px);
+  }
+
+  .svcd-related-item svg {
+    width: 1.2em;
+    height: 1.2em;
+    flex-shrink: 0;
+    color: var(--maitrii-red);
+  }
+
+  @media (max-width: 1000px) {
+    .svcd-hero {
+      padding: 7.5em 1.25em 3.5em 1.25em;
+    }
+
+    .svcd-body {
+      padding: 3em 1.25em;
+    }
+
+    .svcd-grid {
+      grid-template-columns: 1fr;
+      gap: 2em;
+    }
+
+    .svcd-feature-list {
+      grid-template-columns: 1fr;
+    }
+
+    .svcd-related {
+      padding: 0 1.25em 3.5em 1.25em;
+    }
+
+    .svcd-related-list {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
 /* ---------- contact page ---------- */
 @layer components {
   .contact-section {
@@ -2831,6 +3345,424 @@
     .abt-stats-panel {
       grid-template-columns: 1fr 1fr;
       padding: 1.75em;
+    }
+  }
+
+  /* ---------- team page ---------- */
+  .tm-hero {
+    position: relative;
+    width: 100vw;
+    min-height: 100svh;
+    padding: 8em 2em 6em 2em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    background-color: var(--bg);
+    overflow: clip;
+  }
+
+  .tm-hero:not(.tm-hero--ready):not(.tm-hero--static)
+    :is(.tm-small-team .word > span, .tm-results .letter, .tm-subline, .tm-card) {
+    visibility: hidden;
+  }
+
+  .tm-small-team {
+    font-family: "rader", sans-serif;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 5vw, 3.75rem);
+    line-height: 1;
+    color: var(--maitrii-navy);
+  }
+
+  .tm-small-team .word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+  }
+
+  .tm-small-team .word > span {
+    display: inline-block;
+  }
+
+  .tm-results-wrap {
+    position: relative;
+    z-index: 2;
+    cursor: default;
+  }
+
+  .tm-results {
+    display: flex;
+    font-family: "rader", sans-serif;
+    font-style: italic;
+    text-transform: uppercase;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    line-height: 1;
+    color: var(--fg);
+    opacity: 0.3;
+  }
+
+  .tm-results .letter {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* row sits over the lower half of the results text; cards share one
+     bottom baseline (like the reference), so per-card height alone makes
+     the zigzag + center peak — no separate top offsets needed */
+  .tm-cards-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56%;
+    height: 300px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .tm-card {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 138px;
+    height: 225px;
+    margin-left: -69px;
+    border-radius: 1em;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(11, 20, 40, 0.3);
+    pointer-events: auto;
+    will-change: transform;
+  }
+
+  .tm-card svg {
+    width: 2.4rem;
+    height: 2.4rem;
+    opacity: 0.85;
+  }
+
+  .tm-card--navy {
+    background: var(--gradient-navy);
+    color: var(--bg);
+  }
+
+  .tm-card--coral {
+    background: var(--gradient-coral);
+    color: var(--bg);
+  }
+
+  .tm-card--photo {
+    background: var(--maitrii-navy);
+  }
+
+  .tm-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* base fan-out via `left`/`top` (not `transform`) — GSAP owns `transform`
+     for the intro drop/rotation/scale and the scroll fan-out, so
+     positioning here can't use the same property or it'd be overwritten.
+     Tight horizontal overlap + varied vertical offsets = a scattered
+     photo-strip threaded through the headline, not a flat evenly-spaced row. */
+  .tm-card:nth-child(1) {
+    left: calc(50% - 330px);
+    height: 225px;
+  }
+  .tm-card:nth-child(2) {
+    left: calc(50% - 245px);
+    height: 185px;
+  }
+  .tm-card:nth-child(3) {
+    left: calc(50% - 160px);
+    height: 230px;
+  }
+  .tm-card:nth-child(4) {
+    left: calc(50% - 78px);
+    height: 185px;
+  }
+  .tm-card:nth-child(5) {
+    left: 50%;
+    width: 168px;
+    height: 290px;
+    margin-left: -84px;
+  }
+  .tm-card:nth-child(6) {
+    left: calc(50% + 82px);
+    height: 185px;
+  }
+  .tm-card:nth-child(7) {
+    left: calc(50% + 165px);
+    height: 230px;
+  }
+  .tm-card:nth-child(8) {
+    left: calc(50% + 250px);
+    height: 185px;
+  }
+
+  .tm-card:nth-child(1) { z-index: 1; }
+  .tm-card:nth-child(2) { z-index: 2; }
+  .tm-card:nth-child(3) { z-index: 3; }
+  .tm-card:nth-child(4) { z-index: 4; }
+  .tm-card:nth-child(5) { z-index: 5; }
+  .tm-card:nth-child(6) { z-index: 4; }
+  .tm-card:nth-child(7) { z-index: 3; }
+  .tm-card:nth-child(8) { z-index: 2; }
+
+  .tm-subline {
+    position: relative;
+    z-index: 2;
+    margin-top: 3em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+  }
+
+  /* pull the CTA pill up so it visually sits on the center card's bottom
+     edge, matching the reference — margin (not transform) so it doesn't
+     fight the pill's own hover lift transform */
+  @media (min-width: 1001px) {
+    .tm-arrow-pill {
+      margin-top: -56px;
+    }
+  }
+
+  .tm-arrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.75em 1.4em;
+    border-radius: 999px;
+    background-color: var(--maitrii-navy);
+    color: var(--bg);
+    font-family: "supply-mono", monospace;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: transform 0.25s ease, background-color 0.3s ease;
+  }
+
+  .tm-arrow-pill:hover {
+    background-color: var(--maitrii-red);
+    transform: translateY(-2px);
+  }
+
+  .tm-ar {
+    display: inline-flex;
+  }
+
+  .tm-subline-text {
+    font-family: "supply-mono", monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.55;
+  }
+
+  /* -- roster grid -- */
+  .tm-section {
+    padding: 7em 2em;
+    background-color: var(--bg2);
+  }
+
+  .tm-head {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3em;
+    align-items: end;
+    max-width: 76rem;
+    margin: 0 auto 3.5em auto;
+  }
+
+  .tm-head h2 {
+    margin-top: 0.3em;
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  }
+
+  .tm-head h2 em {
+    color: var(--maitrii-red);
+    font-style: italic;
+  }
+
+  .tm-head p {
+    font-size: 1.05rem;
+    opacity: 0.7;
+  }
+
+  .tm-eyebrow {
+    color: var(--maitrii-red);
+  }
+
+  .tm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5em;
+    max-width: 76rem;
+    margin: 0 auto;
+  }
+
+  .tm-tcard {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 1.25em;
+    overflow: hidden;
+    background-color: var(--bg);
+  }
+
+  .tm-tcard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tm-tcard-placeholder-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--maitrii-navy);
+    opacity: 0.2;
+  }
+
+  .tm-tcard-placeholder-icon svg {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .tm-tcard--placeholder {
+    border: 1.5px dashed rgba(11, 20, 40, 0.18);
+  }
+
+  .tm-tcard--placeholder .tm-tmeta {
+    opacity: 0.55;
+  }
+
+  .tm-tmeta {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 1.25em 1em;
+    background: linear-gradient(0deg, rgba(11, 20, 40, 0.85) 0%, transparent 100%);
+    color: var(--bg);
+  }
+
+  .tm-nm {
+    font-family: "rader", sans-serif;
+    font-style: italic;
+    font-size: 1.1rem;
+  }
+
+  .tm-rl {
+    margin-top: 0.2em;
+    font-family: "supply-mono", monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  /* -- stats -- */
+  .tm-stats {
+    padding: 6em 2em 8em 2em;
+  }
+
+  .tm-stats-inner {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 4em 3em;
+    background: var(--gradient-navy);
+    color: var(--bg);
+    border-radius: 2em;
+    text-align: center;
+  }
+
+  .tm-stats-inner h3 {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    margin-bottom: 1.25em;
+  }
+
+  .tm-stats-inner h3 em {
+    color: var(--maitrii-red);
+    font-style: italic;
+  }
+
+  .tm-stat-block {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.3em;
+    width: 33%;
+    vertical-align: top;
+  }
+
+  .tm-num {
+    font-family: "rader", sans-serif;
+    font-style: italic;
+    font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+    color: var(--maitrii-red);
+    line-height: 1;
+  }
+
+  .tm-num small {
+    font-size: 0.4em;
+    margin-left: 0.15em;
+    opacity: 0.8;
+  }
+
+  .tm-lbl {
+    margin-top: 0.4em;
+    font-family: "supply-mono", monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* reduced-motion fallback */
+  .tm-hero--static .tm-small-team .word > span,
+  .tm-hero--static .tm-results .letter,
+  .tm-hero--static .tm-subline {
+    transform: none;
+    opacity: 1;
+  }
+
+  @media (max-width: 1000px) {
+    .tm-hero {
+      padding: 7.5em 1.25em 4em 1.25em;
+      min-height: auto;
+    }
+
+    .tm-cards-row {
+      display: none;
+    }
+
+    .tm-head {
+      grid-template-columns: 1fr;
+      gap: 1.5em;
+    }
+
+    .tm-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tm-stat-block {
+      width: 100%;
+      margin-bottom: 1.5em;
+    }
+
+    .tm-stat-block:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tm-grid {
+      grid-template-columns: 1fr;
     }
   }
 }

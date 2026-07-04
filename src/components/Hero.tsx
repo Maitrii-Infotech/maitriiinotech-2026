@@ -339,8 +339,8 @@ export default function Hero() {
         </p>
         <Link href="/contact" className="hero-cta">
           <span className="hero-cta-roll">
-            <span>Get Started ↗</span>
-            <span aria-hidden>Get Started ↗</span>
+            <span>Free Consult ↗</span>
+            <span aria-hidden>Free Consult ↗</span>
           </span>
         </Link>
       </div>

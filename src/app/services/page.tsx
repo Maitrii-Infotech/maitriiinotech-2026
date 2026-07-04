@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import ServicesHero from "@/components/ServicesHero";
+import ServicesStack from "@/components/ServicesStack";
+import ServicesCTA from "@/components/ServicesCTA";
+
+export const metadata: Metadata = {
+  title: "IT Services | Web, Mobile, AI Development | Maitrii Infotech",
+  description:
+    "Professional IT services including MVP development, business automation, AI & machine learning, web and mobile development, LLM fine-tuning, Shopify, and UI/UX design.",
+};
+
+export default function Services() {
+  return (
+    <div className="page services-page">
+      <ServicesHero />
+      <ServicesStack />
+      <ServicesCTA />
+    </div>
+  );
+}
