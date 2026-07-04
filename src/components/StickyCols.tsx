@@ -101,7 +101,7 @@ export default function StickyCols() {
       className="sticky-cols w-screen lg:h-dvh lg:overflow-hidden bg-maitrii-navy lg:mb-20"
       ref={rootRef}
     >
-      <div className="sticky-cols-wrapper relative w-full h-screen">
+      <div className="sticky-cols-wrapper relative w-full lg:h-screen">
         <div className="col col-1">
           <div className="col-content">
             <div className="col-content-wrapper">
