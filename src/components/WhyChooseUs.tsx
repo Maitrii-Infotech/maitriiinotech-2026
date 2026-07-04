@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
+import FallingHeading from "@/components/FallingHeading";
 
 const REASONS = [
   {
@@ -24,12 +24,12 @@ const REASONS = [
   },
 ];
 
-/** Awwwards-style "Why Choose Us" — sticky heading + scroll-revealed reason rows. */
+/** Awwwards-style "Why Choose Us" — gravity heading + scroll-revealed reason rows. */
 export default function WhyChooseUs() {
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger, SplitText);
+    gsap.registerPlugin(ScrollTrigger);
     const root = rootRef.current;
     if (!root) return;
 
@@ -40,28 +40,7 @@ export default function WhyChooseUs() {
       return;
     }
 
-    const splits: SplitText[] = [];
-
     const ctx = gsap.context(() => {
-      // Heading — line-by-line mask reveal
-      const heading = root.querySelector<HTMLElement>(".why-heading");
-      if (heading) {
-        const split = new SplitText(heading, {
-          type: "lines",
-          mask: "lines",
-          linesClass: "line",
-        });
-        splits.push(split);
-        gsap.set(split.lines, { yPercent: 115 });
-        gsap.to(split.lines, {
-          yPercent: 0,
-          duration: 1,
-          stagger: 0.12,
-          ease: "power4.out",
-          scrollTrigger: { trigger: root, start: "top 65%" },
-        });
-      }
-
       // Reason rows — divider draw + content fade-up
       gsap.utils.toArray<HTMLElement>(".why-row").forEach((row) => {
         const line = row.querySelector(".why-line");
@@ -79,10 +58,7 @@ export default function WhyChooseUs() {
       });
     }, root);
 
-    return () => {
-      ctx.revert();
-      splits.forEach((s) => s.revert());
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -110,7 +86,9 @@ export default function WhyChooseUs() {
               <div className="why-row-inner">
                 <span className="mn why-num">0{i + 1}</span>
                 <div className="why-row-content">
-                  <h3 className="why-row-title">{r.title}</h3>
+                  <FallingHeading cols={4} rows={1} start="top 80%">
+                    <h3 className="why-row-title">{r.title}</h3>
+                  </FallingHeading>
                   <p className="why-row-desc">{r.desc}</p>
                 </div>
                 <span className="why-arrow" aria-hidden>

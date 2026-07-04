@@ -11,3 +11,7 @@ Use ONLY these brand base colors for UI. No other accent colors.
 
 Tailwind: `bg-maitrii-navy`, `text-maitrii-red`, ... plus `bg-gradient-navy` / `bg-gradient-coral`.
 Defined in `src/app/globals.css` (`@theme`) + `src/app/portfolio.css` (`:root`). Full details in AGENTS.md.
+
+# Free Consult CTA (reusable)
+
+The primary "Free Consult" / contact button is ONE component: `src/components/ConsultButton.tsx` (coral pill + navy fill-rise + label-roll + magnetic pull; styled by `.cta-consult*` in `src/app/portfolio.css`). ALWAYS use `<ConsultButton variant="hero" | "nav" />` for a primary consult/contact CTA — never hand-roll `.hero-cta` / `.nav-cta` or copy its markup. Props: `variant`, `label`, `href`. See AGENTS.md rule 6.
