@@ -7,7 +7,7 @@
 
 @layer base {
   :root {
-    --bg: #edf1e8;
+    --bg: #ffffff;
     --bg2: #d7dbd2;
     --fg: #141414;
     --accent1: #ed6a5a;
@@ -33,7 +33,7 @@
   body {
     background-color: var(--bg);
     color: var(--fg);
-    font-family: "formula-narrow", sans-serif;
+    font-family: "Plus Jakarta Sans", "formula-narrow", sans-serif;
     overflow-x: hidden;
   }
 
@@ -51,7 +51,7 @@
   h2,
   h3 {
     text-transform: uppercase;
-    font-family: "rader", sans-serif;
+    font-family: "Outfit", "rader", sans-serif;
     font-style: italic;
     line-height: 0.95;
   }
@@ -75,7 +75,7 @@
 
   p,
   p.ss {
-    font-family: "formula-narrow", sans-serif;
+    font-family: "Plus Jakarta Sans", "formula-narrow", sans-serif;
     font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.125;
@@ -83,7 +83,7 @@
 
   .mn {
     text-transform: uppercase;
-    font-family: "supply-mono", monospace;
+    font-family: "Space Mono", "supply-mono", monospace;
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.125;
@@ -441,7 +441,7 @@
     position: relative;
     width: 100vw;
     min-height: 100svh;
-    padding: 7.5em 2em calc(2em + 2.5rem) 2em;
+    padding: 7.5em 3.5em calc(2em + 2.5rem) 3.5em;
     background-color: var(--bg);
     display: flex;
     flex-direction: column;
@@ -451,7 +451,7 @@
 
   /* pre-hide animated elements until the build has set initial states */
   .hero:not(.hero--ready):not(.hero--static)
-    :is(.hero-headline, .hero-subtext, .hero-cta, .hero-accent, .hero-logo-card, .hero-marquee) {
+    :is(.hero-headline, .hero-subtext, .hero-cta, .hero-accent, .hero-marquee) {
     visibility: hidden;
   }
 
@@ -468,17 +468,24 @@
 
   /* colossal staggered lines — cream statement, red italic answer (on video) */
   .hero-headline {
-    font-family: "rader", sans-serif;
+    font-family: "Outfit", "rader", sans-serif;
     font-weight: 700;
     font-style: normal;
     text-transform: none;
-    line-height: 1.04;
+    line-height: 0.86;
     font-size: clamp(3rem, 7.4vw, 8.25rem);
     color: var(--maitrii-navy);
+    padding-left: 0.5rem;
+    overflow: visible !important;
   }
 
   .hero-line {
     display: block;
+  }
+
+  .hero-line--1 {
+    padding-left: 0.35rem;
+    overflow: visible !important;
   }
 
   .hero-line--2 {
@@ -493,6 +500,14 @@
 
   .hero-line--3 {
     margin-left: 3vw;
+    overflow: visible !important;
+  }
+
+  .hero-line3-inner {
+    position: relative;
+    display: inline-block;
+    padding-right: 0.3em;
+    overflow: visible !important;
   }
 
   .hero-line--4 {
@@ -521,10 +536,10 @@
     color: var(--maitrii-red);
   }
 
-  /* breathing room inside SplitText mask wrappers */
+  /* breathing room inside SplitText wrappers */
   .hero-char {
-    padding-inline: 0.03em;
-    margin-inline: -0.03em;
+    display: inline-block;
+    overflow: visible !important;
   }
 
   /* bottom row — subtext left, CTA right */
@@ -605,20 +620,26 @@
     transform: translateY(0);
   }
 
-  /* "mi." brand card — the reference site's hero image, floating top-right */
+  /* "mi." brand card — enlarged right side card without GSAP */
   .hero-logo-card {
     position: absolute;
-    top: 2%;
+    top: 50%;
     right: 4vw;
-    width: clamp(200px, 21vw, 300px);
-    background: #fff;
+    transform: translateY(-50%);
+    width: clamp(320px, 28vw, 440px);
+    background: #ffffff;
     border: 1px solid color-mix(in srgb, var(--maitrii-navy) 12%, transparent);
-    border-radius: 1.25em;
-    padding: 0.75em;
+    border-radius: 1.5em;
+    padding: 1.5em;
     box-shadow: 0 30px 60px color-mix(in srgb, var(--maitrii-navy) 18%, transparent);
-    opacity: 0;
-    will-change: transform;
+    opacity: 1;
     z-index: 2;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hero-logo-card:hover {
+    transform: translateY(-50%) scale(1.03);
+    box-shadow: 0 35px 60px color-mix(in srgb, var(--maitrii-navy) 22%, transparent);
   }
 
   .hero-logo-card img {
@@ -630,7 +651,7 @@
   }
 
   .hero-logo-card:hover img {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
 
   /* small decorative accents around the headline */
@@ -707,7 +728,6 @@
 
   .hero--static .hero-logo-card {
     opacity: 1;
-    transform: rotate(4deg);
   }
 
   /* ---------- about hero ---------- */
@@ -1081,7 +1101,7 @@
     width: 2.25em;
     height: 2.25em;
     border-radius: 999px;
-    border: 1px solid rgba(237, 241, 232, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     color: var(--maitrii-red);
   }
 
@@ -1571,8 +1591,7 @@
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
     gap: 5em;
-    max-width: 1400px;
-    margin: 0 auto;
+    width: 100%;
   }
 
   .why-left {
@@ -1803,7 +1822,7 @@
   .tst-progress {
     flex: 1;
     height: 2px;
-    background-color: rgba(237, 241, 232, 0.15);
+    background-color: rgba(255, 255, 255, 0.15);
     overflow: hidden;
   }
 
@@ -1818,7 +1837,7 @@
 
   @media (max-width: 1000px) {
     .why-us {
-      padding: 6em 1.5em;
+      padding: 6em 1.25em;
     }
 
     .why-inner {
@@ -2181,18 +2200,31 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 4em;
+    gap: 0;
   }
 
+  /* pinned deck — each card pins in place (GSAP ScrollTrigger pin:true)
+     until the next one arrives, then recedes: scales down, tilts, and
+     dims under a navy scrim (--after-opacity, driven by scroll progress) */
   .svc-panel {
-    position: sticky;
-    top: 5.5em;
+    position: relative;
+    --after-opacity: 0;
     background-color: var(--bg);
-    border: 1px solid rgba(237, 241, 232, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 2em;
     padding: 3em;
     box-shadow: 0 -20px 60px rgba(11, 20, 40, 0.45);
     will-change: transform;
+  }
+
+  .svc-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--gradient-navy);
+    opacity: var(--after-opacity);
+    pointer-events: none;
   }
 
   .svc-panel-grid {
@@ -2353,13 +2385,13 @@
     position: relative;
     width: 5.5em;
     height: 5.5em;
-    color: rgba(237, 241, 232, 0.35);
+    color: rgba(255, 255, 255, 0.35);
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
   }
 
   .svc-panel:hover .svc-panel-tile svg {
     transform: scale(1.12) rotate(-4deg);
-    color: rgba(237, 241, 232, 0.55);
+    color: rgba(255, 255, 255, 0.55);
   }
 
   @media (max-width: 1000px) {
@@ -2371,9 +2403,8 @@
       gap: 2em;
     }
 
-    /* plain stacked cards on mobile — no deck, no scrub */
+    /* plain stacked cards on mobile — no pin, no recede */
     .svc-panel {
-      position: static;
       padding: 1.75em;
       border-radius: 1.25em;
     }
@@ -3009,56 +3040,6 @@
     opacity: 0.7;
   }
 
-  /* -- hero -- */
-  .abt-hero {
-    position: relative;
-    width: 100vw;
-    padding: 10em 2em 5em 2em;
-    background-color: var(--bg);
-    overflow: clip;
-  }
-
-  .abt-hero:not(.abt-hero--ready):not(.abt-hero--static)
-    :is(.abt-hero-eyebrow, .abt-hero-sub, .abt-hero-rule) {
-    visibility: hidden;
-  }
-
-  .abt-hero-heading {
-    max-width: 20ch;
-    margin-top: 0.6em;
-    font-size: clamp(2.75rem, 6.5vw, 6rem);
-    line-height: 1.02;
-  }
-
-  .abt-hero-heading .line {
-    display: block;
-  }
-
-  .abt-hero-navy {
-    color: var(--maitrii-navy);
-  }
-
-  .abt-hero-red {
-    color: var(--maitrii-red);
-  }
-
-  .abt-hero-rule {
-    display: block;
-    width: 6rem;
-    height: 2px;
-    margin-top: 1.75em;
-    background-color: var(--maitrii-red);
-  }
-
-  .abt-hero-sub {
-    margin-top: 1.5em;
-    max-width: 34ch;
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--fg);
-    opacity: 0.6;
-  }
-
   /* -- mission & vision -- */
   .abt-mv {
     padding: 3em 2em 6em 2em;
@@ -3173,6 +3154,7 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5em;
+    align-items: stretch;
     max-width: 84rem;
     margin: 0 auto;
   }
@@ -3181,9 +3163,11 @@
     display: flex;
     flex-direction: column;
     gap: 1em;
-    padding: 2em;
+    padding: 2.25em 1.75em;
     text-align: center;
     align-items: center;
+    justify-content: flex-start;
+    height: 100%;
     background-color: var(--bg2);
     border: 1px solid rgba(11, 20, 40, 0.08);
     border-radius: 1.5em;
@@ -3309,19 +3293,7 @@
     height: 1.1em;
   }
 
-  /* reduced-motion fallback */
-  .abt-hero--static .abt-hero-eyebrow,
-  .abt-hero--static .abt-hero-sub,
-  .abt-hero--static .abt-hero-rule {
-    opacity: 1;
-    transform: none;
-  }
-
   @media (max-width: 1000px) {
-    .abt-hero {
-      padding: 7.5em 1.25em 3.5em 1.25em;
-    }
-
     .abt-mv-grid,
     .abt-story-grid,
     .abt-team-grid {

@@ -9,9 +9,12 @@ import { SERVICES } from "@/data/services";
 import { techIconMap } from "@/components/TechIcons";
 
 /**
- * Services card-deck — each service card sticks below the top of the
- * viewport; the next card slides over it while the covered card recedes
- * (scale + fade scrub). Desktop only; mobile gets a plain reveal stack.
+ * Services card-deck — each card pins (GSAP ScrollTrigger pin:true) until
+ * the next one arrives, then recedes: scales down, tilts, and dims under a
+ * navy scrim. Desktop only; mobile gets a plain reveal stack. Adapted from
+ * gsap-ui.shrid.in's sticky-scroll registry component — the demo's own
+ * Lenis/scrollerProxy setup is dropped since this project already runs a
+ * single global Lenis instance (SmoothScroll.tsx) driving ScrollTrigger.
  */
 export default function ServicesStack() {
   const rootRef = useRef<HTMLElement>(null);
@@ -44,23 +47,35 @@ export default function ServicesStack() {
 
       const mm = gsap.matchMedia();
 
-      // depth scrub — as the next card covers this one, this one recedes
+      // pin + recede — each card pins in place until the next one arrives,
+      // then scales down, tilts, and dims under a navy scrim as it's covered
       mm.add("(min-width: 1001px)", () => {
+        const last = panels[panels.length - 1];
+
         panels.forEach((panel, i) => {
           const next = panels[i + 1];
           if (!next) return;
-          // stay opaque — translucent cards ghost through each other in
-          // deep stacks; scale alone reads as depth
-          gsap.to(panel, {
-            scale: 0.94,
-            yPercent: -1.5,
-            transformOrigin: "center top",
-            ease: "none",
-            scrollTrigger: {
-              trigger: next,
-              start: "top bottom",
-              end: "top 12%",
-              scrub: true,
+
+          ScrollTrigger.create({
+            trigger: panel,
+            start: "top top",
+            endTrigger: last,
+            end: "top top",
+            pin: true,
+            pinSpacing: false,
+          });
+
+          ScrollTrigger.create({
+            trigger: next,
+            start: "top bottom",
+            end: "top top",
+            onUpdate: (self) => {
+              const progress = self.progress;
+              gsap.set(panel, {
+                scale: 1 - progress * 0.25,
+                rotation: (i % 2 === 0 ? 5 : -5) * progress,
+                "--after-opacity": progress * 0.75,
+              } as gsap.TweenVars);
             },
           });
         });

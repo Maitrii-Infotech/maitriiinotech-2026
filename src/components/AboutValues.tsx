@@ -1,38 +1,55 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ABOUT_VALUES } from "@/data/about";
 
-/** "Principles That Guide Us" — 4-card value grid, batch stagger reveal. */
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+/** "Principles That Guide Us" — 4-card value grid, perfectly aligned stagger reveal. */
 export default function AboutValues() {
   const rootRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const root = rootRef.current;
-    if (!root) return;
+  useGSAP(
+    () => {
+      const root = rootRef.current;
+      if (!root) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.batch(".abt-value-card", {
-        start: "top 90%",
-        onEnter: (batch) =>
-          gsap.from(batch, {
-            y: 50,
-            opacity: 0,
-            duration: 0.7,
-            stagger: 0.1,
-            ease: "power3.out",
-          }),
-        once: true,
+      const q = gsap.utils.selector(rootRef);
+      const header = q(".abt-section-header")[0];
+      const cards = q(".abt-value-card");
+
+      gsap.from(header, {
+        y: 30,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: header,
+          start: "top 88%",
+          toggleActions: "play none none none",
+        },
       });
-    }, root);
 
-    return () => ctx.revert();
-  }, []);
+      gsap.from(cards, {
+        y: 45,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".abt-values-grid",
+          start: "top 85%",
+          toggleActions: "play none none none",
+        },
+      });
+    },
+    { scope: rootRef }
+  );
 
   return (
     <section className="abt-values" ref={rootRef}>

@@ -1,134 +1,146 @@
-/* Local font faces — only files that actually exist in /public/fonts.
-   Home page uses: rader (headings), formula-narrow (body), supply-mono (labels). */
+/* Google Fonts (Outfit, Plus Jakarta Sans, Space Mono) served locally */
 
-/* ---- rader ---- */
+/* ---- Outfit (Display & Headings) ---- */
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/google/outfit/outfit_400_normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/google/outfit/outfit_500_normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/google/outfit/outfit_600_normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/google/outfit/outfit_700_normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Outfit";
+  src: url("/fonts/google/outfit/outfit_800_normal.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Alias for rader */
 @font-face {
   font-family: "rader";
-  src: url("/fonts/rader/PPRader-Bold.ttf") format("truetype");
+  src: url("/fonts/google/outfit/outfit_700_normal.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rader";
-  src: url("/fonts/rader/PPRader-BoldItalic.ttf") format("truetype");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "rader";
-  src: url("/fonts/rader/PPRader-Medium.ttf") format("truetype");
+  src: url("/fonts/google/outfit/outfit_500_normal.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "rader";
-  src: url("/fonts/rader/PPRader-MediumItalic.ttf") format("truetype");
+  src: url("/fonts/google/outfit/outfit_400_normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Plus Jakarta Sans (Body) ---- */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/google/plus-jakarta-sans/plus_jakarta_sans_400_normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/google/plus-jakarta-sans/plus_jakarta_sans_500_normal.woff2") format("woff2");
   font-weight: 500;
-  font-style: italic;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "rader";
-  src: url("/fonts/rader/PPRader-Regular.ttf") format("truetype");
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/google/plus-jakarta-sans/plus_jakarta_sans_600_normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/google/plus-jakarta-sans/plus_jakarta_sans_700_normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/fonts/google/plus-jakarta-sans/plus_jakarta_sans_400_italic.woff2") format("woff2");
   font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "rader";
-  src: url("/fonts/rader/PPRader-Italic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "rader";
-  src: url("/fonts/rader/PPRader-Thin.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "rader";
-  src: url("/fonts/rader/PPRader-ThinItalic.ttf") format("truetype");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "rader";
-  src: url("/fonts/rader/PPRader-Hairline.ttf") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "rader";
-  src: url("/fonts/rader/PPRader-HairlineItalic.ttf") format("truetype");
-  font-weight: 100;
   font-style: italic;
   font-display: swap;
 }
 
-/* ---- formula-narrow ---- */
+/* Alias for formula-narrow */
 @font-face {
   font-family: "formula-narrow";
-  src: url("/fonts/formula/PPFormula-NarrowBold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "formula-narrow";
-  src: url("/fonts/formula/PPFormula-NarrowBoldItalic.ttf") format("truetype");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "formula-narrow";
-  src: url("/fonts/formula/PPFormula-NarrowRegular.ttf") format("truetype");
+  src: url("/fonts/google/plus-jakarta-sans/plus_jakarta_sans_400_normal.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "formula-narrow";
-  src: url("/fonts/formula/PPFormula-NarrowSemibold.ttf") format("truetype");
+  src: url("/fonts/google/plus-jakarta-sans/plus_jakarta_sans_600_normal.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
-/* ---- supply-mono ---- */
+/* ---- Space Mono (Mono / Labels / Badges) ---- */
 @font-face {
-  font-family: "supply-mono";
-  src: url("/fonts/supply-mono/PPSupplyMono-Bold.ttf") format("truetype");
+  font-family: "Space Mono";
+  src: url("/fonts/google/space-mono/space_mono_400_normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("/fonts/google/space-mono/space_mono_700_normal.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
+
+/* Alias for supply-mono */
 @font-face {
   font-family: "supply-mono";
-  src: url("/fonts/supply-mono/PPSupplyMono-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "supply-mono";
-  src: url("/fonts/supply-mono/PPSupplyMono-Regular.ttf") format("truetype");
+  src: url("/fonts/google/space-mono/space_mono_400_normal.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "supply-mono";
-  src: url("/fonts/supply-mono/PPSupplyMono-Ultralight.ttf") format("truetype");
-  font-weight: 200;
+  src: url("/fonts/google/space-mono/space_mono_700_normal.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }

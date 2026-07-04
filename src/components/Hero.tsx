@@ -67,7 +67,6 @@ export default function Hero() {
         const lineSplits = lines.map((line) => {
           const s = new SplitText(line, {
             type: "chars",
-            mask: "chars",
             charsClass: "hero-char",
           });
           splits.push(s);
@@ -79,7 +78,6 @@ export default function Hero() {
         gsap.set(fillSolid, { clipPath: "inset(0% 100% 0% 0%)" });
         gsap.set([subtext, cta], { y: 24, autoAlpha: 0 });
         gsap.set(accents, { scale: 0.4, autoAlpha: 0 });
-        gsap.set(logoCard, { autoAlpha: 0, y: 40, rotation: 10, scale: 0.85 });
         gsap.set(marquee, { scaleY: 0, transformOrigin: "bottom" });
         root.classList.add("hero--ready");
 
@@ -105,11 +103,6 @@ export default function Hero() {
           .to(subtext, { y: 0, autoAlpha: 0.6, duration: 0.7, ease: "power2.out" }, 0.9)
           .to(cta, { y: 0, autoAlpha: 1, duration: 0.6, ease: "power2.out" }, 1.0)
           .to(
-            logoCard,
-            { autoAlpha: 1, y: 0, rotation: 4, scale: 1, duration: 0.9, ease: "back.out(1.5)" },
-            0.8
-          )
-          .to(
             accents,
             { scale: 1, autoAlpha: 0.7, duration: 0.6, stagger: 0.12, ease: "back.out(2)" },
             1.1
@@ -128,17 +121,6 @@ export default function Hero() {
               ease: "sine.inOut",
             });
           });
-          // logo card drifts on its own current
-          if (logoCard) {
-            gsap.to(logoCard, {
-              y: "+=10",
-              rotation: 2.5,
-              duration: 3.6,
-              yoyo: true,
-              repeat: -1,
-              ease: "sine.inOut",
-            });
-          }
         });
 
         /* scroll exit — opposing line shears, no pin */
@@ -156,7 +138,6 @@ export default function Hero() {
           .to(lines[1], { xPercent: 4, yPercent: -22 }, 0)
           .to(lines[2], { xPercent: -3, yPercent: -14 }, 0)
           .to(".hero-line--4", { xPercent: 5, yPercent: -8 }, 0)
-          .to(logoCard, { yPercent: -30, rotation: 8, autoAlpha: 0, duration: 0.4 }, 0)
           .to(foot, { autoAlpha: 0, y: -20, duration: 0.4 }, 0)
           .to(accents, { autoAlpha: 0, duration: 0.3 }, 0);
 
@@ -179,17 +160,7 @@ export default function Hero() {
         gsap.ticker.add(tick);
         cleanups.push(() => gsap.ticker.remove(tick));
 
-        /* mouse parallax — logo card drifts opposite the cursor (x only;
-           the idle float owns y, so the two never fight) */
-        if (window.matchMedia("(pointer: fine)").matches && logoCard) {
-          const cardX = gsap.quickTo(logoCard, "x", { duration: 0.9, ease: "power3" });
-          const onMove = (e: PointerEvent) => {
-            const nx = e.clientX / window.innerWidth - 0.5;
-            cardX(nx * -26);
-          };
-          root.addEventListener("pointermove", onMove);
-          cleanups.push(() => root.removeEventListener("pointermove", onMove));
-        }
+
 
         /* magnetic CTA */
         if (window.matchMedia("(pointer: fine)").matches && cta) {
@@ -223,7 +194,7 @@ export default function Hero() {
         const splits: SplitText[] = [];
 
         const wordSplits = lines.map((line) => {
-          const s = new SplitText(line, { type: "words", mask: "words" });
+          const s = new SplitText(line, { type: "words" });
           splits.push(s);
           return s;
         });
@@ -232,7 +203,6 @@ export default function Hero() {
         gsap.set(line4Inner, { yPercent: 112 });
         gsap.set(fillSolid, { clipPath: "inset(0% 100% 0% 0%)" });
         gsap.set([subtext, cta], { y: 20, autoAlpha: 0 });
-        gsap.set(logoCard, { autoAlpha: 0, y: 24, scale: 0.9 });
         gsap.set(marquee, { scaleY: 0, transformOrigin: "bottom" });
         root.classList.add("hero--ready");
 
@@ -249,7 +219,6 @@ export default function Hero() {
             { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power3.inOut" },
             0.95
           )
-          .to(logoCard, { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 0.7)
           .to(subtext, { y: 0, autoAlpha: 0.6, duration: 0.6, ease: "power2.out" }, 0.8)
           .to(cta, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power2.out" }, 0.95)
           .to(marquee, { scaleY: 1, duration: 0.5, ease: "power3.out" }, 1.05);
@@ -310,7 +279,9 @@ export default function Hero() {
         <h1 className="hero-headline">
           <span className="hero-line hero-line--1">We Manage Your</span>
           <span className="hero-line hero-line--2">IT So You Can</span>
-          <span className="hero-line hero-line--3">Manage Your</span>
+          <span className="hero-line hero-line--3">
+            <span className="hero-line3-inner">Manage Your</span>
+          </span>
           <span className="hero-line hero-line--4">
             <span className="hero-line4-inner">
               <span className="hero-fill-outline" aria-hidden>

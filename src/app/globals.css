@@ -9,7 +9,7 @@
 /* Design tokens exposed as Tailwind utilities:
    bg-bg / text-fg / bg-accent1 ... , font-rader / font-narrow / font-mono */
 @theme {
-  --color-bg: #edf1e8;
+  --color-bg: #ffffff;
   --color-bg2: #d7dbd2;
   --color-fg: #141414;
   --color-accent1: #ed6a5a;
@@ -23,9 +23,9 @@
   --color-maitrii-red: #e63746;
   --color-maitrii-red-dark: #cc1928;
 
-  --font-rader: "rader", sans-serif;
-  --font-narrow: "formula-narrow", sans-serif;
-  --font-mono: "supply-mono", monospace;
+  --font-rader: "Outfit", "rader", sans-serif;
+  --font-narrow: "Plus Jakarta Sans", "formula-narrow", sans-serif;
+  --font-mono: "Space Mono", "supply-mono", monospace;
 
   --animate-float-slow: float-slow 8s ease-in-out infinite;
   --animate-float-reverse: float-reverse 7s ease-in-out infinite;
