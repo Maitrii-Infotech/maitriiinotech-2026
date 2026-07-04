@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import FallingHeading from "@/components/FallingHeading";
 
 const REASONS = [
   {
@@ -86,9 +85,7 @@ export default function WhyChooseUs() {
               <div className="why-row-inner">
                 <span className="mn why-num">0{i + 1}</span>
                 <div className="why-row-content">
-                  <FallingHeading cols={4} rows={1} start="top 80%">
-                    <h3 className="why-row-title">{r.title}</h3>
-                  </FallingHeading>
+                  <h3 className="why-row-title">{r.title}</h3>
                   <p className="why-row-desc">{r.desc}</p>
                 </div>
                 <span className="why-arrow" aria-hidden>

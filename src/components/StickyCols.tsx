@@ -18,80 +18,90 @@ export default function StickyCols() {
     const root = rootRef.current;
     if (!root) return;
 
-    // Split the col-3 text into lines, each auto-wrapped in an overflow-clip mask.
-    const splits: SplitText[] = [];
-    const wrapper1Lines: Element[] = [];
-    const wrapper2Lines: Element[] = [];
-    const textElements = root.querySelectorAll<HTMLElement>(".col-3 h1, .col-3 p");
-    textElements.forEach((element) => {
-      const split = new SplitText(element, {
-        type: "lines",
-        mask: "lines",
-        linesClass: "line",
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1001px)", () => {
+      // Split the col-3 text into lines, each auto-wrapped in an overflow-clip mask.
+      const splits: SplitText[] = [];
+      const wrapper1Lines: Element[] = [];
+      const wrapper2Lines: Element[] = [];
+      const textElements = root.querySelectorAll<HTMLElement>(".col-3 h1, .col-3 p");
+      textElements.forEach((element) => {
+        const split = new SplitText(element, {
+          type: "lines",
+          mask: "lines",
+          linesClass: "line",
+        });
+        splits.push(split);
+        const target = element.closest(".col-content-wrapper-2")
+          ? wrapper2Lines
+          : wrapper1Lines;
+        target.push(...split.lines);
       });
-      splits.push(split);
-      const target = element.closest(".col-content-wrapper-2")
-        ? wrapper2Lines
-        : wrapper1Lines;
-      target.push(...split.lines);
-    });
 
-    ScrollTrigger.refresh();
+      ScrollTrigger.refresh();
 
-    gsap.set(wrapper1Lines, { yPercent: 0 });
-    gsap.set(wrapper2Lines, { yPercent: -125 });
+      gsap.set(wrapper1Lines, { yPercent: 0 });
+      gsap.set(wrapper2Lines, { yPercent: -125 });
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".sticky-cols",
-        start: "top 20%",
-        end: "+=90%",
-        pin: true,
-        scrub: 1,
-      },
-    });
-
-    tl.add(() => setReveal(false));
-    // Phase 1: reveal col-2, hide col-1
-    tl.to(".col-1", { opacity: 0, scale: 0.8, duration: 0.8 })
-      .to(".col-2", { x: "0%", duration: 0.8 }, "<")
-      .to(".col-3", { y: "0%", duration: 0.8 }, "<")
-      .to(".col-img-1 img", { scale: 1, duration: 0.8 }, "<")
-      .to(
-        ".col-img-2",
-        {
-          clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
-          duration: 0.8,
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".sticky-cols",
+          start: "top 20%",
+          end: "+=90%",
+          pin: true,
+          scrub: 1,
         },
-        "<"
-      )
-      .to(".col-img-2 img", { scale: 1.6, duration: 0.8 }, "<");
+      });
 
-    tl.add(() => setReveal(false));
-    tl.add(() => setReveal(true));
-    // Phase 2: switch col-2 -> col-3 content
-    tl.to(".col-2", { opacity: 0, scale: 0.8, duration: 0.8 }).to(
-      wrapper1Lines,
-      { yPercent: -125, duration: 0.8 },
-      "<"
-    );
-    tl.to(".col-3", { x: "0%", duration: 0.8 }, "-=0.8")
-      .to(".col-4", { y: "0%", duration: 0.8 }, "<")
-      .to(wrapper2Lines, { yPercent: 0, delay: 0.4, duration: 0.8 }, "<");
+      tl.add(() => setReveal(false));
+      // Phase 1: reveal col-2, hide col-1
+      tl.to(".col-1", { opacity: 0, scale: 0.8, duration: 0.8 })
+        .to(".col-2", { x: "0%", duration: 0.8 }, "<")
+        .to(".col-3", { y: "0%", duration: 0.8 }, "<")
+        .to(".col-img-1 img", { scale: 1, duration: 0.8 }, "<")
+        .to(
+          ".col-img-2",
+          {
+            clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+            duration: 0.8,
+          },
+          "<"
+        )
+        .to(".col-img-2 img", { scale: 1.6, duration: 0.8 }, "<");
+
+      tl.add(() => setReveal(false));
+      tl.add(() => setReveal(true));
+      // Phase 2: switch col-2 -> col-3 content
+      tl.to(".col-2", { opacity: 0, scale: 0.8, duration: 0.8 }).to(
+        wrapper1Lines,
+        { yPercent: -125, duration: 0.8 },
+        "<"
+      );
+      tl.to(".col-3", { x: "0%", duration: 0.8 }, "-=0.8")
+        .to(".col-4", { y: "0%", duration: 0.8 }, "<")
+        .to(wrapper2Lines, { yPercent: 0, delay: 0.4, duration: 0.8 }, "<");
+
+      // matchMedia cleanup — runs when the breakpoint no longer matches
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+        splits.forEach((s) => s.revert());
+      };
+    });
 
     return () => {
-      tl.scrollTrigger?.kill();
-      tl.kill();
-      splits.forEach((s) => s.revert());
+      mm.revert();
     };
   }, []);
 
+
   return (
     <section
-      className="sticky-cols w-screen h-dvh overflow-hidden bg-maitrii-navy lg:mb-20"
+      className="sticky-cols w-screen lg:h-dvh lg:overflow-hidden bg-maitrii-navy lg:mb-20"
       ref={rootRef}
     >
-      <div className="sticky-cols-wrapper relative w-full h-screen">
+      <div className="sticky-cols-wrapper relative w-full lg:h-screen">
         <div className="col col-1">
           <div className="col-content">
             <div className="col-content-wrapper">
