@@ -49,7 +49,6 @@
 
 .spotlight-gallery .spotlight-intro-text p {
   font-family: "rader", sans-serif;
-  font-style: italic;
   text-transform: uppercase;
   font-size: clamp(3rem, 9vw, 8rem);
   line-height: 0.9;

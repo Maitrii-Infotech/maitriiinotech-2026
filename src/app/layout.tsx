@@ -19,6 +19,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* No-JS fallback: the falling-block heading mask can't drop without
+            JS, so hide the covers entirely and show the plain headline. */}
+        <noscript>
+          <style>{`.fb-covers,.fb-canvas{display:none!important}`}</style>
+        </noscript>
+      </head>
       <body>
         <PageTransition />
         <SmoothScroll />

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import ConsultButton from "@/components/ConsultButton";
 
 const MARQUEE_ITEMS = [
   "Web Engineering",
@@ -44,7 +44,7 @@ export default function Hero() {
       const line4Inner = q(".hero-line4-inner")[0] as HTMLElement;
       const fillSolid = q(".hero-fill-solid")[0] as HTMLElement;
       const subtext = q(".hero-subtext")[0] as HTMLElement;
-      const cta = q(".hero-cta")[0] as HTMLElement;
+      const cta = q(".cta-consult")[0] as HTMLElement;
       const accents = q(".hero-accent") as HTMLElement[];
       const logoCard = q(".hero-logo-card")[0] as HTMLElement;
       const marquee = q(".hero-marquee")[0] as HTMLElement;
@@ -162,26 +162,7 @@ export default function Hero() {
 
 
 
-        /* magnetic CTA */
-        if (window.matchMedia("(pointer: fine)").matches && cta) {
-          const ctaX = gsap.quickTo(cta, "x", { duration: 0.4, ease: "power3" });
-          const ctaY = gsap.quickTo(cta, "y", { duration: 0.4, ease: "power3" });
-          const onCtaMove = (e: PointerEvent) => {
-            const r = cta.getBoundingClientRect();
-            ctaX(gsap.utils.clamp(-12, 12, (e.clientX - (r.left + r.width / 2)) * 0.35));
-            ctaY(gsap.utils.clamp(-12, 12, (e.clientY - (r.top + r.height / 2)) * 0.35));
-          };
-          const onCtaLeave = () => {
-            ctaX(0);
-            ctaY(0);
-          };
-          cta.addEventListener("pointermove", onCtaMove);
-          cta.addEventListener("pointerleave", onCtaLeave);
-          cleanups.push(() => {
-            cta.removeEventListener("pointermove", onCtaMove);
-            cta.removeEventListener("pointerleave", onCtaLeave);
-          });
-        }
+        /* magnetic CTA behavior lives in <ConsultButton /> itself */
 
         return () => {
           cleanups.forEach((fn) => fn());
@@ -308,12 +289,7 @@ export default function Hero() {
           Expert Managed IT Services designed for your success and peace of
           mind.
         </p>
-        <Link href="/contact" className="hero-cta">
-          <span className="hero-cta-roll">
-            <span>Free Consult ↗</span>
-            <span aria-hidden>Free Consult ↗</span>
-          </span>
-        </Link>
+        <ConsultButton variant="hero" />
       </div>
 
       <div className="hero-marquee" aria-hidden>

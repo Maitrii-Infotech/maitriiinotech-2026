@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { LOGO } from "@/data/media";
+import ConsultButton from "@/components/ConsultButton";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
@@ -24,7 +25,6 @@ export default function Navigation() {
   const toggleRef = useRef<HTMLDivElement>(null);
   const openLabelRef = useRef<HTMLParagraphElement>(null);
   const closeLabelRef = useRef<HTMLParagraphElement>(null);
-  const ctaRef = useRef<HTMLAnchorElement>(null);
 
   const isOpen = useRef(false);
   const isAnimating = useRef(false);
@@ -139,30 +139,6 @@ export default function Navigation() {
     };
   }, []);
 
-  // Magnetic CTA — same device as the home hero's button.
-  useEffect(() => {
-    const cta = ctaRef.current;
-    if (!cta || !window.matchMedia("(pointer: fine)").matches) return;
-
-    const ctaX = gsap.quickTo(cta, "x", { duration: 0.4, ease: "power3" });
-    const ctaY = gsap.quickTo(cta, "y", { duration: 0.4, ease: "power3" });
-    const onMove = (e: PointerEvent) => {
-      const r = cta.getBoundingClientRect();
-      ctaX(gsap.utils.clamp(-8, 8, (e.clientX - (r.left + r.width / 2)) * 0.35));
-      ctaY(gsap.utils.clamp(-8, 8, (e.clientY - (r.top + r.height / 2)) * 0.35));
-    };
-    const onLeave = () => {
-      ctaX(0);
-      ctaY(0);
-    };
-    cta.addEventListener("pointermove", onMove);
-    cta.addEventListener("pointerleave", onLeave);
-    return () => {
-      cta.removeEventListener("pointermove", onMove);
-      cta.removeEventListener("pointerleave", onLeave);
-    };
-  }, []);
-
   return (
     <>
       <nav>
@@ -185,12 +161,7 @@ export default function Navigation() {
         </div>
 
         <div className="nav-right">
-          <Link href="/contact" className="nav-cta mn" ref={ctaRef}>
-            <span className="nav-cta-roll">
-              <span>Free Consult ↗</span>
-              <span aria-hidden>Free Consult ↗</span>
-            </span>
-          </Link>
+          <ConsultButton variant="nav" />
           <div
             className="menu-toggle-btn"
             ref={toggleRef}

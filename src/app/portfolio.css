@@ -52,7 +52,6 @@
   h3 {
     text-transform: uppercase;
     font-family: "Outfit", "rader", sans-serif;
-    font-style: italic;
     line-height: 0.95;
   }
 
@@ -235,26 +234,36 @@
     gap: 1em;
   }
 
-  /* CTA — same coral pill + navy fill-rise + label-roll device as .hero-cta */
-  nav .nav-cta {
+  /* ---------- Free Consult CTA (reusable — <ConsultButton />) ----------
+     The ONE brand consult button: coral pill, navy fill-rise + label-roll
+     on hover, magnetic pull via JS. --hero / --nav only change the size. */
+  .cta-consult {
     position: relative;
     display: inline-flex;
     align-items: center;
     overflow: hidden;
     flex-shrink: 0;
-    padding: 0.75em 1.5em;
     background: var(--gradient-coral);
     color: #fff;
     font-family: "supply-mono", monospace;
     font-weight: 500;
-    font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     border-radius: 999px;
     will-change: transform;
   }
 
-  nav .nav-cta::after {
+  .cta-consult--hero {
+    padding: 0.9em 1.6em;
+    font-size: 0.875rem;
+  }
+
+  .cta-consult--nav {
+    padding: 0.75em 1.5em;
+    font-size: 0.8rem;
+  }
+
+  .cta-consult::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -265,33 +274,33 @@
     transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  nav .nav-cta:hover::after {
+  .cta-consult:hover::after {
     transform: scaleY(1);
   }
 
-  nav .nav-cta-roll {
+  .cta-consult-roll {
     position: relative;
     z-index: 1;
     display: block;
     overflow: hidden;
   }
 
-  nav .nav-cta-roll > span {
+  .cta-consult-roll > span {
     display: block;
     transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  nav .nav-cta-roll > span:last-child {
+  .cta-consult-roll > span:last-child {
     position: absolute;
     inset: 0;
     transform: translateY(100%);
   }
 
-  nav .nav-cta:hover .nav-cta-roll > span:first-child {
+  .cta-consult:hover .cta-consult-roll > span:first-child {
     transform: translateY(-100%);
   }
 
-  nav .nav-cta:hover .nav-cta-roll > span:last-child {
+  .cta-consult:hover .cta-consult-roll > span:last-child {
     transform: translateY(0);
   }
 
@@ -451,7 +460,7 @@
 
   /* pre-hide animated elements until the build has set initial states */
   .hero:not(.hero--ready):not(.hero--static)
-    :is(.hero-headline, .hero-subtext, .hero-cta, .hero-accent, .hero-marquee) {
+    :is(.hero-headline, .hero-subtext, .cta-consult, .hero-accent, .hero-marquee) {
     visibility: hidden;
   }
 
@@ -494,7 +503,6 @@
 
   .hero-line--3,
   .hero-line--4 {
-    font-style: italic;
     color: var(--maitrii-red);
   }
 
@@ -558,66 +566,6 @@
     font-weight: 500;
     color: var(--fg);
     opacity: 0.6;
-  }
-
-  /* CTA — coral pill, navy fill rise + label roll on hover, magnetic via JS */
-  .hero-cta {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    overflow: hidden;
-    flex-shrink: 0;
-    padding: 0.9em 1.6em;
-    background: var(--gradient-coral);
-    color: #fff;
-    font-family: "supply-mono", monospace;
-    font-weight: 500;
-    font-size: 0.875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: 999px;
-    will-change: transform;
-  }
-
-  .hero-cta::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--maitrii-navy);
-    border-radius: inherit;
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .hero-cta:hover::after {
-    transform: scaleY(1);
-  }
-
-  .hero-cta-roll {
-    position: relative;
-    z-index: 1;
-    display: block;
-    overflow: hidden;
-  }
-
-  .hero-cta-roll > span {
-    display: block;
-    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .hero-cta-roll > span:last-child {
-    position: absolute;
-    inset: 0;
-    transform: translateY(100%);
-  }
-
-  .hero-cta:hover .hero-cta-roll > span:first-child {
-    transform: translateY(-100%);
-  }
-
-  .hero-cta:hover .hero-cta-roll > span:last-child {
-    transform: translateY(0);
   }
 
   /* "mi." brand card — enlarged right side card without GSAP */
@@ -1226,7 +1174,7 @@
     }
 
     nav .nav-links-desktop,
-    nav .nav-cta {
+    nav .cta-consult {
       display: none;
     }
 
@@ -1272,7 +1220,7 @@
       font-size: 1.05rem;
     }
 
-    .hero-cta {
+    .cta-consult--hero {
       width: 100%;
       justify-content: center;
       min-height: 48px;
@@ -1613,11 +1561,6 @@
     line-height: 0.95;
   }
 
-  .why-heading .line {
-    display: block;
-    will-change: transform;
-  }
-
   .why-sub {
     max-width: 34ch;
     opacity: 0.75;
@@ -1720,7 +1663,6 @@
     top: -0.12em;
     right: 0.03em;
     font-family: "rader", sans-serif;
-    font-style: italic;
     font-size: 40rem;
     line-height: 1;
     color: var(--maitrii-red);
@@ -1768,7 +1710,6 @@
 
   .tst-quote {
     font-family: "rader", sans-serif;
-    font-style: italic;
     text-transform: uppercase;
     font-size: clamp(1.4rem, 2.6vw, 2.75rem);
     line-height: 1.15;
@@ -1795,7 +1736,6 @@
 
   .tst-name {
     font-family: "rader", sans-serif;
-    font-style: italic;
     text-transform: uppercase;
     font-size: 1.4rem;
     color: var(--maitrii-red);
@@ -2554,7 +2494,6 @@
 
   .proc-heading-red {
     color: var(--maitrii-red);
-    font-style: italic;
   }
 
   /* --- falling-blocks heading reveal (GSAP: ProcessFlow, Matter: ProcessFlow2) --- */
@@ -2678,7 +2617,7 @@
 
   .proc-card--navy-red {
     background: var(--gradient-navy);
-    color: var(--maitrii-red);
+    color: #fff;
   }
 
   .proc-card-label {
@@ -3505,7 +3444,6 @@
 
   .abt-stat-value {
     font-family: "rader", sans-serif;
-    font-style: italic;
     font-size: clamp(2rem, 3.4vw, 3rem);
     color: var(--maitrii-red);
     line-height: 1;
@@ -3712,7 +3650,6 @@
 
   .tm-small-team {
     font-family: "rader", sans-serif;
-    font-style: italic;
     text-transform: uppercase;
     font-size: clamp(2rem, 5vw, 3.75rem);
     line-height: 1;
@@ -3738,7 +3675,6 @@
   .tm-results {
     display: flex;
     font-family: "rader", sans-serif;
-    font-style: italic;
     text-transform: uppercase;
     font-size: clamp(3.5rem, 12vw, 9rem);
     line-height: 1;
@@ -3929,7 +3865,6 @@
 
   .tm-head h2 em {
     color: var(--maitrii-red);
-    font-style: italic;
   }
 
   .tm-head p {
@@ -3998,7 +3933,6 @@
 
   .tm-nm {
     font-family: "rader", sans-serif;
-    font-style: italic;
     font-size: 1.1rem;
   }
 
@@ -4032,7 +3966,6 @@
 
   .tm-stats-inner h3 em {
     color: var(--maitrii-red);
-    font-style: italic;
   }
 
   .tm-stat-block {
@@ -4045,7 +3978,6 @@
 
   .tm-num {
     font-family: "rader", sans-serif;
-    font-style: italic;
     font-size: clamp(2.25rem, 4.4vw, 3.5rem);
     color: var(--maitrii-red);
     line-height: 1;
