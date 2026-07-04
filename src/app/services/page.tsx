@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServicesHero from "@/components/ServicesHero";
 import ServicesStack from "@/components/ServicesStack";
+import ProcessFlow from "@/components/ProcessFlow";
 import ServicesCTA from "@/components/ServicesCTA";
 
 export const metadata: Metadata = {
@@ -14,6 +15,8 @@ export default function Services() {
     <div className="page services-page">
       <ServicesHero />
       <ServicesStack />
+      <ProcessFlow />
+    
       <ServicesCTA />
     </div>
   );
