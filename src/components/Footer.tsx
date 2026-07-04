@@ -221,7 +221,10 @@ export default function Footer() {
               <Link href="/about">About</Link>
             </p>
             <p>
-              <a href="#">Services</a>
+              <Link href="/team">Team</Link>
+            </p>
+            <p>
+              <Link href="/services">Services</Link>
             </p>
           </div>
           <div className="footer-col">

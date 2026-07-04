@@ -1,0 +1,267 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { User } from "lucide-react";
+
+// Floating cards: the two real directors sit front-and-center; the rest
+// stay abstract brand-toned placeholders (no fake stock-photo "team").
+const CARD_DATA = [
+  { tone: "navy" as const },
+  { tone: "coral" as const },
+  { tone: "navy" as const },
+  { image: "/maitriiinfotechmedia/team/utkarsh-goyal.png", name: "Utkarsh Goyal" },
+  { image: "/maitriiinfotechmedia/team/kanishk-goyal.jpg", name: "Kanishk Goyal" },
+  { tone: "navy" as const },
+  { tone: "coral" as const },
+  { tone: "navy" as const },
+];
+const ROTATIONS = [-9, -5, -2, 3, 0, 4, 7, -4];
+const DEPTHS = [14, 10, 8, 12, 6, 11, 9, 13];
+
+const FAN_MOVES = [
+  { x: -260, y: -40, rot: -25 },
+  { x: -200, y: 20, rot: -18 },
+  { x: -120, y: 80, rot: -10 },
+  { x: -40, y: 120, rot: -4 },
+  { x: 40, y: 120, rot: 4 },
+  { x: 120, y: 80, rot: 12 },
+  { x: 200, y: 20, rot: 22 },
+  { x: 260, y: -40, rot: 28 },
+];
+
+/**
+ * Team page hero — split-word/letter intro, floating placeholder cards
+ * (mouse parallax + 3D hover lift), scroll-linked fan-out.
+ */
+export default function TeamHero() {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("tm-hero--static");
+      return;
+    }
+
+    const q = gsap.utils.selector(root);
+    const words = q(".tm-small-team .word > span") as HTMLElement[];
+    const letters = q(".tm-results .letter") as HTMLElement[];
+    const cards = q(".tm-card") as HTMLElement[];
+    const subline = q(".tm-subline")[0] as HTMLElement;
+    const smallTeam = q(".tm-small-team")[0] as HTMLElement;
+    const bigResults = q(".tm-results")[0] as HTMLElement;
+    const resultsWrap = q(".tm-results-wrap")[0] as HTMLElement;
+
+    const ctx = gsap.context(() => {
+      gsap.set(words, { yPercent: 105 });
+      gsap.set(letters, { y: 80, autoAlpha: 0 });
+      gsap.set(subline, { autoAlpha: 0, y: 20 });
+      cards.forEach((card, i) => {
+        gsap.set(card, { y: -400, rotation: ROTATIONS[i] + 25, autoAlpha: 0, scale: 0.7 });
+      });
+      root.classList.add("tm-hero--ready");
+
+      const intro = gsap.timeline({ delay: 0.4, defaults: { ease: "power3.out" } });
+      intro
+        .to(words, { yPercent: 0, duration: 0.9, stagger: 0.08 }, 0)
+        .to(letters, { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.05, ease: "back.out(1.6)" }, 0.25)
+        .to(
+          cards,
+          {
+            y: 0,
+            autoAlpha: 1,
+            scale: 1,
+            rotation: (i: number) => ROTATIONS[i],
+            duration: 1.1,
+            stagger: { each: 0.08, from: "center" },
+            ease: "back.out(1.4)",
+          },
+          0.5
+        )
+        .to(subline, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.3);
+
+      intro.eventCallback("onComplete", () => {
+        cards.forEach((card, i) => {
+          gsap.to(card, {
+            y: `+=${8 + (i % 3) * 5}`,
+            rotation: ROTATIONS[i] + (i % 2 === 0 ? 1.5 : -1.5),
+            duration: 3 + (i % 4) * 0.5,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+          });
+        });
+      });
+
+      /* mouse parallax on the whole floating-card cluster */
+      let mx = 0, my = 0, tx = 0, ty = 0;
+      const onMove = (e: PointerEvent) => {
+        const r = root.getBoundingClientRect();
+        mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+        my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      };
+      const onLeave = () => {
+        mx = 0;
+        my = 0;
+      };
+      root.addEventListener("pointermove", onMove);
+      root.addEventListener("pointerleave", onLeave);
+
+      let raf = 0;
+      const parallax = () => {
+        tx += (mx - tx) * 0.05;
+        ty += (my - ty) * 0.05;
+        cards.forEach((card, i) => {
+          card.style.translate = `${tx * DEPTHS[i]}px ${ty * DEPTHS[i] * 0.5}px`;
+        });
+        raf = requestAnimationFrame(parallax);
+      };
+      if (window.matchMedia("(pointer: fine)").matches) raf = requestAnimationFrame(parallax);
+
+      /* per-card 3D hover lift */
+      const cardCleanups: (() => void)[] = [];
+      if (window.matchMedia("(pointer: fine)").matches) {
+        cards.forEach((card, i) => {
+          const onCardMove = (e: PointerEvent) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            gsap.to(card, {
+              rotateX: -py * 16,
+              rotateY: px * 16,
+              scale: 1.12,
+              zIndex: 20,
+              duration: 0.4,
+              ease: "power2.out",
+              transformPerspective: 700,
+              overwrite: "auto",
+            });
+          };
+          const onCardLeave = () => {
+            gsap.to(card, {
+              rotateX: 0,
+              rotateY: 0,
+              scale: 1,
+              duration: 0.8,
+              ease: "elastic.out(1, 0.6)",
+              overwrite: "auto",
+            });
+          };
+          card.addEventListener("pointermove", onCardMove);
+          card.addEventListener("pointerleave", onCardLeave);
+          cardCleanups.push(() => {
+            card.removeEventListener("pointermove", onCardMove);
+            card.removeEventListener("pointerleave", onCardLeave);
+          });
+        });
+      }
+
+      /* scroll: cards fan out, big-results scales up, small-team rises out */
+      const st = ScrollTrigger.create({
+        trigger: root,
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.8,
+        onUpdate: (self) => {
+          const p = self.progress;
+          gsap.set(bigResults, { scale: 1 + 0.15 * p, opacity: 1 - 0.4 * p });
+          gsap.set(smallTeam, { y: -60 * p, opacity: 1 - p * 1.5 });
+          cards.forEach((card, i) => {
+            const m = FAN_MOVES[i];
+            gsap.set(card, { x: m.x * p, y: m.y * p, rotation: ROTATIONS[i] + m.rot * p });
+          });
+          gsap.set(subline, { opacity: 1 - p * 2 });
+        },
+      });
+
+      /* letters rise on hover of the wrap */
+      const onEnter = () => {
+        gsap.to(letters, { y: -8, duration: 0.5, stagger: 0.03, ease: "back.out(1.6)" });
+      };
+      const onWrapLeave = () => {
+        gsap.to(letters, { y: 0, duration: 0.6, stagger: 0.03, ease: "elastic.out(1, 0.6)" });
+      };
+      resultsWrap?.addEventListener("mouseenter", onEnter);
+      resultsWrap?.addEventListener("mouseleave", onWrapLeave);
+
+      return () => {
+        root.removeEventListener("pointermove", onMove);
+        root.removeEventListener("pointerleave", onLeave);
+        resultsWrap?.removeEventListener("mouseenter", onEnter);
+        resultsWrap?.removeEventListener("mouseleave", onWrapLeave);
+        cardCleanups.forEach((fn) => fn());
+        cancelAnimationFrame(raf);
+        st.kill();
+      };
+    }, root);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section className="tm-hero" ref={rootRef}>
+      <h1 className="tm-small-team">
+        <span className="word">
+          <span>Small</span>
+        </span>
+        &nbsp;
+        <span className="word">
+          <span>team,</span>
+        </span>
+      </h1>
+
+      <div className="tm-results-wrap">
+        <div className="tm-results">
+          {"big results".split("").map((ch, i) => (
+            <span className="letter" key={i}>
+              {ch === " " ? " " : ch}
+            </span>
+          ))}
+        </div>
+
+        <div className="tm-cards-row">
+          {CARD_DATA.map((card, i) =>
+            "image" in card ? (
+              <div className="tm-card tm-card--photo" key={i}>
+                <img src={card.image} alt={card.name} className="tm-card-img" />
+              </div>
+            ) : (
+              <div className={`tm-card tm-card--${card.tone}`} key={i}>
+                <User />
+              </div>
+            )
+          )}
+        </div>
+      </div>
+
+      <div className="tm-subline">
+        <a href="#tm-roster" className="tm-arrow-pill">
+          Meet the crew
+          <span className="tm-ar">
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            >
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </span>
+        </a>
+        <div className="tm-subline-text">
+          50+ projects shipped. 10+ years of craft. Zero filler.
+        </div>
+      </div>
+    </section>
+  );
+}
