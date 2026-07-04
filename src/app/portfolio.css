@@ -770,8 +770,8 @@
     aspect-ratio: 5/7;
     border-radius: 1em;
     overflow: hidden;
-    border: 0.25em solid var(--accent3);
-    outline: 0.25em solid var(--accent1);
+    border: 0.25em solid var(--bg);
+    outline: 0.25em solid var(--maitrii-navy);
   }
 
   /* ---------- featured work ---------- */
@@ -2281,6 +2281,7 @@
   .svc-panel h2 {
     font-size: clamp(1.9rem, 3.2vw, 2.9rem);
     color: var(--maitrii-navy);
+    font-style: normal;
   }
 
   .svc-panel h2 a {
@@ -2394,6 +2395,87 @@
     color: rgba(255, 255, 255, 0.55);
   }
 
+  /* colorful card variants — alternate brand gradients instead of flat white */
+  .svc-panel--navy {
+    background: var(--gradient-navy);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .svc-panel--navy .svc-panel-tile {
+    background: var(--gradient-coral);
+  }
+
+  .svc-panel--navy h2 {
+    color: #fff;
+  }
+
+  .svc-panel--navy .svc-panel-desc {
+    color: rgba(255, 255, 255, 0.75);
+    opacity: 1;
+  }
+
+  .svc-panel--navy .svc-feature {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .svc-panel--navy .svc-feature span {
+    color: #fff;
+  }
+
+  .svc-panel--navy .svc-tag {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+
+  .svc-panel--coral {
+    background: var(--gradient-coral);
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .svc-panel--coral h2 {
+    color: #fff;
+  }
+
+  .svc-panel--coral h2 a:hover {
+    color: var(--maitrii-navy);
+  }
+
+  .svc-panel--coral .svc-panel-desc {
+    color: rgba(255, 255, 255, 0.85);
+    opacity: 1;
+  }
+
+  .svc-panel--coral .svc-panel-index {
+    color: var(--maitrii-navy);
+  }
+
+  .svc-panel--coral .svc-panel-icon {
+    background-color: rgba(11, 20, 40, 0.15);
+    border-color: rgba(11, 20, 40, 0.3);
+    color: var(--maitrii-navy);
+  }
+
+  .svc-panel--coral .svc-feature {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .svc-panel--coral .svc-feature svg {
+    color: var(--maitrii-navy);
+  }
+
+  .svc-panel--coral .svc-feature span {
+    color: #fff;
+  }
+
+  .svc-panel--coral .svc-tag {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #fff;
+  }
+
   @media (max-width: 1000px) {
     .svc-stack-section {
       padding: 4em 1.25em 5em 1.25em;
@@ -2433,6 +2515,294 @@
     .svc-panel-tile svg {
       width: 4em;
       height: 4em;
+    }
+  }
+}
+
+/* ---------- services: process flow (nodal, draggable) ---------- */
+@layer components {
+  .proc {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 7em 2em 8em 2em;
+    overflow: clip;
+  }
+
+  /* diagram cards pre-hide until the reveal timeline sets initial states */
+  .proc-diagram:not(.proc-diagram--ready):not(.proc-diagram--static)
+    .proc-card {
+    visibility: hidden;
+  }
+
+  .proc-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 2.5em;
+    align-items: end;
+    margin-bottom: 3em;
+  }
+
+  .proc-heading {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    color: var(--maitrii-navy);
+    text-transform: uppercase;
+  }
+
+  .proc-heading-red {
+    color: var(--maitrii-red);
+    font-style: italic;
+  }
+
+  /* --- falling-blocks heading reveal (GSAP: ProcessFlow, Matter: ProcessFlow2) --- */
+  .fb-stage {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* GSAP cover layer: brand-colored blocks tiled over the headline that
+     drop away on scroll-in. Sits above the text (which is always rendered)
+     so the fall exposes the words. */
+  .fb-covers {
+    position: absolute;
+    inset: -0.15em -0.25em;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  .fb-block {
+    border-radius: 0.4em;
+    will-change: transform;
+  }
+
+  .fb-block--red {
+    background: var(--gradient-coral);
+  }
+
+  .fb-block--navy {
+    background: var(--gradient-navy);
+  }
+
+  /* Matter.js canvas overlay (ProcessFlow2) — same masking role, real physics */
+  .fb-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* reduced motion: no drop — just hide the mask so the text reads plainly */
+  .fb--static .fb-covers,
+  .fb--static .fb-canvas {
+    display: none;
+  }
+
+  .proc-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5em;
+  }
+
+  .proc-intro-copy {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+
+  /* --- stage: 2D coordinate space cards live in --- */
+  .proc-diagram {
+    position: relative;
+  }
+
+  .proc-stage {
+    position: relative;
+    height: 640px;
+  }
+
+  .proc-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .proc-line {
+    stroke: var(--maitrii-navy);
+    stroke-width: 1.5;
+    opacity: 0.35;
+  }
+
+  .proc-dot {
+    fill: var(--maitrii-red);
+  }
+
+  .proc-card {
+    position: absolute;
+    z-index: 2;
+    width: clamp(200px, 19vw, 236px);
+    padding: 1.4em 1.5em;
+    border-radius: 1.1em;
+    box-shadow: 0 18px 45px rgba(11, 20, 40, 0.18);
+    cursor: grab;
+    user-select: none;
+    will-change: transform;
+    touch-action: none;
+  }
+
+  .proc-card:active {
+    cursor: grabbing;
+  }
+
+  .proc-card--red {
+    background: var(--gradient-coral);
+    color: var(--maitrii-navy);
+  }
+
+  .proc-card--navy {
+    background: var(--gradient-navy);
+    color: #fff;
+  }
+
+  .proc-card--navy-red {
+    background: var(--gradient-navy);
+    color: var(--maitrii-red);
+  }
+
+  .proc-card-label {
+    display: block;
+    margin-bottom: 0.9em;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+
+  .proc-card-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+  }
+
+  .proc-card-points li {
+    position: relative;
+    padding-left: 1em;
+    font-family: "formula-narrow", sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .proc-card-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .proc-rearrange {
+    position: absolute;
+    right: 2em;
+    bottom: 2.5em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.75em 1.25em;
+    background: var(--gradient-coral);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(230, 55, 70, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .proc-rearrange:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(230, 55, 70, 0.45);
+  }
+
+  .proc-rearrange svg {
+    width: 1.05em;
+    height: 1.05em;
+  }
+
+  /* hexagon decor clusters */
+  .proc-hex {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background-image: repeating-conic-gradient(
+      from 0deg,
+      transparent 0deg 58deg,
+      rgba(230, 55, 70, 0.12) 58deg 62deg
+    );
+    -webkit-mask: radial-gradient(circle, #000 60%, transparent 62%);
+    mask: radial-gradient(circle, #000 60%, transparent 62%);
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .proc-hex--tl {
+    top: 1em;
+    left: -2em;
+  }
+
+  .proc-hex--br {
+    right: -2em;
+    bottom: 6em;
+  }
+
+  @media (max-width: 1000px) {
+    .proc {
+      padding: 5em 1.25em 5em 1.25em;
+    }
+
+    .proc-top {
+      grid-template-columns: 1fr;
+      gap: 1.5em;
+      align-items: start;
+    }
+
+    /* collapse the 2D stage into a plain numbered stack */
+    .proc-stage {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+    }
+
+    .proc-svg,
+    .proc-rearrange,
+    .proc-hex {
+      display: none;
+    }
+
+    .proc-card {
+      position: static !important;
+      width: 100%;
+      transform: none !important;
+      cursor: default;
     }
   }
 }
