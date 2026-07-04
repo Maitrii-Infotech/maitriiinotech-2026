@@ -52,7 +52,6 @@
   h3 {
     text-transform: uppercase;
     font-family: "Outfit", "rader", sans-serif;
-    font-style: italic;
     line-height: 0.95;
   }
 
@@ -494,7 +493,6 @@
 
   .hero-line--3,
   .hero-line--4 {
-    font-style: italic;
     color: var(--maitrii-red);
   }
 
@@ -1720,7 +1718,6 @@
     top: -0.12em;
     right: 0.03em;
     font-family: "rader", sans-serif;
-    font-style: italic;
     font-size: 40rem;
     line-height: 1;
     color: var(--maitrii-red);
@@ -1768,7 +1765,6 @@
 
   .tst-quote {
     font-family: "rader", sans-serif;
-    font-style: italic;
     text-transform: uppercase;
     font-size: clamp(1.4rem, 2.6vw, 2.75rem);
     line-height: 1.15;
@@ -1795,7 +1791,6 @@
 
   .tst-name {
     font-family: "rader", sans-serif;
-    font-style: italic;
     text-transform: uppercase;
     font-size: 1.4rem;
     color: var(--maitrii-red);
@@ -2554,7 +2549,6 @@
 
   .proc-heading-red {
     color: var(--maitrii-red);
-    font-style: italic;
   }
 
   /* --- falling-blocks heading reveal (GSAP: ProcessFlow, Matter: ProcessFlow2) --- */
@@ -3505,7 +3499,6 @@
 
   .abt-stat-value {
     font-family: "rader", sans-serif;
-    font-style: italic;
     font-size: clamp(2rem, 3.4vw, 3rem);
     color: var(--maitrii-red);
     line-height: 1;
@@ -3712,7 +3705,6 @@
 
   .tm-small-team {
     font-family: "rader", sans-serif;
-    font-style: italic;
     text-transform: uppercase;
     font-size: clamp(2rem, 5vw, 3.75rem);
     line-height: 1;
@@ -3738,7 +3730,6 @@
   .tm-results {
     display: flex;
     font-family: "rader", sans-serif;
-    font-style: italic;
     text-transform: uppercase;
     font-size: clamp(3.5rem, 12vw, 9rem);
     line-height: 1;
@@ -3929,7 +3920,6 @@
 
   .tm-head h2 em {
     color: var(--maitrii-red);
-    font-style: italic;
   }
 
   .tm-head p {
@@ -3998,7 +3988,6 @@
 
   .tm-nm {
     font-family: "rader", sans-serif;
-    font-style: italic;
     font-size: 1.1rem;
   }
 
@@ -4032,7 +4021,6 @@
 
   .tm-stats-inner h3 em {
     color: var(--maitrii-red);
-    font-style: italic;
   }
 
   .tm-stat-block {
@@ -4045,7 +4033,6 @@
 
   .tm-num {
     font-family: "rader", sans-serif;
-    font-style: italic;
     font-size: clamp(2.25rem, 4.4vw, 3.5rem);
     color: var(--maitrii-red);
     line-height: 1;

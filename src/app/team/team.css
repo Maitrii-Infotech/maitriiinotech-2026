@@ -173,7 +173,6 @@ body {
 }
 .big-results {
   font-family: "DM Sans", sans-serif;
-  font-style: italic;
   font-weight: 800;
   font-size: clamp(110px, 21vw, 300px);
   letter-spacing: -0.045em;
@@ -404,7 +403,6 @@ body {
   max-width: 600px;
 }
 .team-head h2 em {
-  font-style: italic;
   font-weight: 800;
   background: linear-gradient(135deg, var(--orange-1), var(--orange-3));
   -webkit-background-clip: text;
@@ -561,7 +559,6 @@ body {
   z-index: 1;
 }
 .stats h3 em {
-  font-style: italic;
   font-weight: 800;
   background: linear-gradient(135deg, var(--orange-3), var(--orange-4));
   -webkit-background-clip: text;
