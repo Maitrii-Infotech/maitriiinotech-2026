@@ -95,7 +95,7 @@ export default function StickyCols() {
         <div className="col col-1">
           <div className="col-content">
             <div className="col-content-wrapper">
-              <h1 className="text-2xl font-bold leading-none">
+              <h1 className="font-rader text-2xl font-bold leading-none">
                 Enjoy the view
                 <br />
                 through—the wide
@@ -106,10 +106,10 @@ export default function StickyCols() {
               </h1>
               <div className="col-content-para flex items-center gap-4 justify-between">
                 <div className="flex items-center gap-0 justify-center">
-                  <h3 className="border px-3 py-1 rounded-full text-maitrii-red">1</h3>
-                  <h3 className="border px-3 py-1 rounded-full text-white/30">3</h3>
+                  <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">1</h3>
+                  <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
                 </div>
-                <p className={`text-[12px] font-medium ${!reveal ? "mr-6" : "mr-0"}`}>
+                <p className={`font-narrow text-[12px] font-medium ${!reveal ? "mr-6" : "mr-0"}`}>
                   Get closer to the desert nature than ever before
                   <br />
                   and admire this unique, breathtaking landscape.
@@ -134,7 +134,7 @@ export default function StickyCols() {
 
         <div className="col col-3">
           <div className="col-content-wrapper">
-            <h1 className="text-2xl font-bold leading-none">
+            <h1 className="font-rader text-2xl font-bold leading-none">
               Enjoy the view
               <br />
               through—the wide
@@ -149,12 +149,12 @@ export default function StickyCols() {
               }`}
             >
               <div className="flex items-center gap-0 justify-center">
-                <h3 className="border px-3 py-1 rounded-full text-maitrii-red">
+                <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">
                   {reveal ? "3" : "2"}
                 </h3>
-                <h3 className="border px-3 py-1 rounded-full text-white/30">3</h3>
+                <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
               </div>
-              <p className="text-[12px] font-medium">
+              <p className="font-narrow text-[12px] font-medium">
                 Get closer to the desert nature than ever before
                 <br />
                 and admire this unique, breathtaking landscape.
@@ -162,7 +162,7 @@ export default function StickyCols() {
             </div>
           </div>
           <div className="col-content-wrapper-2">
-            <h1 className="text-2xl font-bold leading-none">
+            <h1 className="font-rader text-2xl font-bold leading-none">
               Enjoy the view
               <br />
               through—the wide
@@ -173,7 +173,7 @@ export default function StickyCols() {
             </h1>
             <div className="col-content-para flex items-center gap-4 justify-between">
               <div className="flex items-center gap-0 justify-center"></div>
-              <p className={`text-[12px] font-medium ${!reveal ? "mr-0" : "mr-6"}`}>
+              <p className={`font-narrow text-[12px] font-medium ${!reveal ? "mr-0" : "mr-6"}`}>
                 Get closer to the desert nature than ever before
                 <br />
                 and admire this unique, breathtaking landscape.
