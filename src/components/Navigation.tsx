@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { LOGO } from "@/data/media";
 import ConsultButton from "@/components/ConsultButton";
 import { PRODUCTS } from "@/data/products";
+import { SOCIAL_LINKS } from "@/components/SocialIcons";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
@@ -233,16 +234,13 @@ export default function Navigation() {
               <p className="mn">Find Us</p>
             </div>
             <div className="nav-footer-item-copy">
-              <p className="mn">
-                <a href="#" target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                </a>
-              </p>
-              <p className="mn">
-                <a href="#" target="_blank" rel="noopener noreferrer">
-                  Github
-                </a>
-              </p>
+              {SOCIAL_LINKS.map((social) => (
+                <p className="mn" key={social.label}>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer">
+                    {social.label}
+                  </a>
+                </p>
+              ))}
             </div>
           </div>
           <div className="nav-footer-item">

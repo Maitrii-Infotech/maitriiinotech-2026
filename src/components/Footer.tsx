@@ -3,6 +3,8 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { PROJECT_IMAGES } from "@/data/media";
+import { PRODUCTS } from "@/data/products";
+import { SOCIAL_LINKS } from "@/components/SocialIcons";
 
 const CONTACT_ITEMS = [
   {
@@ -228,16 +230,12 @@ export default function Footer() {
             </p>
           </div>
           <div className="footer-col">
-            <p>Connect</p>
-            <p>
-              <a href="#">LinkedIn</a>
-            </p>
-            <p>
-              <a href="#">Github</a>
-            </p>
-            <p>
-              <a href="#">Twitter</a>
-            </p>
+            <p>Products</p>
+            {PRODUCTS.map((product) => (
+              <p key={product.slug}>
+                <Link href={`/product/${product.slug}`}>{product.name}</Link>
+              </p>
+            ))}
           </div>
           <div className="footer-col">
             <p>Resources</p>
@@ -251,6 +249,18 @@ export default function Footer() {
         </div>
         <div className="copyright-info">
           <p className="mn">© - Maitrii Infotech // 2026</p>
+          <div className="footer-social">
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                className="footer-social-icon"
+              >
+                <social.icon />
+              </a>
+            ))}
+          </div>
         </div>
         <div className="explosion-container" ref={explosionRef}></div>
       </div>
