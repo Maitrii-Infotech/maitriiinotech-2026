@@ -138,7 +138,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    overflow-x: hidden;
     z-index: 100;
   }
 
@@ -215,16 +214,90 @@
     transform-origin: left;
   }
 
-  /* 8 links — tighten the pill before the mobile switch so it clears
+  /* Products dropdown — hover/focus reveals a small menu below the link */
+  nav .nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  nav .nav-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translate(-50%, 10px) scale(0.96);
+    transform-origin: top center;
+    display: flex;
+    flex-direction: column;
+    min-width: 220px;
+    padding: 0.5em;
+    background-color: var(--bg);
+    border-radius: 1em;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 200;
+    /* close transition — smooth fade-out + slide-down + scale-down */
+    transition:
+      opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0s linear 0.25s;
+  }
+
+  /* invisible bridge that covers the gap between link and dropdown so
+     the mouse never leaves .nav-dropdown while moving to the panel */
+  nav .nav-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 1em;
+  }
+
+  nav .nav-dropdown:hover .nav-dropdown-menu,
+  nav .nav-dropdown:focus-within .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0) scale(1);
+    /* open transition — no visibility delay, smooth in */
+    transition:
+      opacity 0.3s cubic-bezier(0, 0, 0.2, 1),
+      transform 0.3s cubic-bezier(0, 0, 0.2, 1),
+      visibility 0s linear 0s;
+  }
+
+  nav .nav-dropdown-menu a {
+    padding: 0.65em 0.9em;
+    border-radius: 0.6em;
+    white-space: nowrap;
+  }
+
+  nav .nav-dropdown-menu a::after {
+    display: none;
+  }
+
+  nav .nav-dropdown-menu a:hover {
+    color: var(--maitrii-red);
+    background-color: color-mix(in srgb, var(--maitrii-red) 8%, transparent);
+  }
+
+  /* 9 links — tighten the pill before the mobile switch so it clears
      the logo and CTA on mid-size screens */
   @media (max-width: 1280px) {
     nav .nav-links-desktop {
-      gap: 1.1em;
-      padding: 0.55em 1.1em;
+      gap: 0.9em;
+      padding: 0.55em 1em;
     }
 
     nav .nav-links-desktop a {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
+    }
+
+    nav .nav-dropdown-menu {
+      min-width: 170px;
     }
   }
 
@@ -381,7 +454,7 @@
 
   .nav-overlay .nav-items .nav-item p {
     font-family: "Outfit", "rader", sans-serif;
-    font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+    font-size: clamp(1.4rem, 4vw, 2rem);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: -0.02em;
@@ -407,6 +480,31 @@
   .nav-overlay .nav-items .nav-item p a:hover {
     color: var(--maitrii-red);
     padding-left: 0.15em;
+  }
+
+  .nav-overlay .nav-items .nav-item-children {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 0.75em;
+    padding: 0 0 0.9em 0;
+  }
+
+  .nav-overlay .nav-items .nav-item-children a {
+    display: block;
+    font-family: "supply-mono", monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.55);
+    padding: 0.35em 0.8em;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    transition: color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .nav-overlay .nav-items .nav-item-children a:hover {
+    color: var(--maitrii-red);
+    border-color: var(--maitrii-red);
   }
 
   .nav-overlay .nav-footer {
@@ -1191,7 +1289,7 @@
     }
 
     .nav-overlay .nav-items .nav-item p {
-      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-size: clamp(1.1rem, 3.5vw, 1.5rem);
     }
 
     .nav-overlay .nav-footer {
@@ -1213,6 +1311,11 @@
     .nav-overlay .nav-footer-item:nth-child(1) .nav-footer-item-header,
     .nav-overlay .nav-footer-item:nth-child(2) .nav-footer-item-header {
       justify-content: center;
+    }
+
+    /* hide social / contact footer in mobile overlay */
+    .nav-overlay .nav-footer {
+      display: none;
     }
 
     nav {
@@ -1383,6 +1486,11 @@
       border-radius: 1em;
     }
 
+    .services .service-card-content h1 {
+      font-size: clamp(1.5rem, 6vw, 2.25rem);
+      overflow-wrap: break-word;
+    }
+
     .services .service-card-img {
       aspect-ratio: 5/3;
       border: 0.2em solid var(--fg);
@@ -1430,6 +1538,11 @@
 
     footer .footer-contact-line {
       max-width: 26ch;
+    }
+
+    footer .footer-contact-label {
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     footer .footer-row {
@@ -1586,132 +1699,186 @@
   }
 }
 
-/* ---------- sticky-cols ≤ 1000px (mobile stacked layout) ---------- */
+/* ---------- sticky-cols: mobile-only auto-carousel ----------
+   Independent from the desktop pin/scrub build above — desktop's base
+   .col/.col-1..4 rules and its min-width:1001px GSAP timeline are
+   untouched. On mobile the pinned-column structure is hidden and
+   replaced by a testimonial-style navy panel: the section scrolls
+   normally (no pin) while a GSAP-driven carousel auto-advances
+   sideways (GPU-only transforms). Reduced motion falls back to a
+   native scroll-snap track. */
+@media (min-width: 1001px) {
+  .sticky-cols-mobile {
+    display: none;
+  }
+}
+
 @media (max-width: 1000px) {
-  /* Remove the full-viewport pin; let content flow naturally */
-  .sticky-cols {
-    height: auto !important;
-    min-height: 0 !important;
+  .sticky-cols-wrapper {
+    display: none;
   }
 
-  .sticky-cols .sticky-cols-wrapper {
+  /* mirror the testimonials frame: white gutter around a navy panel */
+  .sticky-cols {
+    height: 100svh;
+    min-height: 0;
+    background-color: var(--bg);
+    padding: 1em;
+    overflow: visible;
+  }
+
+  .sticky-cols-mobile {
+    display: block;
+    height: 100%;
+  }
+
+  /* pre-hide the panel until the entrance (or reduced-motion static) state is set */
+  .sticky-cols:not(.scm--ready):not(.scm--static) .scm-panel {
+    visibility: hidden;
+  }
+
+  .scm-panel {
     position: relative;
-    height: auto !important;
+    height: 100%;
+    background: var(--gradient-navy);
+    border-radius: 1.25em;
+    padding: 1.5em 1.25em 1.75em 1.25em;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding: 2rem 1rem;
+    gap: 1.25em;
+    overflow: hidden;
+    will-change: transform;
   }
 
-  /* All columns become static, full-width stacked cards */
-  .sticky-cols .col {
-    position: relative !important;
-    width: 100% !important;
-    height: auto !important;
-    transform: none !important;
-    opacity: 1 !important;
-    scale: 1 !important;
+  .scm-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
   }
 
-  /* Col-1: text content card */
-  .sticky-cols .col-1 {
-    order: 1;
+  .scm-eyebrow {
+    color: var(--maitrii-red);
   }
 
-  .sticky-cols .col-1 .col-content {
-    height: auto;
-    padding: 0;
+  .scm-counter {
+    font-size: 1.1rem;
+    color: var(--bg);
   }
 
-  .sticky-cols .col-content-wrapper {
-    padding: 1.5rem !important;
-    height: auto !important;
-    border-radius: 1.25rem !important;
+  .scm-viewport {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
   }
 
-  .sticky-cols .col-content-wrapper-2 {
-    position: relative !important;
-    padding: 1.5rem !important;
-    height: auto !important;
+  .scm-track {
+    display: flex;
+    width: 100%;
+    gap: 1.25em;
+    will-change: transform;
   }
 
-  .sticky-cols .col-img-wrapper {
-    border-radius: 1.25rem !important;
+  .scm-slide {
+    flex: 0 0 100%;
   }
 
-  .sticky-cols .col h1 {
-    width: 100% !important;
-    font-size: 1.5rem !important;
+  .scm-card {
+    max-width: 420px;
+    margin: 0 auto;
+    background-color: var(--maitrii-navy-deep);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1.75em;
+    overflow: hidden;
   }
 
-  .sticky-cols .col p {
-    font-size: 0.8rem !important;
-  }
-
-  /* Col-2: image card — show the first image only, full-width */
-  .sticky-cols .col-2 {
-    order: 2;
-    transform: none !important;
-  }
-
-  .sticky-cols .col-2 .col-img {
-    height: auto;
-    padding: 0;
-  }
-
-  .sticky-cols .col-2 .col-img-1 {
+  .scm-media {
     position: relative;
-    height: 55vw;
-    max-height: 320px;
+    width: 100%;
+    aspect-ratio: 3 / 2;
   }
 
-  /* Hide the clip-path animated second image on mobile */
-  .sticky-cols .col-2 .col-img-2 {
-    display: none;
+  .scm-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
-  /* Col-3: second text block — show wrapper-1 only, hide the duplicate */
-  .sticky-cols .col-3 {
-    order: 3;
-    transform: none !important;
-  }
-
-  .sticky-cols .col-3 .col-content-wrapper-2 {
-    display: none;
-  }
-
-  .sticky-cols .col-3 .col-content-wrapper {
-    border-radius: 1.25rem !important;
-  }
-
-  /* Col-4: second image card */
-  .sticky-cols .col-4 {
-    order: 4;
-    transform: none !important;
-  }
-
-  .sticky-cols .col-4 .col-img {
-    height: auto;
-    padding: 0;
-  }
-
-  .sticky-cols .col-4 .col-img-1 {
-    position: relative;
-    height: 55vw;
-    max-height: 320px;
-  }
-
-  /* Lines should be visible by default (no SplitText animation on mobile) */
-  .sticky-cols .line {
-    transform: none !important;
-    opacity: 1 !important;
-  }
-
-  /* Content-para: stack on mobile */
-  .sticky-cols .col-content-para {
+  .scm-body {
+    padding: 1.5em;
+    display: flex;
     flex-direction: column;
-    align-items: flex-start !important;
-    gap: 0.75rem !important;
+    gap: 0.9em;
+  }
+
+  .scm-badge-num {
+    width: max-content;
+    font-family: "supply-mono", monospace;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: var(--maitrii-red);
+    border: 1px solid var(--maitrii-red);
+    border-radius: 999px;
+    padding: 0.3em 0.75em;
+  }
+
+  .scm-heading {
+    font-family: "rader", sans-serif;
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    line-height: 1.15;
+    color: var(--bg);
+  }
+
+  .scm-desc {
+    font-family: "formula-narrow", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--bg);
+    opacity: 0.7;
+  }
+
+  .scm-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .scm-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .scm-dot--active {
+    background-color: var(--maitrii-red);
+    transform: scale(1.7);
+  }
+
+  /* reduced-motion fallback: no pin, no autoplay — native swipe track */
+  .scm--static .scm-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .scm--static .scm-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scm--static .scm-slide {
+    scroll-snap-align: center;
+  }
+
+  .scm--static .scm-slide--clone,
+  .scm--static .scm-dots {
+    display: none;
   }
 }
 
@@ -3141,6 +3308,247 @@
   }
 }
 
+/* ---------- our products (server-rendered, no scroll animation) ----------
+   Hero reuses <SimpleHero /> (same as About/Careers/Contact) — only the
+   CTA row below the subtext is product-specific. */
+@layer components {
+  .prod-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    margin-top: 2.5em;
+  }
+
+  .prod-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.9em 1.6em;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    color: var(--bg);
+    font-family: "supply-mono", monospace;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease;
+  }
+
+  .prod-outline-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .prod-outline-btn svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .prod-showcase {
+    padding: 2em 2em 6em 2em;
+    background-color: var(--bg);
+  }
+
+  .prod-showcase-card {
+    max-width: 1200px;
+    margin: -6em auto 0 auto;
+    position: relative;
+    padding: 2.5em;
+    background-color: var(--bg2);
+    border: 1px solid rgba(11, 20, 40, 0.08);
+    border-radius: 2em;
+  }
+
+  .prod-showcase-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3em;
+    align-items: center;
+  }
+
+  .prod-showcase-summary {
+    font-size: 1.1rem;
+    color: var(--maitrii-navy);
+    opacity: 0.8;
+    margin-bottom: 1.5em;
+  }
+
+  .prod-visual {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 1.25em;
+    overflow: hidden;
+  }
+
+  .prod-visual-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .prod-visual-media--image {
+    object-fit: contain;
+    background-color: #fff;
+  }
+
+  .prod-visual-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-navy);
+  }
+
+  .prod-visual-fallback svg {
+    width: 4em;
+    height: 4em;
+    color: var(--maitrii-red);
+  }
+
+  .prod-features {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 6em 2em;
+  }
+
+  .prod-features-head {
+    max-width: 700px;
+    margin: 0 auto 3em auto;
+    text-align: center;
+  }
+
+  .prod-features-head h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    color: var(--maitrii-navy);
+    margin-bottom: 0.5em;
+  }
+
+  .prod-features-head p {
+    font-size: 1.05rem;
+    color: var(--maitrii-navy);
+    opacity: 0.7;
+  }
+
+  .prod-related-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75em;
+  }
+
+  .prod-grid-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 6em 2em;
+  }
+
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2em;
+  }
+
+  .prod-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 2.5em 2em;
+    background-color: var(--bg2);
+    border: 1px solid rgba(11, 20, 40, 0.08);
+    border-radius: 1.5em;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  }
+
+  .prod-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(11, 20, 40, 0.1);
+  }
+
+  .prod-card-icon {
+    width: 3.2em;
+    height: 3.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 1em;
+    background-color: rgba(230, 55, 70, 0.1);
+    border: 1px solid rgba(230, 55, 70, 0.2);
+    color: var(--maitrii-red);
+  }
+
+  .prod-card-icon svg {
+    width: 1.6em;
+    height: 1.6em;
+  }
+
+  .prod-card h2 {
+    color: var(--maitrii-navy);
+    font-size: 1.4rem;
+  }
+
+  .prod-card p {
+    font-size: 1rem;
+    color: var(--maitrii-navy);
+    opacity: 0.7;
+    flex: 1;
+  }
+
+  .prod-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    color: var(--maitrii-red);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .prod-card-link svg {
+    width: 1em;
+    height: 1em;
+    transition: transform 0.25s ease;
+  }
+
+  .prod-card:hover .prod-card-link svg {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 1000px) {
+    .prod-showcase {
+      padding: 1.5em 1.25em 4em 1.25em;
+    }
+
+    .prod-showcase-card {
+      margin-top: -3em;
+      padding: 1.5em;
+    }
+
+    .prod-showcase-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5em;
+    }
+
+    .prod-visual {
+      order: -1;
+    }
+
+    .prod-features {
+      padding: 4em 1.25em;
+    }
+
+    .prod-related-list {
+      grid-template-columns: 1fr;
+    }
+
+    .prod-grid-section {
+      padding: 4em 1.25em;
+    }
+
+    .prod-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
 /* ---------- contact page ---------- */
 @layer components {
   .contact-section {
@@ -3532,6 +3940,7 @@
 
   .abt-section-header h2 {
     margin-top: 0.4em;
+    font-size: clamp(2rem, 6vw, 4rem);
   }
 
   .abt-section-sub {

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function About() {
   return (
-    <div className="page about-page">
+    <div className="page about-page overflow-hidden">
       <AboutPageHero />
       <AboutMissionVision />
       <AboutStory />
