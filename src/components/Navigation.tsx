@@ -6,11 +6,17 @@ import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { LOGO } from "@/data/media";
 import ConsultButton from "@/components/ConsultButton";
+import { PRODUCTS } from "@/data/products";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
+  {
+    label: "Products",
+    href: "/product",
+    children: PRODUCTS.map((p) => ({ label: p.name, href: `/product/${p.slug}` })),
+  },
   { label: "Team", href: "/team" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Do I Need AI", href: "/do-i-need-ai" },
@@ -66,19 +72,18 @@ export default function Navigation() {
 
     gsap.to(openLabel, { y: "-1rem", duration: 0.3 });
     gsap.to(closeLabel, { y: "-1rem", duration: 0.3 });
-    gsap.to(navOverlay, {
-      opacity: 1,
-      duration: 0.3,
-      onComplete: () => {
-        isAnimating.current = false;
-      },
-    });
+    // backdrop snaps fully opaque immediately — it must never be caught
+    // mid-fade showing the page behind it while nav items are staggering in
+    gsap.set(navOverlay, { opacity: 1 });
     gsap.to(staggerTargets, {
       opacity: 1,
       y: "0%",
       duration: 0.75,
       stagger: 0.075,
       ease: "power4.out",
+      onComplete: () => {
+        isAnimating.current = false;
+      },
     });
 
     isOpen.current = true;
@@ -149,15 +154,33 @@ export default function Navigation() {
         </div>
 
         <div className="nav-links-desktop">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={pathname === item.href ? "active" : ""}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV_ITEMS.map((item) =>
+            item.children ? (
+              <div className="nav-dropdown" key={item.href}>
+                <Link
+                  href={item.href}
+                  className={pathname === item.href ? "active" : ""}
+                >
+                  {item.label}
+                </Link>
+                <div className="nav-dropdown-menu">
+                  {item.children.map((child) => (
+                    <Link key={child.href} href={child.href}>
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={pathname === item.href ? "active" : ""}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
         </div>
 
         <div className="nav-right">
@@ -192,6 +215,15 @@ export default function Navigation() {
                   {item.label}
                 </Link>
               </p>
+              {item.children && (
+                <div className="nav-item-children">
+                  {item.children.map((child) => (
+                    <Link key={child.href} href={child.href} onClick={closeMenu}>
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
         </div>

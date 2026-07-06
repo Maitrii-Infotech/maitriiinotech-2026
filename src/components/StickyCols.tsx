@@ -8,9 +8,16 @@ import { SplitText } from "gsap/SplitText";
 const IMG1 = "/stickycols/cap1-square.jpg";
 const IMG2 = "/stickycols/cap2-square.jpg";
 
+const SLIDE_TEXT = {
+  heading: "Enjoy the view through—the wide panoramic glass window",
+  desc: "Get closer to the desert nature than ever before and admire this unique, breathtaking landscape.",
+};
+const MOBILE_SLIDES = [IMG1, IMG2, IMG1];
+
 /** Pinned sticky-columns project showcase (ported from the capsule reference). */
 export default function StickyCols() {
   const [reveal, setReveal] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -87,6 +94,69 @@ export default function StickyCols() {
         tl.scrollTrigger?.kill();
         tl.kill();
         splits.forEach((s) => s.revert());
+      };
+    });
+
+    // mobile-only: testimonial-style panel with a GSAP auto-advancing
+    // carousel — section scrolls normally, no pin lock. Reduced motion
+    // falls back to a native scroll-snap track instead.
+    mm.add("(max-width: 1000px)", () => {
+      const panel = root.querySelector<HTMLElement>(".scm-panel");
+      const track = root.querySelector<HTMLElement>(".scm-track");
+      const slides = Array.from(root.querySelectorAll<HTMLElement>(".scm-slide"));
+      if (!panel || !track || slides.length < 2) return;
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        root.classList.add("scm--static");
+        return;
+      }
+
+      const realCount = MOBILE_SLIDES.length;
+      let autoplay: gsap.core.Timeline | null = null;
+
+      const ctx = gsap.context(() => {
+        // entrance reveal
+        gsap.set(panel, { y: 60, autoAlpha: 0 });
+        root.classList.add("scm--ready");
+        ScrollTrigger.create({
+          trigger: root,
+          start: "top 80%",
+          once: true,
+          onEnter: () =>
+            gsap.to(panel, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" }),
+        });
+
+        // auto-advancing carousel — the last slide is a clone of the
+        // first, so the repeat jumps back to x:0 invisibly
+        autoplay = gsap.timeline({ repeat: -1, paused: true });
+        for (let i = 1; i < slides.length; i++) {
+          autoplay.to(track, {
+            x: () => -(slides[i].offsetLeft - slides[0].offsetLeft),
+            delay: 2.6,
+            duration: 0.9,
+            ease: "power3.inOut",
+            onStart: () => setActiveSlide(i % realCount),
+          });
+        }
+        autoplay.set(track, { x: 0 });
+
+        // run only while the section is on screen
+        ScrollTrigger.create({
+          trigger: root,
+          start: "top 85%",
+          end: "bottom top",
+          onToggle: (self) => (self.isActive ? autoplay?.play() : autoplay?.pause()),
+        });
+      }, root);
+
+      // slide offsets are function-based; re-evaluate after orientation change
+      const onResize = () => autoplay?.invalidate();
+      window.addEventListener("resize", onResize);
+
+      return () => {
+        window.removeEventListener("resize", onResize);
+        ctx.revert();
       };
     });
 
@@ -197,6 +267,50 @@ export default function StickyCols() {
             <div className="col-img-wrapper">
               <img src={IMG1} alt="project" />
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* mobile-only auto-carousel (scrolls normally) — independent from the desktop pin above */}
+      <div className="sticky-cols-mobile">
+        <div className="scm-panel">
+          <div className="scm-top">
+            <p className="mn scm-eyebrow">( Projects )</p>
+            <p className="mn scm-counter">0{activeSlide + 1}</p>
+          </div>
+          <div className="scm-viewport" data-lenis-prevent>
+            <div className="scm-track">
+              {[...MOBILE_SLIDES, MOBILE_SLIDES[0]].map((img, i) => {
+                const isClone = i >= MOBILE_SLIDES.length;
+                const idx = i % MOBILE_SLIDES.length;
+                return (
+                  <div
+                    className={`scm-slide${isClone ? " scm-slide--clone" : ""}`}
+                    key={i}
+                    aria-hidden={isClone || undefined}
+                  >
+                    <div className="scm-card">
+                      <div className="scm-media">
+                        <img src={img} alt="project" />
+                      </div>
+                      <div className="scm-body">
+                        <span className="scm-badge-num">0{idx + 1}</span>
+                        <h3 className="scm-heading">{SLIDE_TEXT.heading}</h3>
+                        <p className="scm-desc">{SLIDE_TEXT.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          <div className="scm-dots" aria-hidden>
+            {MOBILE_SLIDES.map((_, i) => (
+              <span
+                key={i}
+                className={`scm-dot${i === activeSlide ? " scm-dot--active" : ""}`}
+              />
+            ))}
           </div>
         </div>
       </div>
