@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SpotlightGallery from "@/components/SpotlightGallery";
-import PortfolioGrid from "@/components/PortfolioGrid";
+import ProjectShowcase from "@/components/ProjectShowcase";
 import Testimonials from "@/components/Testimonials";
 import PortfolioCTA from "@/components/PortfolioCTA";
 
@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 export default function Portfolio() {
   return (
     <div className="page portfolio-page">
-      <SpotlightGallery />
-      <PortfolioGrid />
-      <Testimonials />
-      <PortfolioCTA />
+      {/* <SpotlightGallery /> */}
+      <ProjectShowcase />
+      {/* <Testimonials />
+      <PortfolioCTA /> */}
     </div>
   );
 }

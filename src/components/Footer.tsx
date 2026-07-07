@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { PROJECT_IMAGES } from "@/data/media";
+import { usePathname } from "next/navigation";
+import { LOGO, PROJECT_IMAGES } from "@/data/media";
+import { PRODUCTS } from "@/data/products";
+import { SOCIAL_LINKS } from "@/components/SocialIcons";
 
 const CONTACT_ITEMS = [
   {
+    heading: "Email",
     label: "utkarsh@maitriiinfotech.com",
     href: "mailto:utkarsh@maitriiinfotech.com",
     icon: (
@@ -16,6 +20,7 @@ const CONTACT_ITEMS = [
     ),
   },
   {
+    heading: "Phone",
     label: "+91 77920 77777",
     href: "tel:+917792077777",
     icon: (
@@ -29,6 +34,7 @@ const CONTACT_ITEMS = [
     ),
   },
   {
+    heading: "Address",
     label: "11/70 Madhyam Marg, Mansarovar, Jaipur - 302020",
     href: undefined,
     icon: (
@@ -44,6 +50,37 @@ const CONTACT_ITEMS = [
   },
 ];
 
+const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Home", href: "/" },
+      { label: "Portfolio", href: "/portfolio" },
+      { label: "Do I Need AI", href: "/do-i-need-ai" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Team", href: "/team" },
+      { label: "Services", href: "/services" },
+    ],
+  },
+  {
+    title: "Products",
+    links: PRODUCTS.map((p) => ({ label: p.name, href: `/product/${p.slug}` })),
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Blog", href: "#" },
+      { label: "Careers", href: "/careers" },
+    ],
+  },
+];
+
 const config = {
   gravity: 0.25,
   friction: 0.99,
@@ -54,6 +91,12 @@ const config = {
 };
 
 const IMAGE_PATHS = PROJECT_IMAGES;
+
+/* Applied via classList on a document.createElement'd <img> (not JSX), but the
+   literal string below still needs to live in this file so Tailwind's static
+   scan picks the utilities up and generates the CSS for them. */
+const PARTICLE_CLASS =
+  "explosion-particle-img absolute -bottom-[200px] left-1/2 h-auto w-[150px] -translate-x-1/2 rounded-2xl object-cover will-change-transform";
 
 class Particle {
   el: HTMLElement;
@@ -85,8 +128,14 @@ class Particle {
 
 /** Footer with a scroll-triggered image "explosion" (desktop only). */
 export default function Footer() {
+  const pathname = usePathname();
   const footerRef = useRef<HTMLElement>(null);
   const explosionRef = useRef<HTMLDivElement>(null);
+  // Link columns collapse to an accordion on mobile (footer was too tall
+  // with all 4 columns stacked open); md+ always shows them expanded.
+  const [openCols, setOpenCols] = useState<Record<string, boolean>>({});
+  const toggleCol = (title: string) =>
+    setOpenCols((prev) => ({ ...prev, [title]: !prev[title] }));
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -106,7 +155,7 @@ export default function Footer() {
       IMAGE_PATHS.forEach((path) => {
         const particle = document.createElement("img");
         particle.src = path;
-        particle.classList.add("explosion-particle-img");
+        particle.className = PARTICLE_CLASS;
         particle.style.width = `${config.imageSize}px`;
         explosion.appendChild(particle);
       });
@@ -162,97 +211,123 @@ export default function Footer() {
     };
   }, []);
 
+  // FUNDFLICK has its own standalone footer — don't stack the site footer on it.
+  if (pathname === "/product/fundflick") return null;
+
   return (
-    <footer ref={footerRef}>
-      <div className="footer-container">
-        <div className="footer-symbols footer-symbols-1">
-          <img src="/images/global/s6.png" alt="" />
-          <img src="/images/global/s6.png" alt="" />
-        </div>
-        <div className="footer-symbols footer-symbols-2">
-          <img src="/images/global/s6.png" alt="" />
-          <img src="/images/global/s6.png" alt="" />
-        </div>
-        <div className="footer-header">
-          <h1>Maitrii Infotech</h1>
+    <footer
+      ref={footerRef}
+      className="relative w-full min-h-[85svh] px-4 py-6 md:h-[85svh] md:p-8"
+    >
+      <div className="relative flex h-full w-full flex-col gap-10 overflow-hidden rounded-[2em] bg-gradient-navy px-6 py-10 text-white md:gap-12 md:px-14 md:py-14">
+        {/* top bar — logo (left) + social pills (right) */}
+        <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="flex flex-col items-start gap-3 text-left">
+            <Link
+              href="/"
+              aria-label="Maitrii Infotech home"
+              className="inline-flex items-center rounded-lg bg-bg px-3 py-2 transition-transform hover:scale-[1.03]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LOGO} alt="Maitrii Infotech" className="h-9 w-auto object-contain md:h-10" />
+            </Link>
+            <p className="max-w-[38ch] font-narrow text-sm text-white/60">
+              Feel free to reach out for any kind of query, we are available for you
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                className="flex items-center justify-center rounded-full border border-white/15 h-11 w-11 text-white/80 transition-all duration-300 hover:border-maitrii-red hover:text-maitrii-red hover:scale-105 active:scale-95 [&>svg]:h-5 [&>svg]:w-5"
+              >
+                <social.icon />
+              </a>
+            ))}
+          </div>
         </div>
 
-        <div className="footer-contact">
-          <p className="footer-contact-line">
-            Feel free to reach out for any kind of query, we are available for
-            you
-          </p>
-          <div className="footer-contact-items">
-            {CONTACT_ITEMS.map((item) =>
-              item.href ? (
-                <a key={item.label} className="footer-contact-item" href={item.href}>
-                  <span className="footer-contact-icon">{item.icon}</span>
-                  <span className="mn footer-contact-label">{item.label}</span>
-                </a>
-              ) : (
-                <div key={item.label} className="footer-contact-item">
-                  <span className="footer-contact-icon">{item.icon}</span>
-                  <span className="mn footer-contact-label">{item.label}</span>
+        <div className="relative h-px w-full bg-white/10" />
+
+        {/* contact + link columns, left-aligned */}
+        <div className="relative grid w-full grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-[1.3fr_1fr_1fr_1fr_1fr]">
+          <div className="flex flex-col gap-6">
+            {CONTACT_ITEMS.map((item) => (
+              <div key={item.heading}>
+                <p className="font-rader text-sm uppercase tracking-wider text-white font-bold">
+                  {item.heading}
+                </p>
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    className="mt-2 inline-block max-w-[30ch] font-narrow text-sm text-white/60 transition-colors hover:text-maitrii-red"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <p className="mt-2 max-w-[30ch] font-narrow text-sm text-white/60">
+                    {item.label}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {FOOTER_COLUMNS.map((col) => {
+            const isOpen = !!openCols[col.title];
+            return (
+              <div
+                key={col.title}
+                className="flex flex-col items-start gap-3 border-b border-white/10 pb-4 md:border-none md:pb-0"
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleCol(col.title)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-2 font-rader text-sm uppercase tracking-wider text-white font-bold md:pointer-events-none md:justify-start"
+                >
+                  {col.title}
+                  <span
+                    aria-hidden
+                    className={`text-base leading-none transition-transform md:hidden ${
+                      isOpen ? "rotate-45" : ""
+                    }`}
+                  >
+                    +
+                  </span>
+                </button>
+                <div
+                  className={`${isOpen ? "flex" : "hidden"} w-full flex-col items-start gap-3 md:flex`}
+                >
+                  {col.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="font-narrow text-sm text-white/50 transition-colors hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
                 </div>
-              )
-            )}
-          </div>
+              </div>
+            );
+          })}
         </div>
 
-        <div className="footer-row">
-          <div className="footer-col">
-            <p>Explore</p>
-            <p>
-              <Link href="/">Home</Link>
-            </p>
-            <p>
-              <Link href="/portfolio">Portfolio</Link>
-            </p>
-            <p>
-              <Link href="/do-i-need-ai">Do I Need AI</Link>
-            </p>
-            <p>
-              <Link href="/contact">Contact</Link>
-            </p>
-          </div>
-          <div className="footer-col">
-            <p>Company</p>
-            <p>
-              <Link href="/about">About</Link>
-            </p>
-            <p>
-              <Link href="/team">Team</Link>
-            </p>
-            <p>
-              <Link href="/services">Services</Link>
-            </p>
-          </div>
-          <div className="footer-col">
-            <p>Connect</p>
-            <p>
-              <a href="#">LinkedIn</a>
-            </p>
-            <p>
-              <a href="#">Github</a>
-            </p>
-            <p>
-              <a href="#">Twitter</a>
-            </p>
-          </div>
-          <div className="footer-col">
-            <p>Resources</p>
-            <p>
-              <a href="#">Blog</a>
-            </p>
-            <p>
-              <Link href="/careers">Careers</Link>
-            </p>
-          </div>
-        </div>
-        <div className="copyright-info">
-          <p className="mn">© - Maitrii Infotech // 2026</p>
-        </div>
-        <div className="explosion-container" ref={explosionRef}></div>
+        <div className="relative mt-auto h-px w-full bg-white/10" />
+
+        {/* copyright */}
+        <p className="relative font-rader text-xs uppercase tracking-widest text-white/60">
+          &copy; Maitrii Infotech // 2026
+        </p>
+
+        <div
+          ref={explosionRef}
+          className="pointer-events-none absolute bottom-0 left-0 h-[200%] w-full overflow-hidden max-[1000px]:hidden"
+        />
       </div>
     </footer>
   );
