@@ -94,13 +94,13 @@ export default function ProductTestimonials({
           <button
             onClick={prevSlide}
             aria-label="Previous testimonial"
-            className={`absolute left-1 md:-left-14 z-10 flex h-10 w-10 items-center justify-center rounded-full border bg-white shadow-sm transition-transform hover:scale-105 active:scale-95 ${theme.cardBorder} text-slate-700 hover:text-slate-900`}
+            className={`absolute left-0 md:-left-14 z-10 flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full border bg-white shadow-sm transition-transform hover:scale-105 active:scale-95 ${theme.cardBorder} text-slate-700 hover:text-slate-900`}
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
           </button>
 
           {/* Testimonial Active Card */}
-          <div className="w-full overflow-hidden px-10 md:px-4">
+          <div className="w-full overflow-hidden px-14 md:px-4">
             <div
               key={currentIndex}
               className={`ff-card p-8 md:p-12 min-h-[220px] flex flex-col justify-between animate-fade-up ${theme.cardBg} border ${theme.cardBorder}`}
@@ -123,9 +123,9 @@ export default function ProductTestimonials({
           <button
             onClick={nextSlide}
             aria-label="Next testimonial"
-            className={`absolute right-1 md:-right-14 z-10 flex h-10 w-10 items-center justify-center rounded-full border bg-white shadow-sm transition-transform hover:scale-105 active:scale-95 ${theme.cardBorder} text-slate-700 hover:text-slate-900`}
+            className={`absolute right-0 md:-right-14 z-10 flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full border bg-white shadow-sm transition-transform hover:scale-105 active:scale-95 ${theme.cardBorder} text-slate-700 hover:text-slate-900`}
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
           </button>
         </div>
 

@@ -631,12 +631,7 @@
   }
 
   .hero-line--1 {
-    padding-left: 0.35rem;
     overflow: visible !important;
-  }
-
-  .hero-line--2 {
-    margin-left: 8vw;
   }
 
   .hero-line--3,
@@ -645,7 +640,6 @@
   }
 
   .hero-line--3 {
-    margin-left: 3vw;
     overflow: visible !important;
   }
 
@@ -657,7 +651,6 @@
   }
 
   .hero-line--4 {
-    margin-left: 12vw;
     margin-top: 0.18em;
     overflow: hidden;
   }
@@ -1191,13 +1184,6 @@
       line-height: 1.08;
     }
 
-    /* stack flush-left on small screens — no editorial indents */
-    .hero-line--2,
-    .hero-line--3,
-    .hero-line--4 {
-      margin-left: 0;
-    }
-
     /* desktop's extra top gap before "Business" isn't wanted on mobile */
     .hero-line--4 {
       margin-top: 0;
@@ -1317,6 +1303,10 @@
 
     .services-header {
       height: max-content;
+    }
+
+    .services-header .services-header-title {
+      margin-bottom: 2em;
     }
 
     .services {
@@ -2018,15 +2008,13 @@
     .why-left {
       position: relative;
       top: 0;
+      padding: 1.75em;
     }
 
     .why-heading {
-      font-size: 3.5rem;
-    }
-
-    .why-left::before {
-      font-size: 10rem;
-      top: -0.25em;
+      font-size: clamp(2rem, 9vw, 3rem);
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     .why-row-title {
