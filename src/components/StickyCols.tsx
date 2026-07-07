@@ -116,20 +116,15 @@ export default function StickyCols() {
       let autoplay: gsap.core.Timeline | null = null;
 
       const ctx = gsap.context(() => {
-        // entrance reveal
+        // entrance reveal — plays immediately on mount, no ScrollTrigger
         gsap.set(panel, { y: 60, autoAlpha: 0 });
         root.classList.add("scm--ready");
-        ScrollTrigger.create({
-          trigger: root,
-          start: "top 80%",
-          once: true,
-          onEnter: () =>
-            gsap.to(panel, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" }),
-        });
+        gsap.to(panel, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" });
 
         // auto-advancing carousel — the last slide is a clone of the
-        // first, so the repeat jumps back to x:0 invisibly
-        autoplay = gsap.timeline({ repeat: -1, paused: true });
+        // first, so the repeat jumps back to x:0 invisibly. Runs continuously,
+        // not gated by scroll visibility.
+        autoplay = gsap.timeline({ repeat: -1 });
         for (let i = 1; i < slides.length; i++) {
           autoplay.to(track, {
             x: () => -(slides[i].offsetLeft - slides[0].offsetLeft),
@@ -140,14 +135,6 @@ export default function StickyCols() {
           });
         }
         autoplay.set(track, { x: 0 });
-
-        // run only while the section is on screen
-        ScrollTrigger.create({
-          trigger: root,
-          start: "top 85%",
-          end: "bottom top",
-          onToggle: (self) => (self.isActive ? autoplay?.play() : autoplay?.pause()),
-        });
       }, root);
 
       // slide offsets are function-based; re-evaluate after orientation change
