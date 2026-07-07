@@ -13,11 +13,10 @@ export const metadata: Metadata = {
 export default function Portfolio() {
   return (
     <div className="page portfolio-page">
-      <SpotlightGallery />
+      {/* <SpotlightGallery /> */}
       <ProjectShowcase />
-      <Testimonials />
-      <PortfolioCTA />
+      {/* <Testimonials />
+      <PortfolioCTA /> */}
     </div>
   );
 }
-

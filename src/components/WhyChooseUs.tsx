@@ -1,10 +1,28 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const REASONS = [
+export interface Reason {
+  title: string;
+  desc: string;
+}
+
+export interface WhyChooseUsProps {
+  eyebrow?: string;
+  title?: React.ReactNode;
+  subtitle?: string;
+  reasons?: Reason[];
+  theme?: {
+    bg?: string;     // e.g. "var(--ff-canvas-light)" or "#ffffff"
+    text?: string;   // e.g. "var(--ff-navy)" or "#1a2138"
+    accent?: string; // e.g. "var(--ff-blue)" or "#3b82f6"
+  };
+  className?: string;
+}
+
+const DEFAULT_REASONS: Reason[] = [
   {
     title: "End-to-End Expertise",
     desc: "From strategy and design to deployment, one team owns the entire stack.",
@@ -24,7 +42,22 @@ const REASONS = [
 ];
 
 /** Awwwards-style "Why Choose Us" — gravity heading + scroll-revealed reason rows. */
-export default function WhyChooseUs() {
+export default function WhyChooseUs({
+  eyebrow = "( Why Choose Us )",
+  title = (
+    <>
+      Built
+      <br />
+      to stand
+      <br />
+      out
+    </>
+  ),
+  subtitle = "We blend award-worthy design with production-grade engineering — one team, end to end.",
+  reasons = DEFAULT_REASONS,
+  theme,
+  className = "",
+}: WhyChooseUsProps) {
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -35,11 +68,38 @@ export default function WhyChooseUs() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       // Keep everything visible, skip motion.
-      gsap.set(root.querySelectorAll(".why-line"), { scaleX: 1 });
+      gsap.set(root.querySelectorAll(".why-line, .why-heading-rule"), { scaleX: 1 });
       return;
     }
 
     const ctx = gsap.context(() => {
+      // Left column — eyebrow, heading, rule, sub stagger in
+      gsap.from(root.querySelectorAll(".why-left > *:not(.why-heading-rule)"), {
+        y: 50,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: root.querySelector(".why-left"),
+          start: "top 80%",
+          once: true,
+        },
+      });
+
+      // Accent rule draws in after the heading lands
+      gsap.to(root.querySelector(".why-heading-rule"), {
+        scaleX: 1,
+        duration: 0.8,
+        delay: 0.35,
+        ease: "power3.inOut",
+        scrollTrigger: {
+          trigger: root.querySelector(".why-left"),
+          start: "top 80%",
+          once: true,
+        },
+      });
+
       // Reason rows — divider draw + content fade-up
       gsap.utils.toArray<HTMLElement>(".why-row").forEach((row) => {
         const line = row.querySelector(".why-line");
@@ -60,26 +120,27 @@ export default function WhyChooseUs() {
     return () => ctx.revert();
   }, []);
 
+  // Map theme variables to CSS variables passed as inline styles
+  const styleVariables = theme
+    ? ({
+        "--why-bg": theme.bg,
+        "--why-text": theme.text,
+        "--why-accent": theme.accent,
+      } as React.CSSProperties)
+    : undefined;
+
   return (
-    <section className="why-us" ref={rootRef}>
+    <section className={`why-us ${className}`} ref={rootRef} style={styleVariables}>
       <div className="why-inner">
         <div className="why-left">
-          <p className="mn why-eyebrow">( Why Choose Us )</p>
-          <h2 className="why-heading">
-            Built
-            <br />
-            to stand
-            <br />
-            out
-          </h2>
-          <p className="why-sub">
-            We blend award-worthy design with production-grade engineering —
-            one team, end to end.
-          </p>
+          <p className="mn why-eyebrow">{eyebrow}</p>
+          <h2 className="why-heading">{title}</h2>
+          <span className="why-heading-rule" aria-hidden />
+          <p className="why-sub">{subtitle}</p>
         </div>
 
         <div className="why-right">
-          {REASONS.map((r, i) => (
+          {reasons.map((r, i) => (
             <div className="why-row" key={r.title}>
               <span className="why-line" aria-hidden />
               <div className="why-row-inner">
@@ -99,3 +160,4 @@ export default function WhyChooseUs() {
     </section>
   );
 }
+

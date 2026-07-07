@@ -3,6 +3,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Product } from "@/data/products";
 import ConsultButton from "@/components/ConsultButton";
 import SimpleHero from "@/components/SimpleHero";
+import Faq, { type FaqItem } from "@/components/Faq";
+import WhyChooseUs, { type Reason } from "@/components/WhyChooseUs";
 
 /**
  * Shared "our products" detail template — server-rendered, no scroll
@@ -11,9 +13,19 @@ import SimpleHero from "@/components/SimpleHero";
 export default function ProductDetail({
   product,
   others,
+  faq,
+  reasons,
+  whyEyebrow,
+  whyTitle,
+  whySubtitle,
 }: {
   product: Product;
   others: Product[];
+  faq?: FaqItem[];
+  reasons?: Reason[];
+  whyEyebrow?: string;
+  whyTitle?: React.ReactNode;
+  whySubtitle?: string;
 }) {
   return (
     <>
@@ -103,6 +115,32 @@ export default function ProductDetail({
         </div>
       </section>
 
+      {/* Why Choose Us Section */}
+      {reasons && (
+        <WhyChooseUs
+          eyebrow={whyEyebrow}
+          title={whyTitle}
+          subtitle={whySubtitle}
+          reasons={reasons}
+        />
+      )}
+
+      {/* FAQ Section */}
+      {faq && (
+        <Faq
+          items={faq}
+          theme={{
+            eyebrowText: "text-maitrii-red",
+            eyebrowBg: "bg-maitrii-red/10",
+            titleText: "text-maitrii-navy",
+            questionText: "text-maitrii-navy",
+            answerText: "text-maitrii-navy/80",
+            border: "border-black/5",
+            accentHover: "hover:text-maitrii-red",
+          }}
+        />
+      )}
+
       <section className="svcd-related">
         <h2 className="mn svcd-related-label">Explore other products</h2>
         <div className="prod-related-list">
@@ -128,3 +166,4 @@ export default function ProductDetail({
     </>
   );
 }
+

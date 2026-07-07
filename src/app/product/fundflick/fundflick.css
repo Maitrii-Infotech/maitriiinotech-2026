@@ -1,0 +1,59 @@
+/* FUNDFLICK micro-page — its own product brand palette (navy/blue/emerald/
+   amber/violet), scoped to `.ff-scope` only. Deliberate exception to the
+   sitewide navy/red tokens: FUNDFLICK is a distinct external product with
+   its own established brand, not a Maitrii-branded surface. Fonts stay the
+   project's own (font-rader / font-narrow / font-mono) — only color changes. */
+@layer components {
+  .ff-scope {
+    --ff-canvas-light: #f7f8fa;
+    --ff-canvas-dark: #0f1729;
+    --ff-navy: #1a2138;
+    --ff-blue: #3b82f6;
+    --ff-blue-tint: #eff6ff;
+    --ff-emerald: #10b981;
+    --ff-emerald-tint: #ecfdf5;
+    --ff-amber: #f59e0b;
+    --ff-amber-tint: #fffbeb;
+    --ff-red: #ef4444;
+    --ff-violet: #8b5cf6;
+    --ff-slate: #64748b;
+    --ff-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+    --ff-shadow-lg: 0 18px 48px rgba(15, 23, 41, 0.18);
+
+    background: var(--ff-canvas-light);
+  }
+
+  .ff-gradient-text {
+    background: linear-gradient(90deg, var(--ff-blue), var(--ff-violet), var(--ff-emerald));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: ffGradientShift 3s ease infinite;
+  }
+
+  /* No default background — each usage sets its own (bg-white / bg-(--ff-navy))
+     so a Tailwind bg-* utility on the element always wins. */
+  .ff-card {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    box-shadow: var(--ff-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ff-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+  }
+}
+
+@keyframes ffGradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}

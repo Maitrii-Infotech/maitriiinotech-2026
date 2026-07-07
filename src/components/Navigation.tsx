@@ -145,6 +145,10 @@ export default function Navigation() {
     };
   }, []);
 
+  // FUNDFLICK has its own standalone navbar (own brand, opens in a new tab
+  // from here) — don't stack the site nav on top of it.
+  if (pathname === "/product/fundflick") return null;
+
   return (
     <>
       <nav>
@@ -166,7 +170,12 @@ export default function Navigation() {
                 </Link>
                 <div className="nav-dropdown-menu">
                   {item.children.map((child) => (
-                    <Link key={child.href} href={child.href}>
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {child.label}
                     </Link>
                   ))}
@@ -219,7 +228,13 @@ export default function Navigation() {
               {item.children && (
                 <div className="nav-item-children">
                   {item.children.map((child) => (
-                    <Link key={child.href} href={child.href} onClick={closeMenu}>
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={closeMenu}
+                    >
                       {child.label}
                     </Link>
                   ))}

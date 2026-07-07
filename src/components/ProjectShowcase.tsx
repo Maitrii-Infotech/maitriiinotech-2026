@@ -1,290 +1,421 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import * as THREE from "three";
 import { PORTFOLIO_PROJECTS } from "@/data/portfolio";
-import CanvasEraser from "@/components/CanvasEraser";
-import BulgeGrid from "@/components/BulgeGrid";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Immersive Garden-inspired project showcase.
+ * WebGL bulge showcase — faithful port of Robin Payot's Codrops "bulge effect"
+ * demo 1 (https://github.com/Robpayot/webgl-distortion-bulge-effect), re-themed
+ * to the Maitrii brand and driven by real portfolio data.
  *
- * Top half:   vertical text list with floating cursor-follow image preview.
- * Bottom half: 12-col asymmetric editorial grid with scroll-triggered reveals.
+ * Demo-1 recreated 1:1:
+ *  - Vertical zig-zag column of rounded image cards (odd/even offset ±15vw).
+ *  - Each card scales in with a bounce + its title reveals as it enters view.
+ *  - Bulge shader magnifies UVs radially around the cursor on hover; the exact
+ *    intro logic (uBulge 1→0, uIntro 0→1, uMouseIntro bottom-center) is ported
+ *    from the original Card.js.
  *
- * The editorial grid images get a WebGL bulge-on-hover overlay (BulgeGrid) —
- * everything else here is CSS + GSAP only.
+ * Difference from the original: instead of one <canvas> (WebGL context) per card
+ * — which would blow the browser's ~16-context limit with 14 projects — ALL
+ * cards share ONE fixed transparent canvas. Each card's textured plane is synced
+ * every frame to its `.wgl-card__content` DOM rect (so it inherits the CSS
+ * bounce/scroll transforms for free). The original's ambient background noise
+ * shader is replaced by a scoped CSS brand backdrop.
+ *
+ * Fallback: touch / reduced-motion / no-WebGL → the DOM <img> stays visible and
+ * only the CSS bounce-in plays (no bulge).
  */
 
-/* ── Layout pattern per card (cycles through these) ───── */
-const LAYOUT_PATTERN = [
-  "card-hero",          // 0 → full-width
-  "card-large-left",    // 1 → 7-col left
-  "card-small-right",   // 2 → 5-col right (offset down)
-  "card-wide-center",   // 3 → 10-col centered
-  "card-small-left",    // 4 → 5-col left (offset down)
-  "card-large-right",   // 5 → 7-col right
-  "card-triple",        // 6 → 4-col each (3 in a row)
-  "card-triple",        // 7
-  "card-triple",        // 8
-  "card-medium-left",   // 9 → 6-col left
-  "card-medium-right",  // 10 → 6-col right
-  "card-hero",          // 11 → full-width (restart)
-  "card-large-right",   // 12
-  "card-small-left",    // 13
-];
+/* Original demo GUI defaults */
+const STRENGTH = 1.1;
+const RADIUS = 0.95;
+
+const VERT = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+/* Ported from main.frag — bulge + cover-fit + rounded-corner SDF mask */
+const FRAG = /* glsl */ `
+  precision highp float;
+
+  uniform sampler2D uTexture;
+  uniform vec2  uTexSize;
+  uniform vec2  uPlaneSize;
+  uniform vec2  uMouse;       // 0..1, v up (live cursor)
+  uniform vec2  uMouseIntro;  // bulge center before intro completes
+  uniform float uIntro;       // 0..1
+  uniform float uBulge;       // 0..1 hover/intro mix
+  uniform float uStrength;
+  uniform float uRadius;
+  uniform float uRadiusPx;    // corner radius (px)
+  uniform float uReveal;      // 0..1 fade/clip with the CSS bounce-in
+
+  varying vec2 vUv;
+
+  vec2 bulge(vec2 uv, vec2 center) {
+    uv -= center;
+    float dist = length(uv) / uRadius;
+    float distPow = pow(dist, 4.0);
+    float strengthAmount = uStrength / (1.0 + distPow);
+    uv *= (1.0 - uBulge) + uBulge * strengthAmount;
+    uv += center;
+    return uv;
+  }
+
+  // object-fit: cover — matches the DOM <img> fallback
+  vec2 coverUV(vec2 uv) {
+    vec2 ratio = vec2(
+      min((uPlaneSize.x / uPlaneSize.y) / (uTexSize.x / uTexSize.y), 1.0),
+      min((uPlaneSize.y / uPlaneSize.x) / (uTexSize.y / uTexSize.x), 1.0)
+    );
+    return vec2(
+      uv.x * ratio.x + (1.0 - ratio.x) * 0.5,
+      uv.y * ratio.y + (1.0 - ratio.y) * 0.5
+    );
+  }
+
+  void main() {
+    vec2 cover = coverUV(vUv);
+    vec2 mixMouse = mix(uMouseIntro, uMouse, uIntro);
+    vec2 buv = bulge(cover, mixMouse);
+
+    vec3 col = texture2D(uTexture, buv).rgb;
+
+    // rounded-rect corner mask (SDF)
+    vec2 p = (vUv - 0.5) * uPlaneSize;
+    vec2 halfSize = uPlaneSize * 0.5;
+    vec2 q = abs(p) - (halfSize - uRadiusPx);
+    float d = length(max(q, 0.0)) - uRadiusPx;
+    float mask = 1.0 - smoothstep(-1.0, 1.0, d);
+
+    gl_FragColor = vec4(col, mask * uReveal);
+  }
+`;
+
+type Entry = {
+  el: HTMLElement;
+  card: HTMLElement;
+  mesh: THREE.Mesh;
+  mat: THREE.ShaderMaterial;
+  mouse: THREE.Vector2; // target
+  ready: boolean;
+  shown: boolean;
+};
 
 export default function ProjectShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
-  const previewImgRef = useRef<HTMLImageElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const mousePos = useRef({ x: 0, y: 0 });
-  const rafId = useRef<number>(0);
-
-  /* ── Floating preview follows the cursor ──────────────── */
-  const updatePreviewPosition = useCallback(() => {
-    const el = previewRef.current;
-    if (!el) return;
-    const w = el.offsetWidth;
-    const h = el.offsetHeight;
-    // offset so the preview doesn't sit right under the cursor
-    const x = mousePos.current.x - w / 2;
-    const y = mousePos.current.y - h - 30;
-    gsap.to(el, {
-      left: x,
-      top: y,
-      duration: 0.4,
-      ease: "power2.out",
-      overwrite: true,
-    });
-    rafId.current = requestAnimationFrame(updatePreviewPosition);
-  }, []);
-
-  const handleListMouseMove = useCallback(
-    (e: React.MouseEvent) => {
-      mousePos.current = { x: e.clientX, y: e.clientY };
-    },
-    []
-  );
-
-  const handleItemEnter = useCallback(
-    (index: number) => {
-      setActiveIndex(index);
-      if (previewImgRef.current) {
-        previewImgRef.current.src = PORTFOLIO_PROJECTS[index].image;
-      }
-      previewRef.current?.classList.add("is-visible");
-      cancelAnimationFrame(rafId.current);
-      rafId.current = requestAnimationFrame(updatePreviewPosition);
-    },
-    [updatePreviewPosition]
-  );
-
-  const handleListLeave = useCallback(() => {
-    setActiveIndex(null);
-    previewRef.current?.classList.remove("is-visible");
-    cancelAnimationFrame(rafId.current);
-  }, []);
-
-  /* ── GSAP scroll-triggered card reveals ───────────────── */
   useEffect(() => {
-    const section = sectionRef.current;
-    const grid = gridRef.current;
-    if (!section || !grid) return;
+    const track = trackRef.current;
+    if (!track) return;
 
-    const reduce = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reduce) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-    const ctx = gsap.context(() => {
-      /* Header fade-up */
-      gsap.from(".project-showcase-header", {
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".project-showcase-header",
-          start: "top 85%",
-          once: true,
+    const cards = Array.from(track.querySelectorAll<HTMLElement>(".wgl-card"));
+
+    /* ── Static / no-WebGL path: just the CSS bounce-in via IntersectionObserver ── */
+    if (reduce || !finePointer) {
+      const io = new IntersectionObserver(
+        (obs) =>
+          obs.forEach((o) => {
+            if (o.isIntersecting) o.target.classList.add("is-visible");
+          }),
+        { threshold: 0.15 }
+      );
+      cards.forEach((c) => io.observe(c));
+      return () => io.disconnect();
+    }
+
+    const contents = cards.map((c) =>
+      c.querySelector<HTMLElement>(".wgl-card__content")!
+    );
+
+    const canvas = document.createElement("canvas");
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+      });
+    } catch {
+      // WebGL unavailable → CSS-only fallback
+      const io = new IntersectionObserver(
+        (obs) =>
+          obs.forEach((o) => {
+            if (o.isIntersecting) o.target.classList.add("is-visible");
+          }),
+        { threshold: 0.15 }
+      );
+      cards.forEach((c) => io.observe(c));
+      return () => io.disconnect();
+    }
+
+    canvas.className = "wgl-canvas";
+    document.body.appendChild(canvas);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(0, 1, 1, 0, -1000, 1000);
+    const geometry = new THREE.PlaneGeometry(1, 1);
+    const loader = new THREE.TextureLoader();
+
+    const setSize = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      renderer.setSize(w, h);
+      camera.left = 0;
+      camera.right = w;
+      camera.top = h;
+      camera.bottom = 0;
+      camera.updateProjectionMatrix();
+    };
+    setSize();
+
+    const radiusPx = () => 0.03 * window.innerWidth; // matches CSS border-radius: 3vw
+
+    const entries: Entry[] = contents.map((el, i) => {
+      const src = el.querySelector("img")?.getAttribute("src") ?? "";
+
+      const entry: Entry = {
+        el,
+        card: cards[i],
+        mesh: null as unknown as THREE.Mesh,
+        mat: null as unknown as THREE.ShaderMaterial,
+        mouse: new THREE.Vector2(0.5, 0.5),
+        ready: false,
+        shown: false,
+      };
+
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: VERT,
+        fragmentShader: FRAG,
+        transparent: true,
+        uniforms: {
+          uTexture: { value: null },
+          uTexSize: { value: new THREE.Vector2(1, 1) },
+          uPlaneSize: { value: new THREE.Vector2(1, 1) },
+          uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+          uMouseIntro: { value: new THREE.Vector2(0.5, 0.0) },
+          uIntro: { value: 0 },
+          uBulge: { value: 0 },
+          uStrength: { value: STRENGTH },
+          uRadius: { value: RADIUS },
+          uRadiusPx: { value: radiusPx() },
+          uReveal: { value: 0 },
         },
       });
 
-      /* List items stagger */
-      gsap.from(".project-list-item", {
-        y: 30,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.06,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".project-list",
-          start: "top 80%",
-          once: true,
+      loader.load(
+        src,
+        (tex) => {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          mat.uniforms.uTexture.value = tex;
+          mat.uniforms.uTexSize.value.set(tex.image.width, tex.image.height);
+          entry.ready = true;
+          // Texture loaded → hide the DOM <img>; the plane (behind the
+          // transparent card) is now the visible image. On failure the class is
+          // never added, so the <img> remains as fallback.
+          el.classList.add("wgl-ready");
         },
-      });
-
-      /* Grid cards — each card animates in when it enters viewport */
-      const cards = gsap.utils.toArray<HTMLElement>(
-        grid.querySelectorAll(".project-editorial-card")
+        undefined,
+        () => {
+          /* texture failed → plane stays hidden, DOM <img> shows through */
+        }
       );
 
-      cards.forEach((card, i) => {
-        const isOdd = i % 2 !== 0;
-        gsap.from(card, {
-          y: 80,
-          opacity: 0,
-          scale: 0.96,
-          rotation: isOdd ? 1 : -1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 90%",
-            once: true,
-          },
-        });
+      const mesh = new THREE.Mesh(geometry, mat);
+      mesh.frustumCulled = false;
+      mesh.visible = false;
+      scene.add(mesh);
+      entry.mesh = mesh;
+      entry.mat = mat;
+      return entry;
+    });
 
-        /* Parallax on the image inside the card */
-        const img = card.querySelector(".card-image-wrapper img");
-        if (img) {
-          gsap.to(img, {
-            yPercent: -8,
-            ease: "none",
-            scrollTrigger: {
-              trigger: card,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1,
-            },
-          });
-        }
+    /* ── Intro reveal on scroll (ports Card.js show/hide) ── */
+    const show = (e: Entry) => {
+      e.shown = true;
+      e.card.classList.add("is-visible");
+      const u = e.mat.uniforms;
+      gsap.killTweensOf([u.uBulge, u.uIntro, u.uReveal]);
+      gsap.fromTo(u.uReveal, { value: 0 }, { value: 1, duration: 0.5 });
+      gsap.fromTo(
+        u.uBulge,
+        { value: 1 },
+        { value: 0, duration: 1.8, ease: "power3.out" }
+      );
+      gsap.to(u.uIntro, { value: 1, duration: 5 });
+    };
+    const hide = (e: Entry) => {
+      e.shown = false;
+      e.card.classList.remove("is-visible");
+      const u = e.mat.uniforms;
+      gsap.killTweensOf([u.uBulge, u.uIntro, u.uReveal]);
+      gsap.to(u.uReveal, { value: 0, duration: 0.4 });
+      gsap.to(u.uBulge, { value: 1, duration: 1.8, ease: "power3.out" });
+      gsap.to(u.uIntro, { value: 0, duration: 1 });
+    };
+
+    const io = new IntersectionObserver(
+      (obs) =>
+        obs.forEach((o) => {
+          const e = entries.find((x) => x.card === o.target);
+          if (!e) return;
+          if (o.isIntersecting) show(e);
+          else hide(e);
+        }),
+      { threshold: 0.0 }
+    );
+    entries.forEach((e) => io.observe(e.card));
+
+    /* ── Hover bulge (ports Card.js mouse handlers) ── */
+    const onEnter = (e: Entry) => () => {
+      const u = e.mat.uniforms;
+      gsap.to(u.uIntro, { value: 1, duration: 5, ease: "expo.out" });
+      gsap.to(u.uBulge, { value: 1, duration: 1, ease: "expo.out", overwrite: true });
+    };
+    const onLeave = (e: Entry) => () => {
+      gsap.to(e.mat.uniforms.uBulge, {
+        value: 0,
+        duration: 1,
+        ease: "expo.out",
+        overwrite: true,
       });
-    }, section);
+    };
+    const onMove = (e: Entry) => (ev: MouseEvent) => {
+      const r = e.el.getBoundingClientRect();
+      e.mouse.set(
+        gsap.utils.clamp(0, 1, (ev.clientX - r.left) / r.width),
+        gsap.utils.clamp(0, 1, 1 - (ev.clientY - r.top) / r.height)
+      );
+    };
+    const handlers = entries.map((e) => {
+      const enter = onEnter(e);
+      const leave = onLeave(e);
+      const move = onMove(e);
+      e.el.addEventListener("mouseenter", enter);
+      e.el.addEventListener("mouseleave", leave);
+      e.el.addEventListener("mousemove", move);
+      return { e, enter, leave, move };
+    });
 
-    return () => ctx.revert();
-  }, []);
+    /* ── Render loop — sync planes to live DOM rects ── */
+    let running = true;
+    let raf = 0;
+    const render = () => {
+      if (!running) return;
+      const H = window.innerHeight;
+      const rPx = radiusPx();
+      for (const e of entries) {
+        if (!e.ready) {
+          e.mesh.visible = false;
+          continue;
+        }
+        const r = e.el.getBoundingClientRect();
+        if (r.bottom < -50 || r.top > H + 50 || r.width < 1) {
+          e.mesh.visible = false;
+          continue;
+        }
+        e.mesh.visible = true;
+        e.mesh.scale.set(r.width, r.height, 1);
+        e.mesh.position.set(r.left + r.width / 2, H - (r.top + r.height / 2), 0);
+        const u = e.mat.uniforms;
+        (u.uPlaneSize.value as THREE.Vector2).set(r.width, r.height);
+        u.uRadiusPx.value = rPx;
+        const m = u.uMouse.value as THREE.Vector2;
+        m.x = gsap.utils.interpolate(m.x, e.mouse.x, 0.1);
+        m.y = gsap.utils.interpolate(m.y, e.mouse.y, 0.1);
+      }
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(render);
+    };
+    raf = requestAnimationFrame(render);
 
-  /* Cleanup raf on unmount */
-  useEffect(() => {
-    return () => cancelAnimationFrame(rafId.current);
+    /* Pause the loop entirely when the whole section is out of view */
+    const sectionIO = new IntersectionObserver(
+      ([o]) => {
+        if (o.isIntersecting && !running) {
+          running = true;
+          raf = requestAnimationFrame(render);
+        } else if (!o.isIntersecting && running) {
+          running = false;
+          cancelAnimationFrame(raf);
+        }
+      },
+      { threshold: 0 }
+    );
+    if (sectionRef.current) sectionIO.observe(sectionRef.current);
+
+    const onResize = () => setSize();
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+      io.disconnect();
+      sectionIO.disconnect();
+      handlers.forEach(({ e, enter, leave, move }) => {
+        e.el.removeEventListener("mouseenter", enter);
+        e.el.removeEventListener("mouseleave", leave);
+        e.el.removeEventListener("mousemove", move);
+      });
+      entries.forEach((e) => {
+        gsap.killTweensOf([
+          e.mat.uniforms.uBulge,
+          e.mat.uniforms.uIntro,
+          e.mat.uniforms.uReveal,
+        ]);
+        e.el.classList.remove("wgl-ready");
+        (e.mat.uniforms.uTexture.value as THREE.Texture | null)?.dispose();
+        e.mat.dispose();
+      });
+      geometry.dispose();
+      renderer.dispose();
+      canvas.remove();
+    };
   }, []);
 
   return (
-    <section className="project-showcase" ref={sectionRef} id="projects">
-      {/* ── Header with Furrow-style canvas eraser ─────── */}
-      <div className="project-showcase-hero">
-        {/* Gradient background revealed by erasing */}
-        <div className="project-showcase-hero-bg" />
-        {/* Navy canvas overlay — mouse erases to reveal gradient */}
-        <CanvasEraser
-          background="#0B1428"
-          brushSize={120}
-          className="project-showcase-eraser"
-        />
-        {/* Text content sits on top */}
-        <div className="project-showcase-header">
-          <span className="project-showcase-badge">Selected Work</span>
-          <h2>Projects We&apos;re Proud Of</h2>
-        </div>
+    <section className="wgl-showcase" ref={sectionRef} id="projects">
+      <div className="wgl-showcase-header">
+        <span className="wgl-showcase-badge">Selected Work</span>
+        <h2>Projects We&apos;re Proud Of</h2>
       </div>
 
-      {/* ── Project list with hover preview ────────────── */}
-      <div
-        className="project-list"
-        ref={listRef}
-        onMouseMove={handleListMouseMove}
-        onMouseLeave={handleListLeave}
-      >
-        <div className="project-list-inner">
-          {PORTFOLIO_PROJECTS.map((project, index) => (
-            <div
-              className="project-list-item"
-              key={project.title}
-              onMouseEnter={() => handleItemEnter(index)}
-            >
-              <span className="project-list-category">
-                {project.category}
-              </span>
-              <span className="project-list-title">{project.title}</span>
-              <span className="project-list-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+      <div className="wgl-track" ref={trackRef}>
+        {PORTFOLIO_PROJECTS.map((project) => (
+          <div className="wgl-card" key={project.title}>
+            <div className="wgl-card__content">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Floating preview (desktop only) */}
-      <div className="project-preview-float" ref={previewRef}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          ref={previewImgRef}
-          src={PORTFOLIO_PROJECTS[0].image}
-          alt="Project preview"
-          loading="eager"
-        />
-        {activeIndex !== null && (
-          <div className="project-preview-overlay">
-            {PORTFOLIO_PROJECTS[activeIndex].technologies.map((t) => (
-              <span className="project-preview-tag" key={t}>
-                {t}
-              </span>
-            ))}
+            <div className="wgl-text">
+              <span className="wgl-text__category">{project.category}</span>
+              <span className="wgl-text__title">{project.title}</span>
+            </div>
           </div>
-        )}
+        ))}
       </div>
 
-      {/* WebGL bulge overlay for the grid (desktop, no-op fallback otherwise) */}
-      <BulgeGrid gridRef={gridRef} />
-
-      {/* ── Asymmetric editorial grid ──────────────────── */}
-      <div className="project-editorial-grid" ref={gridRef}>
-        {PORTFOLIO_PROJECTS.map((project, index) => {
-          const layout =
-            LAYOUT_PATTERN[index % LAYOUT_PATTERN.length];
-          return (
-            <div
-              className={`project-editorial-card ${layout}`}
-              key={project.title}
-            >
-              <div className="card-image-wrapper">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="card-info">
-                <p className="card-info-category">{project.category}</p>
-                <h3 className="card-info-title">{project.title}</h3>
-                <p className="card-info-desc">{project.description}</p>
-                <div className="card-info-tech">
-                  {project.technologies.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
-                <p className="card-info-result">{project.results}</p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* ── CTA ────────────────────────────────────────── */}
-      <div className="project-showcase-cta">
+      <div className="wgl-showcase-cta">
         <Link href="/contact">
           <span>Start Your Project</span>
           <ArrowRight />

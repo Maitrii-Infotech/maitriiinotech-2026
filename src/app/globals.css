@@ -5,6 +5,7 @@
 /* Don't scan cloned reference projects for Tailwind classes (they break the build). */
 @source not "../../temp_calsul";
 @source not "../../temp_portfolio";
+@source not "../../tempwebgl";
 
 /* Design tokens exposed as Tailwind utilities:
    bg-bg / text-fg / bg-accent1 ... , font-rader / font-narrow / font-mono */

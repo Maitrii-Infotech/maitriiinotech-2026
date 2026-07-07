@@ -658,6 +658,7 @@
 
   .hero-line--4 {
     margin-left: 12vw;
+    margin-top: 0.18em;
     overflow: hidden;
   }
 
@@ -1113,198 +1114,7 @@
     font-size: 7rem;
   }
 
-  /* ---------- footer ---------- */
-  footer {
-    position: relative;
-    width: 100vw;
-    height: 85svh;
-    color: var(--bg);
-    padding: 2em;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    overflow: hidden;
-  }
-
-  footer .footer-container {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    background: var(--gradient-navy);
-    padding: 2em;
-    border-radius: 2em;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 4em;
-    overflow: hidden;
-  }
-
-  footer .footer-header {
-    position: relative;
-    text-align: center;
-  }
-
-  footer .footer-contact {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.75em;
-  }
-
-  footer .footer-contact-line {
-    max-width: 32ch;
-    text-align: center;
-    opacity: 0.7;
-  }
-
-  footer .footer-contact-items {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5em 2.5em;
-  }
-
-  footer .footer-contact-item {
-    display: flex;
-    align-items: center;
-    gap: 0.75em;
-    color: var(--bg);
-    transition: color 0.3s ease;
-  }
-
-  a.footer-contact-item:hover {
-    color: var(--maitrii-red);
-  }
-
-  footer .footer-contact-icon {
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25em;
-    height: 2.25em;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: var(--maitrii-red);
-  }
-
-  footer .footer-contact-icon svg {
-    width: 1.05em;
-    height: 1.05em;
-  }
-
-  footer .footer-contact-label {
-    max-width: 26ch;
-    text-transform: none;
-  }
-
-  footer .footer-row {
-    display: flex;
-    gap: 2em;
-    justify-content: center;
-    width: 100%;
-  }
-
-  footer .footer-col {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1em;
-  }
-
-  footer .footer-col a,
-  footer .copyright-info a {
-    color: var(--bg);
-  }
-
-  footer .footer-col p:not(:first-child) {
-    opacity: 0.35;
-  }
-
-  footer .copyright-info {
-    position: relative;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1em;
-  }
-
-  footer .footer-social {
-    display: flex;
-    align-items: center;
-    gap: 0.75em;
-  }
-
-  footer .footer-social-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25em;
-    height: 2.25em;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: var(--bg);
-    transition: color 0.3s ease, border-color 0.3s ease;
-  }
-
-  footer .footer-social-icon:hover {
-    color: var(--maitrii-red);
-    border-color: var(--maitrii-red);
-  }
-
-  footer .footer-social-icon svg {
-    width: 1.05em;
-    height: 1.05em;
-  }
-
-  footer .footer-symbols {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    padding: 2em;
-    display: flex;
-    justify-content: space-between;
-  }
-
-  footer .footer-symbols img {
-    width: auto;
-    height: 1rem;
-  }
-
-  footer .footer-symbols-1 {
-    top: 0;
-  }
-
-  footer .footer-symbols-2 {
-    bottom: 0;
-  }
-
-  footer .explosion-container {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 200%;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  footer .explosion-particle-img {
-    position: absolute;
-    bottom: -200px;
-    left: 50%;
-    width: 150px;
-    border-radius: 1rem;
-    height: auto;
-    object-fit: cover;
-    transform: translateX(-50%);
-    will-change: transform;
-  }
+  /* footer is now styled with Tailwind utilities directly in Footer.tsx */
 
   /* ---------- responsive ---------- */
   @media (max-width: 1000px) {
@@ -1386,6 +1196,17 @@
     .hero-line--3,
     .hero-line--4 {
       margin-left: 0;
+    }
+
+    /* desktop's extra top gap before "Business" isn't wanted on mobile */
+    .hero-line--4 {
+      margin-top: 0;
+    }
+
+    /* the 2px outline stroke is fixed-width — at mobile's smaller font-size
+       it reads as much bolder than on desktop, so thin it out here */
+    .hero-fill-outline {
+      -webkit-text-stroke-width: 1px;
     }
 
     /* logo card flows below the headline, centered */
@@ -1549,38 +1370,6 @@
       font-size: 2.5rem;
     }
 
-    footer {
-      height: max-content;
-    }
-
-    footer .footer-container {
-      min-height: 60svh;
-      gap: 3em;
-    }
-
-    footer .copyright-info {
-      flex-direction: column;
-      justify-content: center;
-      text-align: center;
-      gap: 0.75em;
-    }
-
-    footer .footer-contact-line {
-      max-width: 26ch;
-    }
-
-    footer .footer-contact-label {
-      max-width: 100%;
-      overflow-wrap: anywhere;
-    }
-
-    footer .footer-row {
-      flex-direction: column;
-    }
-
-    footer .explosion-container {
-      display: none;
-    }
   }
 }
 
@@ -1916,8 +1705,8 @@
   .why-us {
     position: relative;
     width: 100vw;
-    background-color: var(--bg);
-    color: var(--maitrii-navy);
+    background-color: var(--why-bg, var(--bg));
+    color: var(--why-text, var(--maitrii-navy));
     padding: 10em 2em;
     overflow: hidden;
   }
@@ -1935,22 +1724,76 @@
     height: max-content;
     display: flex;
     flex-direction: column;
-    gap: 1.5em;
+    gap: 1.75em;
+    padding: 2.75em;
+    border-radius: 1.75em;
+    overflow: hidden;
+    background-color: var(--why-text, var(--maitrii-navy));
+    color: #fff;
+  }
+
+  /* soft accent glow anchored to the panel corner */
+  .why-left::after {
+    content: "";
+    position: absolute;
+    top: -35%;
+    right: -25%;
+    width: 22em;
+    height: 22em;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--why-accent, var(--maitrii-red)) 45%, transparent),
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+
+  .why-left > * {
+    position: relative;
+    z-index: 1;
   }
 
   .why-eyebrow {
-    color: var(--maitrii-red);
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.6em;
+    color: #fff;
+    padding: 0.5em 1.1em;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+
+  .why-eyebrow::before {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 999px;
+    background-color: var(--why-accent, var(--maitrii-red));
+    box-shadow: 0 0 0.75em var(--why-accent, var(--maitrii-red));
   }
 
   .why-heading {
-    color: var(--maitrii-navy);
-    font-size: 5.5rem;
+    color: #fff;
+    font-size: 4.75rem;
     line-height: 0.95;
+  }
+
+  .why-heading-rule {
+    display: block;
+    width: 4em;
+    height: 4px;
+    border-radius: 999px;
+    background-color: var(--why-accent, var(--maitrii-red));
+    transform: scaleX(0);
+    transform-origin: left;
+    will-change: transform;
   }
 
   .why-sub {
     max-width: 34ch;
-    opacity: 0.75;
+    color: rgba(255, 255, 255, 0.72);
   }
 
   .why-right {
@@ -1969,7 +1812,7 @@
     left: 0;
     width: 100%;
     height: 2px;
-    background-color: var(--maitrii-red);
+    background-color: var(--why-accent, var(--maitrii-red));
     transform: scaleX(0);
     transform-origin: left;
     will-change: transform;
@@ -1982,7 +1825,7 @@
   }
 
   .why-num {
-    color: var(--maitrii-red);
+    color: var(--why-accent, var(--maitrii-red));
     padding-top: 0.5em;
     flex-shrink: 0;
   }
@@ -1995,7 +1838,7 @@
   }
 
   .why-row-title {
-    color: var(--maitrii-navy);
+    color: var(--why-text, var(--maitrii-navy));
     font-size: 2.25rem;
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -2008,7 +1851,7 @@
   .why-arrow {
     align-self: center;
     font-size: 2rem;
-    color: var(--maitrii-red);
+    color: var(--why-accent, var(--maitrii-red));
     opacity: 0;
     transform: translateX(-12px);
     transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -2179,6 +2022,11 @@
 
     .why-heading {
       font-size: 3.5rem;
+    }
+
+    .why-left::before {
+      font-size: 10rem;
+      top: -0.25em;
     }
 
     .why-row-title {
@@ -4950,16 +4798,202 @@
     object-fit: contain;
   }
 
-  /* WebGL bulge overlay — fixed, transparent, sits above the grid images.
-     Below the floating preview (z 100) and nav. pointer-events off so DOM
-     hover still reaches the cards. */
-  .bulge-grid-canvas {
+  /* ═══════════════════════════════════════════════════════════
+     WebGL bulge showcase (Codrops demo-1 port) — .wgl-*
+     ═══════════════════════════════════════════════════════════ */
+
+  .wgl-showcase {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(4rem, 10vw, 9rem) 0 clamp(3rem, 6vw, 6rem);
+    background: radial-gradient(
+      120% 70% at 50% 0%,
+      rgba(230, 55, 70, 0.06),
+      var(--bg) 55%
+    );
+  }
+
+  .wgl-showcase-header {
+    text-align: center;
+    padding: 0 clamp(1.5rem, 4vw, 4rem);
+    margin-bottom: clamp(1rem, 4vw, 3rem);
+  }
+
+  .wgl-showcase-badge {
+    display: inline-block;
+    font-family: "Space Mono", "supply-mono", monospace;
+    font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--maitrii-red);
+    margin-bottom: 1rem;
+  }
+
+  .wgl-showcase-header h2 {
+    font-family: "Outfit", "rader", sans-serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.05;
+    color: var(--maitrii-navy);
+  }
+
+  /* ── Zig-zag card column ── */
+  .wgl-track {
+    position: relative;
+    width: 100%;
+  }
+
+  .wgl-card {
+    position: relative;
+    z-index: 2; /* lift the card (and its text) above the fixed .wgl-canvas */
+    width: 30vw;
+    max-width: 400px;
+    height: 60vh;
+    max-height: 600px;
+    margin: 15vh auto;
+    opacity: 0;
+  }
+
+  .wgl-card:nth-child(odd) {
+    transform: translateX(15vw);
+  }
+  .wgl-card:nth-child(even) {
+    transform: translateX(-15vw);
+  }
+
+  .wgl-card.is-visible {
+    opacity: 1;
+    transition: opacity 0.5s ease;
+  }
+
+  .wgl-card__content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 3vw;
+    overflow: hidden;
+    cursor: pointer;
+    transform: scale(0.5);
+    transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .wgl-card.is-visible .wgl-card__content {
+    transform: scale(1);
+  }
+
+  .wgl-card__content img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Once the WebGL texture is live, the plane behind the (transparent) card is
+     the image — hide the DOM <img>. Never set if the texture fails to load. */
+  .wgl-card__content.wgl-ready img {
+    opacity: 0;
+  }
+
+  /* ── Title overlay ── */
+  .wgl-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, -50%) scale(0.2);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+    transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
+  }
+
+  .wgl-card.is-visible .wgl-text {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .wgl-text__category {
+    font-family: "Space Mono", "supply-mono", monospace;
+    font-size: clamp(0.6rem, 0.8vw, 0.8rem);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #fff;
+    opacity: 0.85;
+    text-shadow: 0 2px 12px rgba(11, 20, 40, 0.5);
+  }
+
+  .wgl-text__title {
+    font-family: "Outfit", "rader", sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    line-height: 1.05;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 4px 24px rgba(11, 20, 40, 0.55);
+  }
+
+  /* ── Shared fixed WebGL canvas (behind the cards, transparent) ── */
+  .wgl-canvas {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
     pointer-events: none;
-    z-index: 40;
+    z-index: 1;
+  }
+
+  /* ── CTA ── */
+  .wgl-showcase-cta {
+    display: flex;
+    justify-content: center;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding: 0 clamp(1.5rem, 4vw, 4rem);
+    position: relative;
+    z-index: 2;
+  }
+
+  .wgl-showcase-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: "Space Mono", "supply-mono", monospace;
+    font-size: clamp(0.7rem, 0.85vw, 0.9rem);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 1rem 2rem;
+    border-radius: 999px;
+    background: var(--maitrii-navy);
+    color: #fff;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .wgl-showcase-cta a:hover {
+    background: var(--maitrii-red);
+    transform: translateY(-2px);
+  }
+
+  .wgl-showcase-cta svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  @media (max-width: 900px) {
+    .wgl-card {
+      width: 72vw;
+      max-width: none;
+      height: 46vh;
+      margin: 8vh auto;
+    }
+    .wgl-card:nth-child(odd),
+    .wgl-card:nth-child(even) {
+      transform: none;
+    }
+    .wgl-card__content {
+      border-radius: 20px;
+    }
   }
 
   /* Card below-image text (always visible, no hover reveal) */
@@ -5211,3 +5245,62 @@
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   Canvas Eraser — background video + duster overlay + custom cursor
+   ═══════════════════════════════════════════════════════════════════
+   Rendered via portal on document.body (outside .portfolio-page).
+   Layers (bottom → top):
+     z:0  .eraser-video   — fixed looping background video
+     z:0  .canvas-eraser  — navy canvas erased by cursor (after video in DOM)
+     z:1  .wgl-canvas     — WebGL ProjectShowcase images (unchanged)
+     z:2  .wgl-card       — card text overlays (unchanged)
+     ---  page content    — normal scrolling, fully interactive
+   ═══════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* ── Background video ───────────────────────────────────────────── */
+  .eraser-video {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── Navy canvas overlay (erased by cursor) ─────────────────────── */
+  .canvas-eraser {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── Custom coral-red cursor dot ────────────────────────────────── */
+  .eraser-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border-radius: 50%;
+    background: var(--maitrii-red, #E63746);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate3d(-100px, -100px, 0);
+    will-change: transform;
+    mix-blend-mode: difference;
+  }
+
+  /* On touch / mobile — hide eraser elements entirely */
+  @media (hover: none) and (pointer: coarse) {
+    .canvas-eraser,
+    .eraser-cursor,
+    .eraser-video {
+      display: none;
+    }
+  }
+}
