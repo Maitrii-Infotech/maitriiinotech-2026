@@ -3,6 +3,8 @@ import SpotlightGallery from "@/components/SpotlightGallery";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import Testimonials from "@/components/Testimonials";
 import PortfolioCTA from "@/components/PortfolioCTA";
+import CanvasEraser from "@/components/CanvasEraser";
+import EraserCursor from "@/components/EraserCursor";
 
 export const metadata: Metadata = {
   title: "Portfolio & Case Studies | Maitrii Infotech",
@@ -13,6 +15,8 @@ export const metadata: Metadata = {
 export default function Portfolio() {
   return (
     <div className="page portfolio-page">
+      <CanvasEraser />
+      <EraserCursor />
       {/* <SpotlightGallery /> */}
       <ProjectShowcase />
       {/* <Testimonials />
