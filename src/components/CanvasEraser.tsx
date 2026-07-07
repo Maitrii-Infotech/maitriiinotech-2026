@@ -23,10 +23,7 @@ import { createPortal } from "react-dom";
  */
 
 const BRUSH_SIZE = 100;
-const FILL_COLOR_RGB = "11, 20, 40"; // maitrii-navy without alpha
-const FILL_SOLID = `rgb(${FILL_COLOR_RGB})`;
-const HEAL_ALPHA = 0.035; // how fast erased areas fill back (higher = faster)
-const HEAL_FILL = `rgba(${FILL_COLOR_RGB}, ${HEAL_ALPHA})`;
+const HEAL_ALPHA = 0.08; // how fast erased areas fill back (higher = faster)
 
 export default function CanvasEraser() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -77,7 +74,12 @@ export default function CanvasEraser() {
 
       ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = FILL_SOLID;
+      
+      // Create diagonal linear gradient matching the brand's --gradient-navy
+      const grad = ctx.createLinearGradient(0, 0, s.w, s.h);
+      grad.addColorStop(0, "#0b1428"); // maitrii-navy
+      grad.addColorStop(1, "#182543"); // maitrii-navy-deep
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, s.w, s.h);
 
       ctx.globalCompositeOperation = "destination-out";
@@ -111,7 +113,12 @@ export default function CanvasEraser() {
     /* auto-heal loop */
     const heal = () => {
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = HEAL_FILL;
+      
+      // Draw matching gradient with healing opacity over the entire canvas
+      const healGrad = ctx.createLinearGradient(0, 0, s.w, s.h);
+      healGrad.addColorStop(0, `rgba(11, 20, 40, ${HEAL_ALPHA})`);
+      healGrad.addColorStop(1, `rgba(24, 37, 67, ${HEAL_ALPHA})`);
+      ctx.fillStyle = healGrad;
       ctx.fillRect(0, 0, s.w, s.h);
 
       ctx.globalCompositeOperation = "destination-out";
