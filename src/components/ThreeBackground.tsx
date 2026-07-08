@@ -1,22 +1,23 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * ThreeBackground — Vanta.js CLOUDS + BIRDS with a frosted-glass eraser.
+ * ThreeBackground — Vanta.js NET + BIRDS with a frosted-glass eraser.
  * 
- * Includes Option 2: Frosted Noise Grain Texture.
- * We generate a static noise texture pattern once, tile it over the blurred clouds,
- * and mask them together. The erased window remains 100% clean and sharp.
+ * Option 2: Frosted Noise Grain Texture.
+ * We tile a static grain texture pattern over a blurred copy of Vanta's
+ * interactive 3D constellation network (NET). Moving the cursor erases the
+ * blur/frost, revealing the sharp, glowing red tech network nodes.
  */
 
 const BRUSH_SIZE = 120;
-const HEAL_ALPHA = 0.015; // Slightly slower heal for better interaction
+const HEAL_ALPHA = 0.015;
 const MASK_SCALE = 0.25;
 
 export default function ThreeBackground() {
-  const cloudsMountRef = useRef<HTMLDivElement>(null);
+  const netMountRef = useRef<HTMLDivElement>(null);
   const birdsMountRef = useRef<HTMLDivElement>(null);
   const frostRef = useRef<HTMLCanvasElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -42,39 +43,39 @@ export default function ThreeBackground() {
     };
     (window as any).THREE = patchedTHREE;
 
-    let activeClouds: any = null;
+    let activeNet: any = null;
     let activeBirds: any = null;
     let cancelled = false;
 
     /* ── Vanta Init ── */
     const initVanta = async () => {
       try {
-        const [{ default: CLOUDS }, { default: BIRDS }] = await Promise.all([
-          import("vanta/dist/vanta.clouds.min"),
+        const [{ default: NET }, { default: BIRDS }] = await Promise.all([
+          import("vanta/dist/vanta.net.min"),
           import("vanta/dist/vanta.birds.min"),
         ]);
         if (cancelled) return;
 
-        if (cloudsMountRef.current) {
-          activeClouds = CLOUDS({
-            el: cloudsMountRef.current,
+        if (netMountRef.current) {
+          activeNet = NET({
+            el: netMountRef.current,
             THREE: patchedTHREE,
             mouseControls: true,
             touchControls: true,
             gyroControls: false,
             minHeight: 200.0,
             minWidth: 200.0,
-            skyColor: 0x68b0d8,
-            cloudColor: 0xadc8d8,
-            cloudShadowColor: 0x183550,
-            sunColor: 0xff9919,
-            sunGlareColor: 0xff6600,
-            sunlightColor: 0xff9933,
-            speed: 1.0,
+            // Maitrii Infotech custom brand network parameters
+            backgroundColor: 0x0B1428,   // maitrii-navy base
+            color: 0xE63746,             // maitrii-red nodes/lines
+            points: 16.0,                // networking density
+            maxDistance: 22.0,           // connection reach
+            spacing: 16.0,               // node spacing grid
+            showDots: true,
           });
         }
 
-        if (cancelled) { activeClouds?.destroy(); return; }
+        if (cancelled) { activeNet?.destroy(); return; }
 
         if (birdsMountRef.current) {
           activeBirds = BIRDS({
@@ -104,7 +105,7 @@ export default function ThreeBackground() {
     };
     initVanta();
 
-    /* ── Create Static Noise Grain Pattern (Generated Once) ── */
+    /* ── Create Static Noise Grain Pattern ── */
     const noiseCanvas = document.createElement("canvas");
     noiseCanvas.width = 128;
     noiseCanvas.height = 128;
@@ -116,11 +117,11 @@ export default function ThreeBackground() {
       data[i] = val;
       data[i + 1] = val;
       data[i + 2] = val;
-      data[i + 3] = 16; // Subtle 6% opacity noise
+      data[i + 3] = 16;
     }
     nctx.putImageData(imgData, 0, 0);
 
-    /* ── Masking & Compositor ── */
+    /* ── Masking & Compositor Canvases ── */
     const canvas = frostRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d")!;
@@ -184,13 +185,13 @@ export default function ThreeBackground() {
       }
     };
 
-    /* ── Render Loop ── */
+    /* ── Render Loop (GPU compositor) ── */
     let raf = 0;
 
     const loop = () => {
       raf = requestAnimationFrame(loop);
 
-      const webglCanvas = cloudsMountRef.current?.querySelector("canvas");
+      const webglCanvas = netMountRef.current?.querySelector("canvas");
       if (!webglCanvas) return;
 
       // 1. Heal mask
@@ -201,12 +202,12 @@ export default function ThreeBackground() {
       // 2. Clear output
       ctx.clearRect(0, 0, w, h);
 
-      // 3. Draw blurred clouds
+      // 3. Draw blurred network
       ctx.globalCompositeOperation = "source-over";
-      (ctx as any).filter = "blur(24px)"; // Slightly deeper blur for frosting
+      (ctx as any).filter = "blur(24px)";
       ctx.drawImage(webglCanvas, 0, 0, w, h);
 
-      // 4. Overlay noise pattern (Frosted Glass Grain)
+      // 4. Overlay noise pattern
       (ctx as any).filter = "none";
       const pattern = ctx.createPattern(noiseCanvas, "repeat");
       if (pattern) {
@@ -214,7 +215,7 @@ export default function ThreeBackground() {
         ctx.fillRect(0, 0, w, h);
       }
 
-      // 5. Clip to mask (revealing sharp WebGL canvas)
+      // 5. Clip to mask (revealing sharp network where cursor has erased)
       ctx.globalCompositeOperation = "destination-in";
       ctx.drawImage(maskCanvas, 0, 0, w, h);
     };
@@ -228,15 +229,16 @@ export default function ThreeBackground() {
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("resize", resize);
-      activeClouds?.destroy();
+      activeNet?.destroy();
       activeBirds?.destroy();
     };
   }, []);
 
   return (
     <>
+      {/* Sharp interactive network layer */}
       <div
-        ref={cloudsMountRef}
+        ref={netMountRef}
         style={{
           position: "fixed",
           inset: 0,
@@ -247,6 +249,8 @@ export default function ThreeBackground() {
         }}
         aria-hidden="true"
       />
+
+      {/* Blurred network compositor layer with transparent eraser cutouts */}
       <canvas
         ref={frostRef}
         style={{
@@ -259,6 +263,8 @@ export default function ThreeBackground() {
         }}
         aria-hidden="true"
       />
+
+      {/* Birds floating layer */}
       <div
         ref={birdsMountRef}
         style={{
@@ -271,6 +277,8 @@ export default function ThreeBackground() {
         }}
         aria-hidden="true"
       />
+
+      {/* Interactive cursor pointer */}
       <div
         ref={cursorRef}
         style={{
