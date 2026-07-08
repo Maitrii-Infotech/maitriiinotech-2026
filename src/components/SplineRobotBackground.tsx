@@ -90,9 +90,9 @@ export default function SplineRobotBackground() {
           width: "100vw",
           height: "100vh",
           pointerEvents: "none",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-          backgroundColor: "rgba(11, 20, 40, 0.25)",
+          backdropFilter: "blur(2px)",
+          WebkitBackdropFilter: "blur(2px)",
+          backgroundColor: "rgba(11, 20, 40, 0.05)",
         }}
         aria-hidden="true"
       />
