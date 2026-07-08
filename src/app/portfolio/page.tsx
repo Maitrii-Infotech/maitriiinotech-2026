@@ -14,10 +14,10 @@ export default function Portfolio() {
   return (
     <div className="page portfolio-page">
       {/* ── NEXBOT SPLINE BACKGROUND (light blur overlay) ── */}
-      <SplineRobotBackground />
+      {/* <SplineRobotBackground /> */}
       {/* ── VIDEO ERASER ── uncomment to restore ───────────────── */}
-      {/* <CanvasEraser /> */}
-      {/* <EraserCursor /> */}
+      <CanvasEraser /> 
+     <EraserCursor />
       <ProjectShowcase />
     </div>
   );

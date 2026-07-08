@@ -4,19 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 /**
- * Full-page canvas eraser ("duster") effect with a background video.
+ * Full-page canvas eraser ("duster") effect with a vertical tech-stack marquee.
  *
  * Uses a React portal to render directly on document.body — this avoids
  * z-index conflicts with the page content and the WebGL ProjectShowcase canvas.
  *
  * Layers (bottom → top):
- *   z:0  <video> loop — the reveal content
- *   z:0  <canvas> painted maitrii-navy — erased by cursor to show video
- *          (canvas is after video in DOM, so it paints on top)
+ *   z:0  .eraser-techstack — vertical marquee columns — the reveal content
+ *   z:0  <canvas> painted maitrii-navy — erased by cursor to show it
+ *          (canvas is after the marquee in DOM, so it paints on top)
  *   z:1  .wgl-canvas (ProjectShowcase WebGL) — undisturbed
  *   z:2  .wgl-card (card text overlays) — undisturbed
  *
- * Auto-heal: erased areas slowly fill back in via a rAF loop, so the video
+ * Auto-heal: erased areas slowly fill back in via a rAF loop, so the marquee
  * only peeks through where the cursor recently passed.
  *
  * On touch / mobile / reduced-motion the component renders nothing.
@@ -25,9 +25,46 @@ import { createPortal } from "react-dom";
 const BRUSH_SIZE = 100;
 const HEAL_ALPHA = 0.08; // how fast erased areas fill back (higher = faster)
 
+/** /public/techstacksvg logos shown in the reveal marquee. */
+const TECH_LOGOS = [
+  "adobe-creative-cloud-cc",
+  "adobe-illustrator-cc-3",
+  "adobe-photoshop-2",
+  "adobe-xd-2",
+  "css-3",
+  "figma-icon",
+  "flutterio-ar21",
+  "html-1",
+  "hubspot-1",
+  "javascript-r",
+  "mongodb-icon-2",
+  "next-js",
+  "php-4",
+  "postgresql",
+  "react-1",
+  "salesforce-2",
+  "sketch-2",
+];
+/* many narrow columns, packed tight (not stretched) — fills wide viewports with no dead gap */
+const TECH_COLUMN_COUNT = 24;
+/** repeats so one loop-copy is always taller than the viewport — no blank gap before it wraps */
+const TECH_FILL_REPEAT = 2;
+
+function rotate<T>(arr: T[], n: number): T[] {
+  const k = ((n % arr.length) + arr.length) % arr.length;
+  return [...arr.slice(k), ...arr.slice(0, k)];
+}
+
+const TECH_COLUMNS = Array.from({ length: TECH_COLUMN_COUNT }, (_, col) => {
+  // rotate (not partition) the full logo list per column — every column stays
+  // fully populated no matter how many columns there are, just reordered.
+  const unique = rotate(TECH_LOGOS, col * 5);
+  const filled = Array.from({ length: TECH_FILL_REPEAT }, () => unique).flat();
+  return [...filled, ...filled];
+});
+
 export default function CanvasEraser() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const stateRef = useRef({
     active: false,
     touchX: 0,
@@ -146,20 +183,25 @@ export default function CanvasEraser() {
      stacking context so it doesn't conflict with the WebGL canvas. */
   return createPortal(
     <>
-      <video
-        ref={videoRef}
-        className="eraser-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-        preload="auto"
-      >
-        {/* Served via /api/video/portfolio — streaming Route Handler with
-            HTTP Range support + CDN immutable cache (Vercel Hobby safe) */}
-        <source src="/api/video/portfolio" type="video/webm" />
-      </video>
+      <div className="eraser-techstack" aria-hidden="true">
+        {TECH_COLUMNS.map((tiles, col) => (
+          <div
+            key={col}
+            className={`eraser-techstack-col${col % 2 === 1 ? " eraser-techstack-col--reverse" : ""}`}
+          >
+            <div
+              className="eraser-techstack-track"
+              style={{ animationDuration: `${10 + (col % 4) * 2.5}s` }}
+            >
+              {tiles.map((logo, i) => (
+                <div className="eraser-techstack-tile" key={`${logo}-${i}`}>
+                  <img src={`/techstacksvg/${logo}.svg`} alt="" loading="eager" />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
       <canvas
         ref={canvasRef}
         className="canvas-eraser"
