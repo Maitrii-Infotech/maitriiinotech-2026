@@ -4890,7 +4890,7 @@
     font-weight: 600;
     font-size: clamp(2rem, 5vw, 4rem);
     line-height: 1.05;
-    color: var(--maitrii-navy); /* navy heading */
+    color: #ffffff;
   }
 
   /* ── Zig-zag card column ── */
@@ -4981,7 +4981,7 @@
     font-weight: 600;
     font-size: clamp(1.4rem, 2vw, 2rem);
     line-height: 1.15;
-    color: var(--maitrii-navy);
+    color: #ffffff;
     margin-bottom: 0.75rem;
     transition: color 0.3s ease;
   }
@@ -4994,7 +4994,7 @@
     font-family: "formula-narrow", sans-serif;
     font-size: clamp(0.85rem, 0.95vw, 1rem);
     line-height: 1.45;
-    color: var(--maitrii-navy-deep);
+    color: #ffffff;
     margin-bottom: 1.25rem;
   }
 
@@ -5009,17 +5009,17 @@
     display: inline-block;
     padding: 4px 10px;
     border-radius: 6px;
-    background: rgba(11, 20, 40, 0.08);
-    border: 1px solid rgba(11, 20, 40, 0.15);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     font-family: "supply-mono", monospace;
     font-size: 10px;
-    color: var(--maitrii-navy);
+    color: #ffffff;
     letter-spacing: 0.02em;
   }
 
   .wgl-card__result {
     padding-top: 1rem;
-    border-top: 1px solid rgba(11, 20, 40, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -5028,7 +5028,7 @@
   .wgl-card__result-label {
     font-family: "supply-mono", monospace;
     font-size: 9px;
-    color: rgba(11, 20, 40, 0.5);
+    color: #ffffff;
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -5070,9 +5070,10 @@
     letter-spacing: 0.15em;
     padding: 1rem 2rem;
     border-radius: 999px;
-    background: var(--maitrii-navy);
+    background: transparent;
+    border: 1px solid #ffffff;
     color: #ffffff;
-    transition: background 0.3s ease, transform 0.3s ease;
+    transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
   }
 
   .wgl-showcase-cta a:hover {
