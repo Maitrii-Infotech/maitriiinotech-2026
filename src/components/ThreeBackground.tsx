@@ -6,15 +6,14 @@ import * as THREE from "three";
 /**
  * ThreeBackground — Vanta.js CLOUDS + BIRDS with a frosted-glass eraser.
  * 
- * Works by copying the WebGL clouds canvas onto a 2D canvas, applying a
- * hardware-accelerated 2D blur filter, and masking it using a custom-erase trail.
- * 
- * 100% GPU-driven, no Blob URL creation, zero jitter.
+ * Includes Option 2: Frosted Noise Grain Texture.
+ * We generate a static noise texture pattern once, tile it over the blurred clouds,
+ * and mask them together. The erased window remains 100% clean and sharp.
  */
 
-const BRUSH_SIZE = 100;
-const HEAL_ALPHA = 0.02;
-const MASK_SCALE = 0.25; // Quarter resolution for mask rendering speed
+const BRUSH_SIZE = 120;
+const HEAL_ALPHA = 0.015; // Slightly slower heal for better interaction
+const MASK_SCALE = 0.25;
 
 export default function ThreeBackground() {
   const cloudsMountRef = useRef<HTMLDivElement>(null);
@@ -27,7 +26,7 @@ export default function ThreeBackground() {
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (reduce || !fine) return;
 
-    /* ── Polyfill THREE and force preserveDrawingBuffer for canvas readback ── */
+    /* ── Polyfill THREE and force preserveDrawingBuffer ── */
     const originalWebGLRenderer = THREE.WebGLRenderer;
     const patchedTHREE: any = {
       ...THREE,
@@ -36,7 +35,7 @@ export default function ThreeBackground() {
         constructor(parameters: any) {
           super({
             ...parameters,
-            preserveDrawingBuffer: true, // Necessary to allow ctx.drawImage(webglCanvas)
+            preserveDrawingBuffer: true,
           });
         }
       },
@@ -105,11 +104,26 @@ export default function ThreeBackground() {
     };
     initVanta();
 
-    /* ── Masking & Visible Canvases ── */
+    /* ── Create Static Noise Grain Pattern (Generated Once) ── */
+    const noiseCanvas = document.createElement("canvas");
+    noiseCanvas.width = 128;
+    noiseCanvas.height = 128;
+    const nctx = noiseCanvas.getContext("2d")!;
+    const imgData = nctx.createImageData(128, 128);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const val = Math.floor(Math.random() * 255);
+      data[i] = val;
+      data[i + 1] = val;
+      data[i + 2] = val;
+      data[i + 3] = 16; // Subtle 6% opacity noise
+    }
+    nctx.putImageData(imgData, 0, 0);
+
+    /* ── Masking & Compositor ── */
     const canvas = frostRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const ctx = canvas.getContext("2d")!;
 
     const maskCanvas = document.createElement("canvas");
     const mctx = maskCanvas.getContext("2d")!;
@@ -124,14 +138,12 @@ export default function ThreeBackground() {
       w = window.innerWidth;
       h = window.innerHeight;
 
-      // Setup visible canvas
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Setup mask canvas at low resolution for fast blending
       mw = Math.ceil(w * MASK_SCALE);
       mh = Math.ceil(h * MASK_SCALE);
       maskCanvas.width = mw;
@@ -142,7 +154,7 @@ export default function ThreeBackground() {
     };
     resize();
 
-    /* ── Mouse move → paint erase trail on mask ── */
+    /* ── Paint erase trail ── */
     const scaledBrush = BRUSH_SIZE * MASK_SCALE;
 
     const onMouseMove = (e: MouseEvent) => {
@@ -172,7 +184,7 @@ export default function ThreeBackground() {
       }
     };
 
-    /* ── Render Loop (60 FPS GPU compositor) ── */
+    /* ── Render Loop ── */
     let raf = 0;
 
     const loop = () => {
@@ -181,7 +193,7 @@ export default function ThreeBackground() {
       const webglCanvas = cloudsMountRef.current?.querySelector("canvas");
       if (!webglCanvas) return;
 
-      // 1. Heal mask (paint white overlay back to close holes)
+      // 1. Heal mask
       mctx.globalCompositeOperation = "source-over";
       mctx.fillStyle = `rgba(255, 255, 255, ${HEAL_ALPHA})`;
       mctx.fillRect(0, 0, mw, mh);
@@ -191,12 +203,19 @@ export default function ThreeBackground() {
 
       // 3. Draw blurred clouds
       ctx.globalCompositeOperation = "source-over";
-      (ctx as any).filter = "blur(20px)";
+      (ctx as any).filter = "blur(24px)"; // Slightly deeper blur for frosting
       ctx.drawImage(webglCanvas, 0, 0, w, h);
 
-      // 4. Clip to mask (revealing sharp background where mask is transparent)
-      ctx.globalCompositeOperation = "destination-in";
+      // 4. Overlay noise pattern (Frosted Glass Grain)
       (ctx as any).filter = "none";
+      const pattern = ctx.createPattern(noiseCanvas, "repeat");
+      if (pattern) {
+        ctx.fillStyle = pattern;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // 5. Clip to mask (revealing sharp WebGL canvas)
+      ctx.globalCompositeOperation = "destination-in";
       ctx.drawImage(maskCanvas, 0, 0, w, h);
     };
     raf = requestAnimationFrame(loop);
@@ -216,7 +235,6 @@ export default function ThreeBackground() {
 
   return (
     <>
-      {/* Sharp Clouds layer */}
       <div
         ref={cloudsMountRef}
         style={{
@@ -229,8 +247,6 @@ export default function ThreeBackground() {
         }}
         aria-hidden="true"
       />
-
-      {/* Blurred clouds compositor layer with transparent eraser cutouts */}
       <canvas
         ref={frostRef}
         style={{
@@ -243,8 +259,6 @@ export default function ThreeBackground() {
         }}
         aria-hidden="true"
       />
-
-      {/* Birds floating layer */}
       <div
         ref={birdsMountRef}
         style={{
@@ -257,8 +271,6 @@ export default function ThreeBackground() {
         }}
         aria-hidden="true"
       />
-
-      {/* Interactive cursor pointer */}
       <div
         ref={cursorRef}
         style={{
