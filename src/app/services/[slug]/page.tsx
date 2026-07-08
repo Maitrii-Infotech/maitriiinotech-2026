@@ -4,12 +4,16 @@ import ServiceDetail from "@/components/ServiceDetail";
 import ServicesCTA from "@/components/ServicesCTA";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 
+type ServicePageProps = {
+  params: Promise<{ slug: string }>;
+};
+
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata(
-  props: PageProps<"/services/[slug]">
+  props: ServicePageProps,
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const service = getServiceBySlug(slug);
@@ -21,7 +25,7 @@ export async function generateMetadata(
   };
 }
 
-export default async function ServicePage(props: PageProps<"/services/[slug]">) {
+export default async function ServicePage(props: ServicePageProps) {
   const { slug } = await props.params;
   const service = getServiceBySlug(slug);
   if (!service) notFound();

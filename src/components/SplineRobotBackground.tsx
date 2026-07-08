@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
-const SPLINE_SCENE = "https://prod.spline.design/0oDupUjeZGI8zBxt/scene.splinecode";
+const SPLINE_SCENE =
+  process.env.NEXT_PUBLIC_SPLINE_NEXBOT_SCENE?.trim() ||
+  "https://prod.spline.design/1A0JCcqjtPoWxcgu/scene.splinecode";
 
 // Hook context before component mount to intercept WebGL requests for context sharing.
 if (typeof window !== "undefined") {
@@ -11,16 +13,21 @@ if (typeof window !== "undefined") {
   HTMLCanvasElement.prototype.getContext = function (
     this: HTMLCanvasElement,
     type: string,
-    attributes?: CanvasRenderingContext2DSettings,
+    attributes?: unknown,
   ) {
+    const getContext = originalGetContext as (
+      contextId: string,
+      options?: unknown,
+    ) => RenderingContext | null;
+
     if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") {
-      return (originalGetContext as any).call(this, type, {
-        ...attributes,
-        preserveDrawingBuffer: true, // Crucial parameter to allow ctx.drawImage() readback
+      return getContext.call(this, type, {
+        ...(attributes as object),
+        preserveDrawingBuffer: true,
       });
     }
-    return (originalGetContext as any).call(this, type, attributes);
-  } as any;
+    return getContext.call(this, type, attributes);
+  } as typeof HTMLCanvasElement.prototype.getContext;
 }
 
 const Spline = dynamic(() => import("@splinetool/react-spline"), {
@@ -192,7 +199,7 @@ export default function SplineRobotBackground() {
 
   return (
     <>
-      {/* 3D Spline Canvas Container (Centered-Right to avoid overlapping text) */}
+      {/* NEXBOT Spline layer — fixed behind portfolio content */}
       <div
         ref={splineParentRef}
         style={{
@@ -201,18 +208,25 @@ export default function SplineRobotBackground() {
           zIndex: 0,
           width: "100vw",
           height: "100vh",
-          backgroundColor: "#0B1428", // maitrii-navy base
+          backgroundColor: "#0B1428",
           overflow: "hidden",
+          pointerEvents: "none",
         }}
         className="spline-background"
+        aria-hidden="true"
       >
-        <div style={{
-          position: "absolute",
-          right: "-10%",
-          top: "10%",
-          width: "70vw",
-          height: "80vh",
-        }}>
+        <div
+          className="spline-embed"
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            transform: "translate(-50%, -50%)",
+            width: "100vw",
+            height: "100vh",
+            maxWidth: "1200px",
+          }}
+        >
           <Spline scene={SPLINE_SCENE} className="h-full w-full" />
         </div>
       </div>

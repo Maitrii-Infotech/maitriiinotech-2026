@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Portfolio() {
   return (
     <div className="page portfolio-page">
-      {/* ── 3D SPLINE ROBOT BACKGROUND ── */}
+      {/* ── NEXBOT SPLINE BACKGROUND (frost eraser + sharp reveal) ── */}
       <SplineRobotBackground />
 
       {/* ── VIDEO ERASER ── uncomment to restore ───────────────── */}

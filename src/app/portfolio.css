@@ -1395,6 +1395,26 @@
   }
 }
 
+/* Hide Spline "Built with Spline" badge (baked into free exports) */
+@layer components {
+  .spline-embed {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spline-embed::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 190px;
+    height: 52px;
+    background: var(--maitrii-navy, #0b1428);
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+
 /* ---------- Spline hero (Do I Need AI page) ---------- */
 @layer components {
   .spline-hero-fade {
