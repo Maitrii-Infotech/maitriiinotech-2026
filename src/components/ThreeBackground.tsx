@@ -2,182 +2,294 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import gsap from "gsap";
 
 /**
- * ThreeBackground — floating particle-network with bloom + mouse parallax.
- * Renders as a fixed full-viewport canvas (z-index:0).
- * Brand palette: maitrii-navy #0B1428 | maitrii-red #E63746
+ * ThreeBackground — Vanta.js CLOUDS + BIRDS with a frosted-glass eraser.
+ * 
+ * Includes Option 2: Frosted Noise Grain Texture.
+ * We generate a static noise texture pattern once, tile it over the blurred clouds,
+ * and mask them together. The erased window remains 100% clean and sharp.
  */
 
-const PARTICLE_COUNT = 220;
-const CONNECTION_DIST = 120;
-const NAVY      = new THREE.Color("#0B1428");
-const NAVY_DEEP = new THREE.Color("#182543");
-const RED       = new THREE.Color("#E63746");
+const BRUSH_SIZE = 120;
+const HEAL_ALPHA = 0.015; // Slightly slower heal for better interaction
+const MASK_SCALE = 0.25;
 
 export default function ThreeBackground() {
-  const mountRef = useRef<HTMLDivElement>(null);
+  const cloudsMountRef = useRef<HTMLDivElement>(null);
+  const birdsMountRef = useRef<HTMLDivElement>(null);
+  const frostRef = useRef<HTMLCanvasElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine   = window.matchMedia("(pointer: fine)").matches;
+    const fine = window.matchMedia("(pointer: fine)").matches;
     if (reduce || !fine) return;
 
-    const mount = mountRef.current!;
-    const W = window.innerWidth;
-    const H = window.innerHeight;
-
-    /* ── Renderer ──────────────────────────────────────────────── */
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-    renderer.setSize(W, H);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor(NAVY, 1);
-    mount.appendChild(renderer.domElement);
-
-    /* ── Scene / Camera ────────────────────────────────────────── */
-    const scene  = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 2000);
-    camera.position.z = 600;
-
-    scene.add(new THREE.AmbientLight(0xffffff, 0.3));
-    const dirLight = new THREE.DirectionalLight(0xe63746, 0.8);
-    dirLight.position.set(1, 1, 1);
-    scene.add(dirLight);
-
-    /* ── Particles ─────────────────────────────────────────────── */
-    type Particle = { mesh: THREE.Mesh; vel: THREE.Vector3; basePos: THREE.Vector3 };
-    const sphereGeo  = new THREE.SphereGeometry(1, 8, 8);
-    const particles: Particle[] = [];
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      const isRed = Math.random() < 0.12;
-      const size  = isRed ? Math.random() * 4 + 2 : Math.random() * 2 + 0.5;
-      const mat   = new THREE.MeshStandardMaterial({
-        color: isRed ? RED : NAVY_DEEP,
-        emissive: isRed ? RED : NAVY_DEEP,
-        emissiveIntensity: isRed ? 1.5 : 0.3,
-        roughness: 0.2, metalness: 0.8,
-      });
-      const mesh = new THREE.Mesh(sphereGeo, mat);
-      mesh.scale.setScalar(size);
-      const x = (Math.random() - 0.5) * W;
-      const y = (Math.random() - 0.5) * H;
-      const z = (Math.random() - 0.5) * 400;
-      mesh.position.set(x, y, z);
-      const basePos = new THREE.Vector3(x, y, z);
-      const vel     = new THREE.Vector3((Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.3, 0);
-      scene.add(mesh);
-      particles.push({ mesh, vel, basePos });
-    }
-
-    /* ── Connection lines ──────────────────────────────────────── */
-    const MAX_LINES  = PARTICLE_COUNT * 4;
-    const linePosArr = new Float32Array(MAX_LINES * 2 * 3);
-    const lineColArr = new Float32Array(MAX_LINES * 2 * 3);
-    const lineGeo    = new THREE.BufferGeometry();
-    lineGeo.setAttribute("position", new THREE.BufferAttribute(linePosArr, 3));
-    lineGeo.setAttribute("color",    new THREE.BufferAttribute(lineColArr,  3));
-    const lineMat = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.35 });
-    scene.add(new THREE.LineSegments(lineGeo, lineMat));
-
-    /* ── Bloom post-processing ─────────────────────────────────── */
-    const composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.9, 0.5, 0.1));
-
-    /* ── Mouse parallax ────────────────────────────────────────── */
-    const mouse = { x: 0, y: 0 };
-    const onMouseMove = (e: MouseEvent) => {
-      mouse.x =  (e.clientX / window.innerWidth  - 0.5) * 2;
-      mouse.y = -(e.clientY / window.innerHeight - 0.5) * 2;
-    };
-    window.addEventListener("mousemove", onMouseMove);
-
-    /* ── Resize ────────────────────────────────────────────────── */
-    const onResize = () => {
-      const w = window.innerWidth, h = window.innerHeight;
-      renderer.setSize(w, h); composer.setSize(w, h);
-      camera.aspect = w / h; camera.updateProjectionMatrix();
-    };
-    window.addEventListener("resize", onResize);
-
-    /* ── Fade-in ───────────────────────────────────────────────── */
-    gsap.fromTo(mount, { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power2.out" });
-
-    /* ── Animation loop ────────────────────────────────────────── */
-    let raf = 0;
-    const clock = new THREE.Clock();
-
-    const animate = () => {
-      raf = requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
-
-      // Drift + bounce
-      particles.forEach((p, i) => {
-        p.mesh.position.x += p.vel.x;
-        p.mesh.position.y += p.vel.y;
-        const hw = window.innerWidth  / 2 + 80;
-        const hh = window.innerHeight / 2 + 80;
-        if (p.mesh.position.x >  hw || p.mesh.position.x < -hw) p.vel.x *= -1;
-        if (p.mesh.position.y >  hh || p.mesh.position.y < -hh) p.vel.y *= -1;
-        p.mesh.position.z = p.basePos.z + Math.sin(t * 0.5 + i) * 20;
-      });
-
-      // Rebuild connection lines
-      let seg = 0;
-      for (let a = 0; a < particles.length && seg < MAX_LINES; a++) {
-        for (let b = a + 1; b < particles.length && seg < MAX_LINES; b++) {
-          const pa = particles[a].mesh.position;
-          const pb = particles[b].mesh.position;
-          const dist = Math.hypot(pa.x - pb.x, pa.y - pb.y);
-          if (dist < CONNECTION_DIST) {
-            const alpha = 1 - dist / CONNECTION_DIST;
-            const base  = seg * 6;
-            linePosArr[base]   = pa.x; linePosArr[base+1] = pa.y; linePosArr[base+2] = pa.z;
-            linePosArr[base+3] = pb.x; linePosArr[base+4] = pb.y; linePosArr[base+5] = pb.z;
-            const r  = NAVY_DEEP.r + (RED.r - NAVY_DEEP.r) * alpha * 0.6;
-            const g  = NAVY_DEEP.g + (RED.g - NAVY_DEEP.g) * alpha * 0.6;
-            const bC = NAVY_DEEP.b + (RED.b - NAVY_DEEP.b) * alpha * 0.6;
-            lineColArr[base]   = r; lineColArr[base+1] = g; lineColArr[base+2] = bC;
-            lineColArr[base+3] = r; lineColArr[base+4] = g; lineColArr[base+5] = bC;
-            seg++;
-          }
+    /* ── Polyfill THREE and force preserveDrawingBuffer ── */
+    const originalWebGLRenderer = THREE.WebGLRenderer;
+    const patchedTHREE: any = {
+      ...THREE,
+      PlaneBufferGeometry: THREE.PlaneGeometry,
+      WebGLRenderer: class extends originalWebGLRenderer {
+        constructor(parameters: any) {
+          super({
+            ...parameters,
+            preserveDrawingBuffer: true,
+          });
         }
-      }
-      lineGeo.setDrawRange(0, seg * 2);
-      (lineGeo.attributes.position as THREE.BufferAttribute).needsUpdate = true;
-      (lineGeo.attributes.color    as THREE.BufferAttribute).needsUpdate = true;
-
-      // Mouse parallax tilt
-      scene.rotation.y = THREE.MathUtils.lerp(scene.rotation.y, mouse.x * 0.08, 0.04);
-      scene.rotation.x = THREE.MathUtils.lerp(scene.rotation.x, mouse.y * 0.05, 0.04);
-
-      composer.render();
+      },
     };
-    animate();
+    (window as any).THREE = patchedTHREE;
 
-    /* ── Cleanup ───────────────────────────────────────────────── */
+    let activeClouds: any = null;
+    let activeBirds: any = null;
+    let cancelled = false;
+
+    /* ── Vanta Init ── */
+    const initVanta = async () => {
+      try {
+        const [{ default: CLOUDS }, { default: BIRDS }] = await Promise.all([
+          import("vanta/dist/vanta.clouds.min"),
+          import("vanta/dist/vanta.birds.min"),
+        ]);
+        if (cancelled) return;
+
+        if (cloudsMountRef.current) {
+          activeClouds = CLOUDS({
+            el: cloudsMountRef.current,
+            THREE: patchedTHREE,
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.0,
+            minWidth: 200.0,
+            skyColor: 0x68b0d8,
+            cloudColor: 0xadc8d8,
+            cloudShadowColor: 0x183550,
+            sunColor: 0xff9919,
+            sunGlareColor: 0xff6600,
+            sunlightColor: 0xff9933,
+            speed: 1.0,
+          });
+        }
+
+        if (cancelled) { activeClouds?.destroy(); return; }
+
+        if (birdsMountRef.current) {
+          activeBirds = BIRDS({
+            el: birdsMountRef.current,
+            THREE: patchedTHREE,
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.0,
+            minWidth: 200.0,
+            backgroundAlpha: 0.0,
+            color1: 0xff4136,
+            color2: 0x0074d9,
+            colorMode: "variance",
+            quantity: 4.0,
+            birdSize: 1.5,
+            wingSpan: 20.0,
+            speedLimit: 5.0,
+            separation: 20.0,
+            alignment: 20.0,
+            cohesion: 20.0,
+          });
+        }
+      } catch (err) {
+        console.error("Vanta initialization failed:", err);
+      }
+    };
+    initVanta();
+
+    /* ── Create Static Noise Grain Pattern (Generated Once) ── */
+    const noiseCanvas = document.createElement("canvas");
+    noiseCanvas.width = 128;
+    noiseCanvas.height = 128;
+    const nctx = noiseCanvas.getContext("2d")!;
+    const imgData = nctx.createImageData(128, 128);
+    const data = imgData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const val = Math.floor(Math.random() * 255);
+      data[i] = val;
+      data[i + 1] = val;
+      data[i + 2] = val;
+      data[i + 3] = 16; // Subtle 6% opacity noise
+    }
+    nctx.putImageData(imgData, 0, 0);
+
+    /* ── Masking & Compositor ── */
+    const canvas = frostRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d")!;
+
+    const maskCanvas = document.createElement("canvas");
+    const mctx = maskCanvas.getContext("2d")!;
+
+    let w = 0, h = 0, dpr = 1;
+    let mw = 0, mh = 0;
+    let touchX = 0, touchY = 0;
+    let active = false;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      mw = Math.ceil(w * MASK_SCALE);
+      mh = Math.ceil(h * MASK_SCALE);
+      maskCanvas.width = mw;
+      maskCanvas.height = mh;
+
+      mctx.fillStyle = "white";
+      mctx.fillRect(0, 0, mw, mh);
+    };
+    resize();
+
+    /* ── Paint erase trail ── */
+    const scaledBrush = BRUSH_SIZE * MASK_SCALE;
+
+    const onMouseMove = (e: MouseEvent) => {
+      const cx = e.clientX * MASK_SCALE;
+      const cy = e.clientY * MASK_SCALE;
+
+      if (!active) {
+        touchX = cx;
+        touchY = cy;
+        active = true;
+      }
+
+      mctx.globalCompositeOperation = "destination-out";
+      mctx.lineWidth = scaledBrush;
+      mctx.lineCap = "round";
+      mctx.lineJoin = "round";
+      mctx.beginPath();
+      mctx.moveTo(touchX, touchY);
+      mctx.lineTo(cx, cy);
+      mctx.stroke();
+
+      touchX = cx;
+      touchY = cy;
+
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      }
+    };
+
+    /* ── Render Loop ── */
+    let raf = 0;
+
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+
+      const webglCanvas = cloudsMountRef.current?.querySelector("canvas");
+      if (!webglCanvas) return;
+
+      // 1. Heal mask
+      mctx.globalCompositeOperation = "source-over";
+      mctx.fillStyle = `rgba(255, 255, 255, ${HEAL_ALPHA})`;
+      mctx.fillRect(0, 0, mw, mh);
+
+      // 2. Clear output
+      ctx.clearRect(0, 0, w, h);
+
+      // 3. Draw blurred clouds
+      ctx.globalCompositeOperation = "source-over";
+      (ctx as any).filter = "blur(24px)"; // Slightly deeper blur for frosting
+      ctx.drawImage(webglCanvas, 0, 0, w, h);
+
+      // 4. Overlay noise pattern (Frosted Glass Grain)
+      (ctx as any).filter = "none";
+      const pattern = ctx.createPattern(noiseCanvas, "repeat");
+      if (pattern) {
+        ctx.fillStyle = pattern;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // 5. Clip to mask (revealing sharp WebGL canvas)
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.drawImage(maskCanvas, 0, 0, w, h);
+    };
+    raf = requestAnimationFrame(loop);
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("resize", resize);
+
     return () => {
+      cancelled = true;
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("resize", onResize);
-      sphereGeo.dispose();
-      particles.forEach((p) => (p.mesh.material as THREE.Material).dispose());
-      lineGeo.dispose(); lineMat.dispose();
-      renderer.dispose();
-      if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
+      window.removeEventListener("resize", resize);
+      activeClouds?.destroy();
+      activeBirds?.destroy();
     };
   }, []);
 
   return (
-    <div
-      ref={mountRef}
-      style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}
-      aria-hidden="true"
-    />
+    <>
+      <div
+        ref={cloudsMountRef}
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 0,
+          width: "100vw",
+          height: "100vh",
+          pointerEvents: "none",
+        }}
+        aria-hidden="true"
+      />
+      <canvas
+        ref={frostRef}
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 1,
+          width: "100vw",
+          height: "100vh",
+          pointerEvents: "none",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        ref={birdsMountRef}
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 2,
+          width: "100vw",
+          height: "100vh",
+          pointerEvents: "none",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        ref={cursorRef}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: 36,
+          height: 36,
+          margin: "-18px 0 0 -18px",
+          borderRadius: "50%",
+          background: "#E63746",
+          pointerEvents: "none",
+          zIndex: 9999,
+          transform: "translate3d(-100px, -100px, 0)",
+          willChange: "transform",
+          mixBlendMode: "difference",
+        }}
+        aria-hidden="true"
+      />
+    </>
   );
 }

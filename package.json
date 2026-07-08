@@ -20,7 +20,8 @@
     "react-dom": "19.2.4",
     "three": "^0.183.2",
     "three-custom-shader-material": "^6.4.0",
-    "troika-three-text": "^0.52.4"
+    "troika-three-text": "^0.52.4",
+    "vanta": "^0.5.24"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
