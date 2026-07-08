@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ProjectShowcase from "@/components/ProjectShowcase";
-import ThreeBackground from "@/components/ThreeBackground";
+import TechModelBackground from "@/components/TechModelBackground";
 import CanvasEraser from "@/components/CanvasEraser"; // ← video eraser (toggle)
 import EraserCursor from "@/components/EraserCursor"; // ← red cursor dot
 
@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default function Portfolio() {
   return (
     <div className="page portfolio-page">
-      {/* ── THREE.JS TEST (VANTA CLOUDS) ── */}
-      <ThreeBackground />
+      {/* ── 3D MODEL TECH BACKGROUND ── */}
+      <TechModelBackground />
 
       {/* ── VIDEO ERASER ── uncomment to restore ───────────────── */}
       {/* <CanvasEraser /> */}
