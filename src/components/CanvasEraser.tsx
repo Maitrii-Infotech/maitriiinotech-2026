@@ -149,13 +149,17 @@ export default function CanvasEraser() {
       <video
         ref={videoRef}
         className="eraser-video"
-        src="/video/portfolioobg.mp4"
         autoPlay
         muted
         loop
         playsInline
         aria-hidden="true"
-      />
+        preload="auto"
+      >
+        {/* Served via /api/video/portfolio — streaming Route Handler with
+            HTTP Range support + CDN immutable cache (Vercel Hobby safe) */}
+        <source src="/api/video/portfolio" type="video/webm" />
+      </video>
       <canvas
         ref={canvasRef}
         className="canvas-eraser"
