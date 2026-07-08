@@ -5,11 +5,8 @@ import * as THREE from "three";
 import CLOUDS from "vanta/dist/vanta.clouds.min";
 
 /**
- * ThreeBackground — Vanta.js Clouds integration custom-themed with
- * Maitrii Infotech brand colors:
- *   • skyColor: #0B1428 (maitrii-navy)
- *   • cloudColor: #182543 (maitrii-navy-deep)
- *   • sun/sunlight/glare: #E63746 (maitrii-red) / #CC1928 (maitrii-red-dark)
+ * ThreeBackground — Vanta.js Clouds integration with its original,
+ * natural blue/sunset default colors (not the red/navy brand overrides).
  */
 export default function ThreeBackground() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -30,13 +27,13 @@ export default function ThreeBackground() {
           gyroControls: false,
           minHeight: 200.0,
           minWidth: 200.0,
-          // Custom themed brand colors
-          skyColor: 0x0B1428,         // maitrii-navy
-          cloudColor: 0x182543,       // maitrii-navy-deep
-          cloudShadowColor: 0x060B17, // darker navy
-          sunColor: 0xE63746,         // maitrii-red
-          sunGlareColor: 0xCC1928,    // maitrii-red-dark
-          sunlightColor: 0xE63746,    // maitrii-red
+          // Original default natural Vanta.js clouds colors
+          skyColor: 0x68b0d8,
+          cloudColor: 0xadc8d8,
+          cloudShadowColor: 0x183550,
+          sunColor: 0xff9919,
+          sunGlareColor: 0xff6600,
+          sunlightColor: 0xff9933,
           speed: 1.0,
         });
         setVantaEffect(effect);

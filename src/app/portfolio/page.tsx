@@ -14,11 +14,11 @@ export default function Portfolio() {
   return (
     <div className="page portfolio-page">
       {/* ── THREE.JS TEST (VANTA CLOUDS) ── */}
-      {/* <ThreeBackground /> */}
+      <ThreeBackground />
 
       {/* ── VIDEO ERASER ── uncomment to restore ───────────────── */}
-      <CanvasEraser />
-      <EraserCursor />
+      {/* <CanvasEraser /> */}
+      {/* <EraserCursor /> */}
 
       <ProjectShowcase />
     </div>
