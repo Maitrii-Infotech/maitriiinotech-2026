@@ -86,7 +86,27 @@ export default function CanvasEraser() {
       setSkip(true);
       return;
     }
-    setMounted(true);
+
+    // Preload the (17) unique logos before mounting anything — the marquee
+    // renders ~800 duplicate <img> tags of them, so without this the layer
+    // pops in mid-load and stutters as each one decodes.
+    let cancelled = false;
+    Promise.all(
+      TECH_LOGOS.map(
+        (logo) =>
+          new Promise<void>((resolve) => {
+            const img = new window.Image();
+            img.onload = img.onerror = () => resolve();
+            img.src = `/techstacksvg/${logo}.svg`;
+          })
+      )
+    ).then(() => {
+      if (!cancelled) setMounted(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   /* main effect — runs after portal mounts the canvas */
