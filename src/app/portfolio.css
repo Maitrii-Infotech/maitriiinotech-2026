@@ -5424,6 +5424,7 @@
     gap: clamp(0.35rem, 0.6vw, 0.5rem);
     background: var(--gradient-navy);
     overflow: hidden;
+    animation: eraser-fade-in 0.6s ease both;
   }
 
   .eraser-techstack-col {
@@ -5474,6 +5475,11 @@
     to { transform: translateY(0); }
   }
 
+  @keyframes eraser-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   /* ── Navy canvas overlay (erased by cursor) ─────────────────────── */
   .canvas-eraser {
     position: fixed;
@@ -5482,6 +5488,7 @@
     height: 100vh;
     z-index: 0;
     pointer-events: none;
+    animation: eraser-fade-in 0.6s ease both;
   }
 
   /* ── Custom coral-red cursor dot ────────────────────────────────── */
