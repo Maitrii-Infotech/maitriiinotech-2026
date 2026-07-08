@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import ThreeBlobScene from "@/components/ThreeBlobScene";
-import AIHero from "@/components/AIHero";
+import SplineHero2 from "@/components/SplineHero2";
 import AIBenefits from "@/components/AIBenefits";
 import AIServices from "@/components/AIServices";
 import Testimonials from "@/components/Testimonials";
@@ -15,8 +14,7 @@ export const metadata: Metadata = {
 export default function DoINeedAI() {
   return (
     <div className="page ai-page">
-      <ThreeBlobScene />
-      <AIHero />
+      <SplineHero2 />
       <AIBenefits />
       <AIServices />
       <Testimonials />
