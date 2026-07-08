@@ -4834,11 +4834,10 @@
   .wgl-card {
     position: relative;
     z-index: 2; /* lift the card (and its text) above the fixed .wgl-canvas */
-    width: 30vw;
-    max-width: 400px;
-    height: 60vh;
-    max-height: 600px;
-    margin: 15vh auto;
+    width: 32vw;
+    max-width: 440px;
+    height: auto;
+    margin: 18vh auto;
     opacity: 0;
   }
 
@@ -4857,8 +4856,8 @@
   .wgl-card__content {
     position: relative;
     width: 100%;
-    height: 100%;
-    border-radius: 3vw;
+    aspect-ratio: 16 / 10;
+    border-radius: 2vw;
     overflow: hidden;
     cursor: pointer;
     transform: scale(0.5);
@@ -4883,44 +4882,93 @@
     opacity: 0;
   }
 
-  /* ── Title overlay ── */
-  .wgl-text {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+  /* ── Case Study details block (flows below image) ── */
+  .wgl-card__details {
+    margin-top: 1.5rem;
+    text-align: left;
     width: 100%;
-    transform: translate(-50%, -50%) scale(0.2);
-    z-index: 2;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.2s, transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+  }
+
+  .wgl-card.is-visible .wgl-card__details {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .wgl-card__category {
+    display: block;
+    font-family: "supply-mono", monospace;
+    font-size: clamp(0.65rem, 0.75vw, 0.8rem);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--maitrii-red);
+    margin-bottom: 0.25rem;
+  }
+
+  .wgl-card__title {
+    font-family: "rader", sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.4rem, 2vw, 2rem);
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 0.75rem;
+    transition: color 0.3s ease;
+  }
+
+  .wgl-card:hover .wgl-card__title {
+    color: var(--maitrii-red);
+  }
+
+  .wgl-card__desc {
+    font-family: "formula-narrow", sans-serif;
+    font-size: clamp(0.85rem, 0.95vw, 1rem);
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 1.25rem;
+  }
+
+  .wgl-card__tech {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .wgl-card__tech-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(24, 37, 67, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: "supply-mono", monospace;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.02em;
+  }
+
+  .wgl-card__result {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
     align-items: center;
     gap: 0.5rem;
-    pointer-events: none;
-    transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s;
   }
 
-  .wgl-card.is-visible .wgl-text {
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  .wgl-text__category {
-    font-family: "Space Mono", "supply-mono", monospace;
-    font-size: clamp(0.6rem, 0.8vw, 0.8rem);
+  .wgl-card__result-label {
+    font-family: "supply-mono", monospace;
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.4);
     text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: #fff;
-    opacity: 0.85;
-    text-shadow: 0 2px 12px rgba(11, 20, 40, 0.5);
+    letter-spacing: 0.1em;
   }
 
-  .wgl-text__title {
-    font-family: "Outfit", "rader", sans-serif;
-    font-weight: 600;
-    font-size: clamp(1.5rem, 3vw, 2.75rem);
-    line-height: 1.05;
-    text-align: center;
-    color: #fff;
-    text-shadow: 0 4px 24px rgba(11, 20, 40, 0.55);
+  .wgl-card__result-val {
+    font-family: "rader", sans-serif;
+    font-size: clamp(0.8rem, 0.85vw, 0.95rem);
+    font-weight: 500;
+    color: var(--maitrii-red);
   }
 
   /* ── Shared fixed WebGL canvas (behind the cards, transparent) ── */
