@@ -44,8 +44,10 @@ next-env.d.ts
 /temp_calsul
 /maitriiinfotech-main
 
-# local-only stock video assets — do not push
-/public/video/
+# local-only stock video assets — large originals stay out of git
+/public/video/portfolioobg_original.webm
+/public/video/portfolioobg.mp4
+# portfolioobg.webm (compressed 4.87 MB) IS tracked — needed for API route on Vercel
 
 # third-party agent skills (installed locally via `npx skills add`)
 /.agents/
