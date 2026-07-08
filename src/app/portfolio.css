@@ -1395,6 +1395,75 @@
   }
 }
 
+/* Hide Spline "Built with Spline" badge (baked into free exports) */
+@layer components {
+  .spline-embed {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .spline-embed::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 190px;
+    height: 52px;
+    background: var(--maitrii-navy, #0b1428);
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+
+/* ---------- Spline hero (Do I Need AI page) ---------- */
+@layer components {
+  .spline-hero-fade {
+    opacity: 0;
+  }
+
+  .spline-hero--ready .spline-hero-fade {
+    opacity: 1;
+  }
+
+  .spline-hero__loader {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .spline-hero__loader-ring {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-top-color: var(--maitrii-red);
+    animation: spline-spin 0.9s linear infinite;
+  }
+
+  @keyframes spline-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .spline-hero2-fade {
+    opacity: 0;
+  }
+
+  .spline-hero--ready .spline-hero2-fade {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spline-hero-fade,
+    .spline-hero2-fade {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
 /* ---------- sticky-cols showcase (ported from capsule) ---------- */
 @layer components {
   /* Use the project's configured fonts (rader headings, formula-narrow body).
@@ -4821,7 +4890,7 @@
     font-weight: 600;
     font-size: clamp(2rem, 5vw, 4rem);
     line-height: 1.05;
-    color: #ffffff; /* white — visible on the dark navy eraser canvas */
+    color: var(--maitrii-navy); /* navy heading */
   }
 
   /* ── Zig-zag card column ── */
@@ -4912,7 +4981,7 @@
     font-weight: 600;
     font-size: clamp(1.4rem, 2vw, 2rem);
     line-height: 1.15;
-    color: #ffffff;
+    color: var(--maitrii-navy);
     margin-bottom: 0.75rem;
     transition: color 0.3s ease;
   }
@@ -4925,7 +4994,7 @@
     font-family: "formula-narrow", sans-serif;
     font-size: clamp(0.85rem, 0.95vw, 1rem);
     line-height: 1.45;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--maitrii-navy-deep);
     margin-bottom: 1.25rem;
   }
 
@@ -4940,17 +5009,17 @@
     display: inline-block;
     padding: 4px 10px;
     border-radius: 6px;
-    background: rgba(24, 37, 67, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(11, 20, 40, 0.08);
+    border: 1px solid rgba(11, 20, 40, 0.15);
     font-family: "supply-mono", monospace;
     font-size: 10px;
-    color: rgba(255, 255, 255, 0.65);
+    color: var(--maitrii-navy);
     letter-spacing: 0.02em;
   }
 
   .wgl-card__result {
     padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(11, 20, 40, 0.12);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -4959,7 +5028,7 @@
   .wgl-card__result-label {
     font-family: "supply-mono", monospace;
     font-size: 9px;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(11, 20, 40, 0.5);
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -5002,7 +5071,7 @@
     padding: 1rem 2rem;
     border-radius: 999px;
     background: var(--maitrii-navy);
-    color: #fff;
+    color: #ffffff;
     transition: background 0.3s ease, transform 0.3s ease;
   }
 

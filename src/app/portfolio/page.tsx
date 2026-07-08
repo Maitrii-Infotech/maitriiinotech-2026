@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ProjectShowcase from "@/components/ProjectShowcase";
-import ThreeBackground from "@/components/ThreeBackground";
+import SplineRobotBackground from "@/components/SplineRobotBackground";
 import CanvasEraser from "@/components/CanvasEraser"; // ← video eraser (toggle)
 import EraserCursor from "@/components/EraserCursor"; // ← red cursor dot
 
@@ -13,13 +13,11 @@ export const metadata: Metadata = {
 export default function Portfolio() {
   return (
     <div className="page portfolio-page">
-      {/* ── THREE.JS TEST (VANTA CLOUDS) ── */}
-      <ThreeBackground />
-
+      {/* ── NEXBOT SPLINE BACKGROUND (light blur overlay) ── */}
+      <SplineRobotBackground />
       {/* ── VIDEO ERASER ── uncomment to restore ───────────────── */}
       {/* <CanvasEraser /> */}
       {/* <EraserCursor /> */}
-
       <ProjectShowcase />
     </div>
   );
