@@ -1,46 +1,45 @@
 ﻿"use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * ThreeBackground — Stacks Vanta.js CLOUDS in the background
- * and Vanta.js BIRDS on top with transparent background.
- *
- * Fixed the "TypeError: v is not a constructor" by polyfilling
- * PlaneBufferGeometry (which was removed in modern Three.js) before importing Vanta.
+ * ThreeBackground — Vanta.js CLOUDS + BIRDS stacked.
+ * 
+ * Modern Three.js (0.183) removed PlaneBufferGeometry and froze the module.
+ * We create a spread-copy with the polyfill on window.THREE before
+ * dynamically importing Vanta so it picks up the patched object.
  */
 export default function ThreeBackground() {
   const cloudsMountRef = useRef<HTMLDivElement>(null);
   const birdsMountRef = useRef<HTMLDivElement>(null);
-  
-  const [cloudsEffect, setCloudsEffect] = useState<any>(null);
-  const [birdsEffect, setBirdsEffect] = useState<any>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (reduce || !fine) return;
 
-    // 1. Polyfill missing legacy classes for Vanta.js compatibility
-    if (typeof window !== "undefined") {
-      (THREE as any).PlaneBufferGeometry = THREE.PlaneGeometry;
-      (window as any).THREE = THREE;
-    }
+    // Polyfill: spread THREE into a mutable object, add legacy alias
+    const patchedTHREE: any = { ...THREE, PlaneBufferGeometry: THREE.PlaneGeometry };
+    (window as any).THREE = patchedTHREE;
 
     let activeClouds: any = null;
     let activeBirds: any = null;
+    let cancelled = false;
 
-    // 2. Dynamically import Vanta effects AFTER polyfill is applied
     const initVanta = async () => {
       try {
-        const { default: CLOUDS } = await import("vanta/dist/vanta.clouds.min");
-        const { default: BIRDS } = await import("vanta/dist/vanta.birds.min");
+        const [{ default: CLOUDS }, { default: BIRDS }] = await Promise.all([
+          import("vanta/dist/vanta.clouds.min"),
+          import("vanta/dist/vanta.birds.min"),
+        ]);
 
-        if (cloudsMountRef.current && !cloudsEffect) {
+        if (cancelled) return;
+
+        if (cloudsMountRef.current) {
           activeClouds = CLOUDS({
             el: cloudsMountRef.current,
-            THREE: THREE,
+            THREE: patchedTHREE,
             mouseControls: true,
             touchControls: true,
             gyroControls: false,
@@ -54,13 +53,14 @@ export default function ThreeBackground() {
             sunlightColor: 0xff9933,
             speed: 1.0,
           });
-          setCloudsEffect(activeClouds);
         }
 
-        if (birdsMountRef.current && !birdsEffect) {
+        if (cancelled) { activeClouds?.destroy(); return; }
+
+        if (birdsMountRef.current) {
           activeBirds = BIRDS({
             el: birdsMountRef.current,
-            THREE: THREE,
+            THREE: patchedTHREE,
             mouseControls: true,
             touchControls: true,
             gyroControls: false,
@@ -78,7 +78,6 @@ export default function ThreeBackground() {
             alignment: 20.0,
             cohesion: 20.0,
           });
-          setBirdsEffect(activeBirds);
         }
       } catch (err) {
         console.error("Vanta initialization failed:", err);
@@ -88,37 +87,22 @@ export default function ThreeBackground() {
     initVanta();
 
     return () => {
-      if (activeClouds) activeClouds.destroy();
-      if (activeBirds) activeBirds.destroy();
+      cancelled = true;
+      activeClouds?.destroy();
+      activeBirds?.destroy();
     };
   }, []);
 
   return (
     <>
-      {/* Layer 1: Vanta Clouds */}
       <div
         ref={cloudsMountRef}
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 0,
-          width: "100vw",
-          height: "100vh",
-          pointerEvents: "none",
-        }}
+        style={{ position: "fixed", inset: 0, zIndex: 0, width: "100vw", height: "100vh", pointerEvents: "none" }}
         aria-hidden="true"
       />
-      {/* Layer 2: Vanta Birds (Overlay) */}
       <div
         ref={birdsMountRef}
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 1,
-          width: "100vw",
-          height: "100vh",
-          pointerEvents: "none",
-        }}
+        style={{ position: "fixed", inset: 0, zIndex: 1, width: "100vw", height: "100vh", pointerEvents: "none" }}
         aria-hidden="true"
       />
     </>
