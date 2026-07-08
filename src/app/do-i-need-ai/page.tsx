@@ -4,6 +4,7 @@ import AIBenefits from "@/components/AIBenefits";
 import AIServices from "@/components/AIServices";
 import Testimonials from "@/components/Testimonials";
 import AICTA from "@/components/AICTA";
+import SplineHero from "@/components/SplineHero";
 
 export const metadata: Metadata = {
   title: "Do I Need AI? | Maitrii Infotech",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function DoINeedAI() {
   return (
     <div className="page ai-page">
-      <SplineHero2 />
+      <SplineHero />
       <AIBenefits />
       <AIServices />
       <Testimonials />
