@@ -418,9 +418,21 @@ export default function ProjectShowcase() {
                 decoding="async"
               />
             </div>
-            <div className="wgl-text">
-              <span className="wgl-text__category">{project.category}</span>
-              <span className="wgl-text__title">{project.title}</span>
+            <div className="wgl-card__details">
+              <span className="wgl-card__category">{project.category}</span>
+              <h3 className="wgl-card__title">{project.title}</h3>
+              <p className="wgl-card__desc">{project.description}</p>
+              <div className="wgl-card__tech">
+                {project.technologies.map((tech) => (
+                  <span key={tech} className="wgl-card__tech-chip">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="wgl-card__result">
+                <span className="wgl-card__result-label">Result:</span>
+                <span className="wgl-card__result-val">{project.results}</span>
+              </div>
             </div>
           </div>
         ))}
