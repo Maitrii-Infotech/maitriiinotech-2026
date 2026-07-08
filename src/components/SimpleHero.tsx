@@ -18,7 +18,7 @@ export default function SimpleHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="ai-hero relative z-0 overflow-hidden pt-40 pb-24">
+    <section className="ai-hero relative z-0 overflow-hidden pt-32 pb-16 md:pt-40 md:pb-24">
       {/* Gradient background */}
       <div className="absolute inset-0 z-0 bg-gradient-navy" />
 
@@ -55,11 +55,11 @@ export default function SimpleHero({
           <span className="mn text-white/90">{badge}</span>
         </span>
 
-        <h1 className="font-rader text-4xl md:text-5xl lg:text-6xl text-bg mb-6">
+        <h1 className="font-rader text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-bg mb-6">
           {heading}
         </h1>
 
-        <p className="font-narrow text-lg md:text-xl text-bg/80 max-w-3xl mx-auto">
+        <p className="font-narrow text-base sm:text-lg md:text-xl text-bg/80 max-w-3xl mx-auto">
           {subtext}
         </p>
 

@@ -2326,6 +2326,37 @@
     }
   }
 
+  @media (max-width: 640px) {
+    .ai-benefits,
+    .ai-services,
+    .ai-cta {
+      padding: 4em 1.25em;
+    }
+
+    .ai-section-header {
+      margin-bottom: 2.5em;
+    }
+
+    .ai-section-header h2 {
+      font-size: clamp(1.75rem, 7vw, 2.5rem);
+    }
+
+    .ai-benefits-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25em;
+    }
+
+    .ai-benefit-card,
+    .ai-service-card {
+      padding: 1.5em;
+    }
+
+    .ai-benefit-card h3,
+    .ai-service-card h3 {
+      font-size: 1.25rem;
+    }
+  }
+
   /* ---------- careers page: open positions ---------- */
   .careers-positions {
     position: relative;
@@ -3502,6 +3533,7 @@
   .contact-info-col h2 {
     color: var(--maitrii-navy);
     margin-bottom: 0.6em;
+    font-size: clamp(2rem, 5vw, 3rem);
   }
 
   .contact-info-lead {
@@ -3568,6 +3600,8 @@
     font-family: "formula-narrow", sans-serif;
     font-weight: 600;
     opacity: 0.75;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .contact-form-card {
@@ -3581,6 +3615,7 @@
   .contact-form-card h2 {
     color: var(--maitrii-navy);
     margin-bottom: 1em;
+    font-size: clamp(2rem, 5vw, 3rem);
   }
 
   .contact-form-fields {
@@ -3697,7 +3732,7 @@
 
   .contact-map {
     position: relative;
-    width: 100vw;
+    width: 100%;
     height: 420px;
   }
 
@@ -3715,6 +3750,15 @@
       gap: 3em;
     }
 
+    .contact-info-col h2,
+    .contact-form-card h2 {
+      font-size: clamp(1.75rem, 6vw, 2.5rem);
+    }
+
+    .contact-info-lead {
+      font-size: 1.1rem;
+    }
+
     .contact-form-row {
       grid-template-columns: 1fr;
       gap: 1em;
@@ -3722,6 +3766,49 @@
 
     .contact-form-card {
       padding: 1.75em;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contact-section {
+      padding: 4em 1.25em;
+    }
+
+    .contact-grid {
+      gap: 2em;
+    }
+
+    .contact-info-card {
+      padding: 1em;
+    }
+
+    .contact-info-icon {
+      width: 2.5em;
+      height: 2.5em;
+    }
+
+    .contact-form-card {
+      padding: 1.5em;
+      border-radius: 1.25em;
+    }
+
+    .contact-form-fields {
+      gap: 1.25em;
+    }
+
+    .contact-form-field input,
+    .contact-form-field select,
+    .contact-form-field textarea {
+      font-size: 1rem;
+      padding: 0.85em 1em;
+    }
+
+    .contact-form-submit {
+      width: 100%;
+    }
+
+    .contact-map {
+      height: 280px;
     }
   }
 }
