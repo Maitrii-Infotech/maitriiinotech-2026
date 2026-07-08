@@ -4792,16 +4792,15 @@
 
   .wgl-showcase {
     position: relative;
+    z-index: 3; /* sit above the fixed .canvas-eraser overlay (z:0) */
     overflow: hidden;
     padding: clamp(4rem, 10vw, 9rem) 0 clamp(3rem, 6vw, 6rem);
-    background: radial-gradient(
-      120% 70% at 50% 0%,
-      rgba(230, 55, 70, 0.06),
-      var(--bg) 55%
-    );
+    background: transparent; /* eraser canvas shows through */
   }
 
   .wgl-showcase-header {
+    position: relative;
+    z-index: 4;
     text-align: center;
     padding: 0 clamp(1.5rem, 4vw, 4rem);
     margin-bottom: clamp(1rem, 4vw, 3rem);
@@ -4822,12 +4821,13 @@
     font-weight: 600;
     font-size: clamp(2rem, 5vw, 4rem);
     line-height: 1.05;
-    color: var(--maitrii-navy);
+    color: #ffffff; /* white — visible on the dark navy eraser canvas */
   }
 
   /* ── Zig-zag card column ── */
   .wgl-track {
     position: relative;
+    z-index: 3;
     width: 100%;
   }
 
