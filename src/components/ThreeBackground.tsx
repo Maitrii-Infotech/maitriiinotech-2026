@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -19,7 +19,7 @@ import * as THREE from "three";
  */
 
 const BRUSH_SIZE = 100;
-const HEAL_ALPHA = 0.06;
+const HEAL_ALPHA = 0.02;
 
 export default function ThreeBackground() {
   const cloudsMountRef = useRef<HTMLDivElement>(null);
@@ -124,11 +124,12 @@ export default function ThreeBackground() {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Fill with brand navy gradient (opaque frost)
+      // Fill with semi-transparent navy frost (clouds peek through)
       ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, w * dpr, h * dpr);
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#0b1428");
-      grad.addColorStop(1, "#182543");
+      grad.addColorStop(0, "rgba(11, 20, 40, 0.45)");
+      grad.addColorStop(1, "rgba(24, 37, 67, 0.45)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
