@@ -1,77 +1,55 @@
 ﻿"use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { createPortal } from "react-dom";
 
 /**
- * ThreeBackground — Vanta.js CLOUDS + BIRDS + Blur-Eraser reveal.
+ * ThreeBackground — Vanta.js CLOUDS + BIRDS with a frosted-blur eraser.
  *
  * Layers (bottom → top):
- *   z:0  Vanta CLOUDS (full viewport, fixed)
- *   z:1  Vanta BIRDS  (transparent bg, overlays clouds)
- *   z:2  <canvas> with a painted blur-overlay — user's cursor erases it
- *        to reveal the sharp clouds+birds beneath. Erased areas auto-heal.
+ *   z:0   Vanta Clouds canvas  — the sharp, revealed clouds
+ *   z:1   Frost canvas         — semi-opaque navy overlay; mouse erases it,
+ *                                 revealing the clear clouds beneath; heals over time
+ *   z:2   Vanta Birds canvas   — transparent BG, flies above everything
+ *   z:3   Eraser cursor dot    — coral-red glow follows mouse
+ *         (page content sits above all of these via its own stacking context)
  *
- * The blur overlay is a semi-transparent frosted-glass canvas that sits
- * on top of the Vanta layers. Cursor movement punches clear holes
- * (destination-out compositing), and a rAF loop gradually paints the
- * blur back in (source-over with low alpha).
- *
- * Uses a React portal to document.body so it stays outside the page
- * stacking context — same pattern as CanvasEraser.
+ * ProjectShowcase cards are unaffected — they sit in a relative/z-index
+ * stacking context far above these fixed layers.
  */
 
-const BRUSH_SIZE = 120;
-const HEAL_ALPHA = 0.04;   // slow heal = longer reveal
-const BLUR_COLOR = "rgba(11, 20, 40, 0.65)"; // navy frosted tint
+const BRUSH_SIZE = 100;
+const HEAL_ALPHA = 0.06;
 
 export default function ThreeBackground() {
   const cloudsMountRef = useRef<HTMLDivElement>(null);
   const birdsMountRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const stateRef = useRef({
-    active: false,
-    touchX: 0,
-    touchY: 0,
-    raf: 0,
-    w: 0,
-    h: 0,
-    dpr: 1,
-  });
+  const frostRef = useRef<HTMLCanvasElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
 
-  const [mounted, setMounted] = useState(false);
-  const [skip, setSkip] = useState(false);
-
-  // Feature detect
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
-    if (reduce || !fine) {
-      setSkip(true);
-      return;
-    }
-    setMounted(true);
-  }, []);
+    if (reduce || !fine) return;
 
-  // ── Vanta init ──────────────────────────────────────────────
-  useEffect(() => {
-    if (!mounted || skip) return;
-
-    const patchedTHREE: any = { ...THREE, PlaneBufferGeometry: THREE.PlaneGeometry };
+    /* ── Polyfill THREE for legacy Vanta ─────────────────────────── */
+    const patchedTHREE: any = {
+      ...THREE,
+      PlaneBufferGeometry: THREE.PlaneGeometry,
+    };
     (window as any).THREE = patchedTHREE;
 
     let activeClouds: any = null;
     let activeBirds: any = null;
     let cancelled = false;
 
+    /* ── Vanta init (async import after polyfill) ────────────────── */
     const initVanta = async () => {
       try {
         const [{ default: CLOUDS }, { default: BIRDS }] = await Promise.all([
           import("vanta/dist/vanta.clouds.min"),
           import("vanta/dist/vanta.birds.min"),
         ]);
-
         if (cancelled) return;
 
         if (cloudsMountRef.current) {
@@ -121,99 +99,114 @@ export default function ThreeBackground() {
         console.error("Vanta initialization failed:", err);
       }
     };
-
     initVanta();
 
-    return () => {
-      cancelled = true;
-      activeClouds?.destroy();
-      activeBirds?.destroy();
-    };
-  }, [mounted, skip]);
-
-  // ── Blur-eraser canvas ──────────────────────────────────────
-  useEffect(() => {
-    if (!mounted || skip) return;
-    const canvas = canvasRef.current;
+    /* ── Frost-eraser canvas ─────────────────────────────────────── */
+    const canvas = frostRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const s = stateRef.current;
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let touchX = 0;
+    let touchY = 0;
+    let active = false;
 
-    const resize = () => {
-      s.dpr = window.devicePixelRatio || 1;
-      s.w = window.innerWidth;
-      s.h = window.innerHeight;
-      canvas.width = s.w * s.dpr;
-      canvas.height = s.h * s.dpr;
-      canvas.style.width = `${s.w}px`;
-      canvas.style.height = `${s.h}px`;
-      ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
+    const resizeFrost = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Fill with the frosted blur tint
+      // Fill with brand navy gradient (opaque frost)
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = BLUR_COLOR;
-      ctx.fillRect(0, 0, s.w, s.h);
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#0b1428");
+      grad.addColorStop(1, "#182543");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
 
+      // Prep for erasing
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineWidth = BRUSH_SIZE;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
     };
-    resize();
+    resizeFrost();
 
-    // Mouse → erase the blur
-    const onMove = (e: MouseEvent) => {
+    /* ── Mouse → erase frost ─────────────────────────────────────── */
+    const onMouseMove = (e: MouseEvent) => {
       const cx = e.clientX;
       const cy = e.clientY;
 
-      if (!s.active) {
-        s.touchX = cx;
-        s.touchY = cy;
-        s.active = true;
+      if (!active) {
+        touchX = cx;
+        touchY = cy;
+        active = true;
       }
 
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.beginPath();
-      ctx.moveTo(s.touchX, s.touchY);
-      ctx.lineTo(cx, cy);
-      ctx.stroke();
-
-      s.touchX = cx;
-      s.touchY = cy;
-    };
-
-    // Auto-heal loop — slowly paints blur back
-    const heal = () => {
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = `rgba(11, 20, 40, ${HEAL_ALPHA})`;
-      ctx.fillRect(0, 0, s.w, s.h);
-
+      // Erase a stroke from frost
       ctx.globalCompositeOperation = "destination-out";
       ctx.lineWidth = BRUSH_SIZE;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(touchX, touchY);
+      ctx.lineTo(cx, cy);
+      ctx.stroke();
 
-      s.raf = requestAnimationFrame(heal);
+      touchX = cx;
+      touchY = cy;
+
+      // Move cursor dot
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      }
     };
-    s.raf = requestAnimationFrame(heal);
 
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("resize", resize);
+    /* ── Auto-heal loop ──────────────────────────────────────────── */
+    let raf = 0;
+    const heal = () => {
+      raf = requestAnimationFrame(heal);
 
+      ctx.globalCompositeOperation = "source-over";
+      const healGrad = ctx.createLinearGradient(0, 0, w, h);
+      healGrad.addColorStop(0, `rgba(11, 20, 40, ${HEAL_ALPHA})`);
+      healGrad.addColorStop(1, `rgba(24, 37, 67, ${HEAL_ALPHA})`);
+      ctx.fillStyle = healGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Restore erase mode for next mouse event
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.lineWidth = BRUSH_SIZE;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+    };
+    raf = requestAnimationFrame(heal);
+
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("resize", resizeFrost);
+
+    /* ── Cleanup ─────────────────────────────────────────────────── */
     return () => {
-      cancelAnimationFrame(s.raf);
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("resize", resize);
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("resize", resizeFrost);
+      activeClouds?.destroy();
+      activeBirds?.destroy();
     };
-  }, [mounted, skip]);
+  }, []);
 
-  if (skip || !mounted) return null;
-
-  return createPortal(
+  return (
     <>
-      {/* Layer 0: Vanta Clouds */}
+      {/* Layer 1: Vanta Clouds (sharp, clear) */}
       <div
         ref={cloudsMountRef}
         style={{
@@ -226,9 +219,11 @@ export default function ThreeBackground() {
         }}
         aria-hidden="true"
       />
-      {/* Layer 1: Vanta Birds (transparent bg) */}
-      <div
-        ref={birdsMountRef}
+
+      {/* Layer 2: Frost overlay — erased by mouse, heals back */}
+      <canvas
+        ref={frostRef}
+        className="cloud-frost-eraser"
         style={{
           position: "fixed",
           inset: 0,
@@ -239,9 +234,10 @@ export default function ThreeBackground() {
         }}
         aria-hidden="true"
       />
-      {/* Layer 2: Blur overlay canvas (eraser) */}
-      <canvas
-        ref={canvasRef}
+
+      {/* Layer 3: Vanta Birds — transparent bg, flies above frost */}
+      <div
+        ref={birdsMountRef}
         style={{
           position: "fixed",
           inset: 0,
@@ -249,12 +245,30 @@ export default function ThreeBackground() {
           width: "100vw",
           height: "100vh",
           pointerEvents: "none",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
         }}
         aria-hidden="true"
       />
-    </>,
-    document.body
+
+      {/* Eraser cursor dot */}
+      <div
+        ref={cursorRef}
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: 36,
+          height: 36,
+          margin: "-18px 0 0 -18px",
+          borderRadius: "50%",
+          background: "#E63746",
+          pointerEvents: "none",
+          zIndex: 9999,
+          transform: "translate3d(-100px, -100px, 0)",
+          willChange: "transform",
+          mixBlendMode: "difference",
+        }}
+        aria-hidden="true"
+      />
+    </>
   );
 }
