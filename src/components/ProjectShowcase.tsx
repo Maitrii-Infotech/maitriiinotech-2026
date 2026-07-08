@@ -118,7 +118,9 @@ export default function ProjectShowcase() {
     const track = trackRef.current;
     if (!track) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const finePointer = window.matchMedia("(pointer: fine)").matches;
 
     const cards = Array.from(track.querySelectorAll<HTMLElement>(".wgl-card"));
@@ -130,14 +132,14 @@ export default function ProjectShowcase() {
           obs.forEach((o) => {
             if (o.isIntersecting) o.target.classList.add("is-visible");
           }),
-        { threshold: 0.15 }
+        { threshold: 0.15 },
       );
       cards.forEach((c) => io.observe(c));
       return () => io.disconnect();
     }
 
-    const contents = cards.map((c) =>
-      c.querySelector<HTMLElement>(".wgl-card__content")!
+    const contents = cards.map(
+      (c) => c.querySelector<HTMLElement>(".wgl-card__content")!,
     );
 
     const canvas = document.createElement("canvas");
@@ -155,7 +157,7 @@ export default function ProjectShowcase() {
           obs.forEach((o) => {
             if (o.isIntersecting) o.target.classList.add("is-visible");
           }),
-        { threshold: 0.15 }
+        { threshold: 0.15 },
       );
       cards.forEach((c) => io.observe(c));
       return () => io.disconnect();
@@ -232,7 +234,7 @@ export default function ProjectShowcase() {
         undefined,
         () => {
           /* texture failed → plane stays hidden, DOM <img> shows through */
-        }
+        },
       );
 
       const mesh = new THREE.Mesh(geometry, mat);
@@ -254,7 +256,7 @@ export default function ProjectShowcase() {
       gsap.fromTo(
         u.uBulge,
         { value: 1 },
-        { value: 0, duration: 1.8, ease: "power3.out" }
+        { value: 0, duration: 1.8, ease: "power3.out" },
       );
       gsap.to(u.uIntro, { value: 1, duration: 5 });
     };
@@ -276,7 +278,7 @@ export default function ProjectShowcase() {
           if (o.isIntersecting) show(e);
           else hide(e);
         }),
-      { threshold: 0.0 }
+      { threshold: 0.0 },
     );
     entries.forEach((e) => io.observe(e.card));
 
@@ -284,7 +286,12 @@ export default function ProjectShowcase() {
     const onEnter = (e: Entry) => () => {
       const u = e.mat.uniforms;
       gsap.to(u.uIntro, { value: 1, duration: 5, ease: "expo.out" });
-      gsap.to(u.uBulge, { value: 1, duration: 1, ease: "expo.out", overwrite: true });
+      gsap.to(u.uBulge, {
+        value: 1,
+        duration: 1,
+        ease: "expo.out",
+        overwrite: true,
+      });
     };
     const onLeave = (e: Entry) => () => {
       gsap.to(e.mat.uniforms.uBulge, {
@@ -298,7 +305,7 @@ export default function ProjectShowcase() {
       const r = e.el.getBoundingClientRect();
       e.mouse.set(
         gsap.utils.clamp(0, 1, (ev.clientX - r.left) / r.width),
-        gsap.utils.clamp(0, 1, 1 - (ev.clientY - r.top) / r.height)
+        gsap.utils.clamp(0, 1, 1 - (ev.clientY - r.top) / r.height),
       );
     };
     const handlers = entries.map((e) => {
@@ -330,7 +337,11 @@ export default function ProjectShowcase() {
         }
         e.mesh.visible = true;
         e.mesh.scale.set(r.width, r.height, 1);
-        e.mesh.position.set(r.left + r.width / 2, H - (r.top + r.height / 2), 0);
+        e.mesh.position.set(
+          r.left + r.width / 2,
+          H - (r.top + r.height / 2),
+          0,
+        );
         const u = e.mat.uniforms;
         (u.uPlaneSize.value as THREE.Vector2).set(r.width, r.height);
         u.uRadiusPx.value = rPx;
@@ -354,7 +365,7 @@ export default function ProjectShowcase() {
           cancelAnimationFrame(raf);
         }
       },
-      { threshold: 0 }
+      { threshold: 0 },
     );
     if (sectionRef.current) sectionIO.observe(sectionRef.current);
 
@@ -387,7 +398,7 @@ export default function ProjectShowcase() {
       canvas.remove();
     };
   }, []);
-
+  ///
   return (
     <section className="wgl-showcase" ref={sectionRef} id="projects">
       <div className="wgl-showcase-header">
