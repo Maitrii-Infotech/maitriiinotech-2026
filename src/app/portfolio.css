@@ -4881,7 +4881,7 @@
     font-size: clamp(0.6rem, 0.75vw, 0.75rem);
     text-transform: uppercase;
     letter-spacing: 0.25em;
-    color: var(--maitrii-red);
+    color: #000000;
     margin-bottom: 1rem;
   }
 
@@ -4890,7 +4890,7 @@
     font-weight: 600;
     font-size: clamp(2rem, 5vw, 4rem);
     line-height: 1.05;
-    color: #ffffff;
+    color: #000000;
   }
 
   /* ── Zig-zag card column ── */
@@ -4972,7 +4972,7 @@
     font-size: clamp(0.65rem, 0.75vw, 0.8rem);
     text-transform: uppercase;
     letter-spacing: 0.15em;
-    color: var(--maitrii-red);
+    color: #000000;
     margin-bottom: 0.25rem;
   }
 
@@ -4981,20 +4981,20 @@
     font-weight: 600;
     font-size: clamp(1.4rem, 2vw, 2rem);
     line-height: 1.15;
-    color: #ffffff;
+    color: #000000;
     margin-bottom: 0.75rem;
     transition: color 0.3s ease;
   }
 
   .wgl-card:hover .wgl-card__title {
-    color: var(--maitrii-red);
+    color: #000000;
   }
 
   .wgl-card__desc {
     font-family: "formula-narrow", sans-serif;
     font-size: clamp(0.85rem, 0.95vw, 1rem);
     line-height: 1.45;
-    color: #ffffff;
+    color: #000000;
     margin-bottom: 1.25rem;
   }
 
@@ -5009,17 +5009,17 @@
     display: inline-block;
     padding: 4px 10px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.15);
     font-family: "supply-mono", monospace;
     font-size: 10px;
-    color: #ffffff;
+    color: #000000;
     letter-spacing: 0.02em;
   }
 
   .wgl-card__result {
     padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -5028,7 +5028,7 @@
   .wgl-card__result-label {
     font-family: "supply-mono", monospace;
     font-size: 9px;
-    color: #ffffff;
+    color: #000000;
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -5037,7 +5037,7 @@
     font-family: "rader", sans-serif;
     font-size: clamp(0.8rem, 0.85vw, 0.95rem);
     font-weight: 500;
-    color: var(--maitrii-red);
+    color: #000000;
   }
 
   /* ── Shared fixed WebGL canvas (behind the cards, transparent) ── */
@@ -5071,13 +5071,15 @@
     padding: 1rem 2rem;
     border-radius: 999px;
     background: transparent;
-    border: 1px solid #ffffff;
-    color: #ffffff;
-    transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    border: 1px solid #000000;
+    color: #000000;
+    transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
   }
 
   .wgl-showcase-cta a:hover {
-    background: var(--maitrii-red);
+    background: #000000;
+    border-color: #000000;
+    color: #ffffff;
     transform: translateY(-2px);
   }
 
