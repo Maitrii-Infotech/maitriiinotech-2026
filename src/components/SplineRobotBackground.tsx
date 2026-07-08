@@ -81,21 +81,6 @@ export default function SplineRobotBackground() {
         </div>
       </div>
 
-      {/* Light frosted blur overlay — CSS only, no canvas */}
-      <div
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 1,
-          width: "100vw",
-          height: "100vh",
-          pointerEvents: "none",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-          backgroundColor: "rgba(11, 20, 40, 0.25)",
-        }}
-        aria-hidden="true"
-      />
     </>
   );
 }

@@ -4890,7 +4890,7 @@
     font-weight: 600;
     font-size: clamp(2rem, 5vw, 4rem);
     line-height: 1.05;
-    color: #ffffff;
+    color: var(--maitrii-red);
   }
 
   /* ── Zig-zag card column ── */
@@ -4951,19 +4951,63 @@
     opacity: 0;
   }
 
-  /* ── Case Study details block (flows below image) ── */
+  /* ── Case Study overlay — slides up from below on hover ── */
   .wgl-card__details {
-    margin-top: 1.5rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
     text-align: left;
-    width: 100%;
+    padding: clamp(2.5rem, 4vw, 3.5rem) 1.25rem 1.25rem;
+    border-radius: 0 0 2vw 2vw;
+    overflow: hidden;
+    border: none;
+    box-shadow: none;
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 1s ease 0.2s, transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s;
+    transform: translateY(110%);
+    transition:
+      opacity 0.45s ease,
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  /* Frosted fill — solid bottom corners, no gap at rounded edges */
+  .wgl-card__details::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.55) 28%,
+      rgba(255, 255, 255, 0.92) 72%,
+      rgba(255, 255, 255, 1) 100%
+    );
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: -1;
   }
 
   .wgl-card.is-visible .wgl-card__details {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(110%);
+  }
+
+  /* Desktop: hover pe niche se smooth slide-up */
+  @media (hover: hover) and (pointer: fine) {
+    .wgl-card.is-visible .wgl-card__content:hover .wgl-card__details {
+      transform: translateY(0);
+    }
+  }
+
+  /* Touch/mobile: hover nahi — details hamesha visible */
+  @media (hover: none), (pointer: coarse) {
+    .wgl-card.is-visible .wgl-card__details {
+      transform: translateY(0);
+    }
   }
 
   .wgl-card__category {
@@ -4979,47 +5023,47 @@
   .wgl-card__title {
     font-family: "rader", sans-serif;
     font-weight: 600;
-    font-size: clamp(1.4rem, 2vw, 2rem);
+    font-size: clamp(1.15rem, 1.6vw, 1.6rem);
     line-height: 1.15;
-    color: #ffffff;
-    margin-bottom: 0.75rem;
+    color: var(--maitrii-red);
+    margin-bottom: 0.4rem;
     transition: color 0.3s ease;
   }
 
   .wgl-card:hover .wgl-card__title {
-    color: var(--maitrii-red);
+    color: var(--maitrii-red-dark);
   }
 
   .wgl-card__desc {
     font-family: "formula-narrow", sans-serif;
-    font-size: clamp(0.85rem, 0.95vw, 1rem);
-    line-height: 1.45;
-    color: #ffffff;
-    margin-bottom: 1.25rem;
+    font-size: clamp(0.78rem, 0.85vw, 0.9rem);
+    line-height: 1.4;
+    color: var(--maitrii-navy);
+    margin-bottom: 0.75rem;
   }
 
   .wgl-card__tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.25rem;
+    gap: 0.35rem;
+    margin-bottom: 0.65rem;
   }
 
   .wgl-card__tech-chip {
     display: inline-block;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(11, 20, 40, 0.06);
+    border: 1px solid rgba(11, 20, 40, 0.1);
     font-family: "supply-mono", monospace;
-    font-size: 10px;
-    color: #ffffff;
+    font-size: 9px;
+    color: var(--maitrii-navy);
     letter-spacing: 0.02em;
   }
 
   .wgl-card__result {
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 0.55rem;
+    border-top: 1px solid rgba(11, 20, 40, 0.1);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -5028,7 +5072,7 @@
   .wgl-card__result-label {
     font-family: "supply-mono", monospace;
     font-size: 9px;
-    color: #ffffff;
+    color: var(--maitrii-navy);
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -5070,14 +5114,15 @@
     letter-spacing: 0.15em;
     padding: 1rem 2rem;
     border-radius: 999px;
-    background: transparent;
-    border: 1px solid #ffffff;
+    background: var(--maitrii-navy);
+    border: 1px solid var(--maitrii-navy);
     color: #ffffff;
     transition: background 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
   }
 
   .wgl-showcase-cta a:hover {
     background: var(--maitrii-red);
+    border-color: var(--maitrii-red);
     transform: translateY(-2px);
   }
 
@@ -5099,6 +5144,9 @@
     }
     .wgl-card__content {
       border-radius: 20px;
+    }
+    .wgl-card__details {
+      border-radius: 0 0 20px 20px;
     }
   }
 
