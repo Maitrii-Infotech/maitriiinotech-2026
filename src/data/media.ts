@@ -1,6 +1,6 @@
 // Central media references pulled from /public/maitriiinfotechmedia.
 
-export const LOGO = "/logo/newlogo.svg";
+export const LOGO = "/maitrii-infotech-logo.svg";
 
 // Project banners (clean filenames, no spaces) reused by hero / featured work / footer.
 export const PROJECT_IMAGES = [
