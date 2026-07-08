@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -283,7 +283,7 @@ export default function ThreeBackground() {
           borderRadius: "50%",
           background: "#E63746",
           pointerEvents: "none",
-          zIndex: 9999,
+          zIndex: 3,
           transform: "translate3d(-100px, -100px, 0)",
           willChange: "transform",
           mixBlendMode: "difference",

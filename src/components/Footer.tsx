@@ -217,7 +217,7 @@ export default function Footer() {
   return (
     <footer
       ref={footerRef}
-      className="relative w-full min-h-[85svh] px-4 py-6 md:h-[85svh] md:p-8"
+      className="relative z-10 w-full min-h-[85svh] px-4 py-6 md:h-[85svh] md:p-8"
     >
       <div className="relative flex h-full w-full flex-col gap-10 overflow-hidden rounded-[2em] bg-gradient-navy px-6 py-10 text-white md:gap-12 md:px-14 md:py-14">
         {/* top bar — logo (left) + social pills (right) */}
