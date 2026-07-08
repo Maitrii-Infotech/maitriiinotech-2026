@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="420" height="100" role="img" aria-label="maitrii infotech - Innovate Integrate Implement">
+  <title>maitrii infotech</title>
+  <defs>
+    <style>
+      .logo-text { font-family: 'Outfit', 'Helvetica Neue', Arial, sans-serif; }
+      .logo-tagline { font-family: 'Outfit', 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- "maitrii" — navy, with red dots on i's -->
+  <g fill="#071d36">
+    <!-- m -->
+    <text x="10" y="58" class="logo-text" font-size="42" font-weight="300" letter-spacing="-0.5">ma</text>
+  </g>
+
+  <!-- i with red dot -->
+  <g>
+    <text x="63" y="58" class="logo-text" font-size="42" font-weight="300" fill="#071d36" letter-spacing="-0.5">i</text>
+    <circle cx="71.5" cy="28" r="3.2" fill="#de121e"/>
+  </g>
+
+  <g fill="#071d36">
+    <text x="74" y="58" class="logo-text" font-size="42" font-weight="300" letter-spacing="-0.5">tr</text>
+  </g>
+
+  <!-- ii with red dots -->
+  <g>
+    <text x="109" y="58" class="logo-text" font-size="42" font-weight="300" fill="#071d36" letter-spacing="-0.5">i</text>
+    <circle cx="117.5" cy="28" r="3.2" fill="#de121e"/>
+  </g>
+  <g>
+    <text x="120" y="58" class="logo-text" font-size="42" font-weight="300" fill="#071d36" letter-spacing="-0.5">i</text>
+    <circle cx="128.5" cy="28" r="3.2" fill="#de121e"/>
+  </g>
+
+  <!-- "nfotech" — navy, with dot accent -->
+  <g fill="#071d36">
+    <text x="133" y="58" class="logo-text" font-size="42" font-weight="300" letter-spacing="-0.5">nfotech</text>
+  </g>
+
+  <!-- Red period/dot after "tech" -->
+  <circle cx="310" cy="55" r="3.8" fill="#de121e"/>
+
+  <!-- Tagline -->
+  <text x="10" y="80" class="logo-tagline" font-size="9" font-weight="400" fill="#071d36" opacity="0.5" letter-spacing="2.5">
+    Innovate · Integrate · Implement
+  </text>
+</svg>

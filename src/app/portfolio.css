@@ -5400,26 +5400,78 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   Canvas Eraser — background video + duster overlay + custom cursor
+   Canvas Eraser — tech-stack marquee + duster overlay + custom cursor
    ═══════════════════════════════════════════════════════════════════
    Rendered via portal on document.body (outside .portfolio-page).
    Layers (bottom → top):
-     z:0  .eraser-video   — fixed looping background video
-     z:0  .canvas-eraser  — navy canvas erased by cursor (after video in DOM)
-     z:1  .wgl-canvas     — WebGL ProjectShowcase images (unchanged)
-     z:2  .wgl-card       — card text overlays (unchanged)
-     ---  page content    — normal scrolling, fully interactive
+     z:0  .eraser-techstack — fixed vertical marquee of tech-stack logos
+     z:0  .canvas-eraser    — navy canvas erased by cursor (after marquee in DOM)
+     z:1  .wgl-canvas       — WebGL ProjectShowcase images (unchanged)
+     z:2  .wgl-card         — card text overlays (unchanged)
+     ---  page content      — normal scrolling, fully interactive
    ═══════════════════════════════════════════════════════════════════ */
 @layer components {
-  /* ── Background video ───────────────────────────────────────────── */
-  .eraser-video {
+  /* ── Tech-stack reveal marquee ───────────────────────────────────── */
+  .eraser-techstack {
     position: fixed;
     inset: 0;
     width: 100vw;
     height: 100vh;
-    object-fit: cover;
     z-index: 0;
     pointer-events: none;
+    display: flex;
+    justify-content: space-between;
+    gap: clamp(0.35rem, 0.6vw, 0.5rem);
+    background: var(--gradient-navy);
+    overflow: hidden;
+  }
+
+  .eraser-techstack-col {
+    flex: 0 0 auto;
+    width: clamp(40px, 4vw, 64px);
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .eraser-techstack-track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.35rem, 0.6vw, 0.5rem);
+    animation: eraser-marquee-up linear infinite;
+  }
+
+  .eraser-techstack-col--reverse .eraser-techstack-track {
+    animation-name: eraser-marquee-down;
+  }
+
+  .eraser-techstack-tile {
+    flex: 0 0 auto;
+    width: clamp(40px, 4vw, 64px);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.6rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .eraser-techstack-tile img {
+    width: 55%;
+    height: 55%;
+    object-fit: contain;
+  }
+
+  @keyframes eraser-marquee-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+
+  @keyframes eraser-marquee-down {
+    from { transform: translateY(-50%); }
+    to { transform: translateY(0); }
   }
 
   /* ── Navy canvas overlay (erased by cursor) ─────────────────────── */
@@ -5453,7 +5505,7 @@
   @media (hover: none) and (pointer: coarse) {
     .canvas-eraser,
     .eraser-cursor,
-    .eraser-video {
+    .eraser-techstack {
       display: none;
     }
   }
