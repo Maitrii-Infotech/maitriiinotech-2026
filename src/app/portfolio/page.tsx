@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import ProjectShowcase from "@/components/ProjectShowcase";
 import ThreeBackground from "@/components/ThreeBackground";
-// import CanvasEraser from "@/components/CanvasEraser";   // ← video eraser (toggle)
-// import EraserCursor from "@/components/EraserCursor";   // ← red cursor dot
+import CanvasEraser from "@/components/CanvasEraser"; // ← video eraser (toggle)
+import EraserCursor from "@/components/EraserCursor"; // ← red cursor dot
 
 export const metadata: Metadata = {
   title: "Portfolio & Case Studies | Maitrii Infotech",
@@ -14,11 +14,11 @@ export default function Portfolio() {
   return (
     <div className="page portfolio-page">
       {/* ── THREE.JS TEST ── comment out to restore video eraser ── */}
-      <ThreeBackground />
+      {/* <ThreeBackground /> */}
 
       {/* ── VIDEO ERASER ── uncomment to restore ───────────────── */}
-      {/* <CanvasEraser /> */}
-      {/* <EraserCursor /> */}
+      <CanvasEraser />
+      <EraserCursor />
 
       <ProjectShowcase />
     </div>
