@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import CLOUDS from "vanta/dist/vanta.clouds.min";
-import BIRDS from "vanta/dist/vanta.birds.min";
 
 /**
  * ThreeBackground — Stacks Vanta.js CLOUDS in the background
- * and Vanta.js BIRDS on top with transparent background (`backgroundAlpha: 0.0`).
+ * and Vanta.js BIRDS on top with transparent background.
+ *
+ * Fixed the "TypeError: v is not a constructor" by polyfilling
+ * PlaneBufferGeometry (which was removed in modern Three.js) before importing Vanta.
  */
 export default function ThreeBackground() {
   const cloudsMountRef = useRef<HTMLDivElement>(null);
@@ -21,70 +22,76 @@ export default function ThreeBackground() {
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (reduce || !fine) return;
 
-    // 1. Initialize Vanta CLOUDS (Background)
-    if (!cloudsEffect && cloudsMountRef.current) {
-      try {
-        const effect = CLOUDS({
-          el: cloudsMountRef.current,
-          THREE: THREE,
-          mouseControls: true,
-          touchControls: true,
-          gyroControls: false,
-          minHeight: 200.0,
-          minWidth: 200.0,
-          skyColor: 0x68b0d8,
-          cloudColor: 0xadc8d8,
-          cloudShadowColor: 0x183550,
-          sunColor: 0xff9919,
-          sunGlareColor: 0xff6600,
-          sunlightColor: 0xff9933,
-          speed: 1.0,
-        });
-        setCloudsEffect(effect);
-      } catch (err) {
-        console.error("Vanta Clouds initialization failed:", err);
-      }
+    // 1. Polyfill missing legacy classes for Vanta.js compatibility
+    if (typeof window !== "undefined") {
+      (THREE as any).PlaneBufferGeometry = THREE.PlaneGeometry;
+      (window as any).THREE = THREE;
     }
 
-    // 2. Initialize Vanta BIRDS (Foreground overlay with transparent background)
-    if (!birdsEffect && birdsMountRef.current) {
-      try {
-        const effect = BIRDS({
-          el: birdsMountRef.current,
-          THREE: THREE,
-          mouseControls: true,
-          touchControls: true,
-          gyroControls: false,
-          minHeight: 200.0,
-          minWidth: 200.0,
-          backgroundAlpha: 0.0, // Transparent, so clouds show through
-          color1: 0xff4136,     // Reddish bird accent
-          color2: 0x0074d9,     // Blueish bird accent
-          colorMode: "variance",
-          quantity: 4.0,        // Nice number of birds flying
-          birdSize: 1.5,
-          wingSpan: 20.0,
-          speedLimit: 5.0,
-          separation: 20.0,
-          alignment: 20.0,
-          cohesion: 20.0,
-        });
-        setBirdsEffect(effect);
-      } catch (err) {
-        console.error("Vanta Birds initialization failed:", err);
-      }
-    }
+    let activeClouds: any = null;
+    let activeBirds: any = null;
 
-    // Cleanup both effects on unmount
-    return () => {
-      if (cloudsEffect) {
-        cloudsEffect.destroy();
-      }
-      if (birdsEffect) {
-        birdsEffect.destroy();
+    // 2. Dynamically import Vanta effects AFTER polyfill is applied
+    const initVanta = async () => {
+      try {
+        const { default: CLOUDS } = await import("vanta/dist/vanta.clouds.min");
+        const { default: BIRDS } = await import("vanta/dist/vanta.birds.min");
+
+        if (cloudsMountRef.current && !cloudsEffect) {
+          activeClouds = CLOUDS({
+            el: cloudsMountRef.current,
+            THREE: THREE,
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.0,
+            minWidth: 200.0,
+            skyColor: 0x68b0d8,
+            cloudColor: 0xadc8d8,
+            cloudShadowColor: 0x183550,
+            sunColor: 0xff9919,
+            sunGlareColor: 0xff6600,
+            sunlightColor: 0xff9933,
+            speed: 1.0,
+          });
+          setCloudsEffect(activeClouds);
+        }
+
+        if (birdsMountRef.current && !birdsEffect) {
+          activeBirds = BIRDS({
+            el: birdsMountRef.current,
+            THREE: THREE,
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.0,
+            minWidth: 200.0,
+            backgroundAlpha: 0.0,
+            color1: 0xff4136,
+            color2: 0x0074d9,
+            colorMode: "variance",
+            quantity: 4.0,
+            birdSize: 1.5,
+            wingSpan: 20.0,
+            speedLimit: 5.0,
+            separation: 20.0,
+            alignment: 20.0,
+            cohesion: 20.0,
+          });
+          setBirdsEffect(activeBirds);
+        }
+      } catch (err) {
+        console.error("Vanta initialization failed:", err);
       }
     };
-  }, [cloudsEffect, birdsEffect]);
+
+    initVanta();
+
+    return () => {
+      if (activeClouds) activeClouds.destroy();
+      if (activeBirds) activeBirds.destroy();
+    };
+  }, []);
 
   return (
     <>
@@ -107,7 +114,7 @@ export default function ThreeBackground() {
         style={{
           position: "fixed",
           inset: 0,
-          zIndex: 1, // Above clouds
+          zIndex: 1,
           width: "100vw",
           height: "100vh",
           pointerEvents: "none",
