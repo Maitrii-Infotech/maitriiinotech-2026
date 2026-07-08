@@ -2,11 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import CLOUDS from "vanta/dist/vanta.clouds.min";
+import FOG from "vanta/dist/vanta.fog.min";
 
 /**
- * ThreeBackground — Vanta.js Clouds integration with its original,
- * natural blue/sunset default colors (not the red/navy brand overrides).
+ * ThreeBackground — Vanta.js FOG effect custom-themed with
+ * Maitrii Infotech brand colors:
+ *   • baseColor: #0B1428 (maitrii-navy)
+ *   • lowlightColor: #050A14 (very dark navy shadow)
+ *   • midtoneColor: #182543 (maitrii-navy-deep)
+ *   • highlightColor: #E63746 (maitrii-red highlights)
  */
 export default function ThreeBackground() {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -19,7 +23,7 @@ export default function ThreeBackground() {
 
     if (!vantaEffect && mountRef.current) {
       try {
-        const effect = CLOUDS({
+        const effect = FOG({
           el: mountRef.current,
           THREE: THREE,
           mouseControls: true,
@@ -27,14 +31,13 @@ export default function ThreeBackground() {
           gyroControls: false,
           minHeight: 200.0,
           minWidth: 200.0,
-          // Original default natural Vanta.js clouds colors
-          skyColor: 0x68b0d8,
-          cloudColor: 0xadc8d8,
-          cloudShadowColor: 0x183550,
-          sunColor: 0xff9919,
-          sunGlareColor: 0xff6600,
-          sunlightColor: 0xff9933,
-          speed: 1.0,
+          highlightColor: 0xE63746,   // maitrii-red
+          midtoneColor: 0x182543,     // maitrii-navy-deep
+          lowlightColor: 0x050A14,    // dark navy shadow
+          baseColor: 0x0B1428,        // maitrii-navy base
+          blurFactor: 0.6,
+          speed: 1.5,
+          zoom: 1.0,
         });
         setVantaEffect(effect);
       } catch (err) {
