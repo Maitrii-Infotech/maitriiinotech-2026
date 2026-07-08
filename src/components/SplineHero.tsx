@@ -113,10 +113,6 @@ export default function SplineHero() {
             traditional technology, solving problems faster, smarter, and at
             scale to give your business the edge it needs to thrive.
           </p>
-
-          <p className="spline-hero-fade mt-8 hidden text-sm text-bg/50 lg:block">
-            Move your cursor — the robot follows you.
-          </p>
         </div>
 
         {showScene ? (
@@ -133,7 +129,6 @@ export default function SplineHero() {
           </div>
         )}
       </div>
-
     </section>
   );
 }
