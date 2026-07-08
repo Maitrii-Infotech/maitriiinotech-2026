@@ -1,30 +1,31 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * ThreeBackground — Vanta.js CLOUDS + BIRDS with a frosted-blur eraser.
+ * ThreeBackground — Vanta.js CLOUDS + BIRDS with a frosted-glass eraser.
  *
  * Layers (bottom → top):
- *   z:0   Vanta Clouds canvas  — the sharp, revealed clouds
- *   z:1   Frost canvas         — semi-opaque navy overlay; mouse erases it,
- *                                 revealing the clear clouds beneath; heals over time
+ *   z:0   Vanta Clouds canvas  — sharp, clear clouds
+ *   z:1   Blur overlay div     — backdrop-filter: blur(16px), masked by a canvas
+ *                                 so mouse-erased areas show sharp clouds through
  *   z:2   Vanta Birds canvas   — transparent BG, flies above everything
  *   z:3   Eraser cursor dot    — coral-red glow follows mouse
- *         (page content sits above all of these via its own stacking context)
  *
- * ProjectShowcase cards are unaffected — they sit in a relative/z-index
- * stacking context far above these fixed layers.
+ * The blur mask canvas runs at 1/4 resolution for performance.
+ * White = blur visible, erased = blur removed (clear clouds show).
+ * Erased areas heal back slowly.
  */
 
 const BRUSH_SIZE = 100;
-const HEAL_ALPHA = 0.02;
+const HEAL_ALPHA = 0.025;
+const MASK_SCALE = 0.25; // quarter-res mask for perf
 
 export default function ThreeBackground() {
   const cloudsMountRef = useRef<HTMLDivElement>(null);
   const birdsMountRef = useRef<HTMLDivElement>(null);
-  const frostRef = useRef<HTMLCanvasElement>(null);
+  const blurDivRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export default function ThreeBackground() {
     let activeBirds: any = null;
     let cancelled = false;
 
-    /* ── Vanta init (async import after polyfill) ────────────────── */
+    /* ── Vanta init ──────────────────────────────────────────────── */
     const initVanta = async () => {
       try {
         const [{ default: CLOUDS }, { default: BIRDS }] = await Promise.all([
@@ -101,50 +102,54 @@ export default function ThreeBackground() {
     };
     initVanta();
 
-    /* ── Frost-eraser canvas ─────────────────────────────────────── */
-    const canvas = frostRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    /* ── Blur-mask canvas (offscreen, quarter res) ───────────────── */
+    const blurDiv = blurDivRef.current;
+    if (!blurDiv) return;
 
+    const maskCanvas = document.createElement("canvas");
+    const mctx = maskCanvas.getContext("2d")!;
     let w = 0;
     let h = 0;
-    let dpr = 1;
+    let mw = 0;
+    let mh = 0;
     let touchX = 0;
     let touchY = 0;
     let active = false;
+    let prevMaskUrl = "";
 
-    const resizeFrost = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const resizeMask = () => {
       w = window.innerWidth;
       h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = `${w}px`;
-      canvas.style.height = `${h}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mw = Math.ceil(w * MASK_SCALE);
+      mh = Math.ceil(h * MASK_SCALE);
+      maskCanvas.width = mw;
+      maskCanvas.height = mh;
 
-      // Fill with semi-transparent navy frost (clouds peek through)
-      ctx.globalCompositeOperation = "source-over";
-      ctx.clearRect(0, 0, w * dpr, h * dpr);
-      const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "rgba(11, 20, 40, 0.45)");
-      grad.addColorStop(1, "rgba(24, 37, 67, 0.45)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      // Prep for erasing
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = BRUSH_SIZE;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
+      // Fill white = blur everywhere
+      mctx.fillStyle = "white";
+      mctx.fillRect(0, 0, mw, mh);
+      applyMask();
     };
-    resizeFrost();
 
-    /* ── Mouse → erase frost ─────────────────────────────────────── */
+    const applyMask = () => {
+      if (prevMaskUrl) URL.revokeObjectURL(prevMaskUrl);
+      maskCanvas.toBlob((blob) => {
+        if (!blob || cancelled) return;
+        const url = URL.createObjectURL(blob);
+        prevMaskUrl = url;
+        blurDiv.style.maskImage = `url(${url})`;
+        blurDiv.style.webkitMaskImage = `url(${url})`;
+      });
+    };
+
+    resizeMask();
+
+    /* ── Mouse → erase blur ──────────────────────────────────────── */
+    const scaledBrush = BRUSH_SIZE * MASK_SCALE;
+
     const onMouseMove = (e: MouseEvent) => {
-      const cx = e.clientX;
-      const cy = e.clientY;
+      const cx = e.clientX * MASK_SCALE;
+      const cy = e.clientY * MASK_SCALE;
 
       if (!active) {
         touchX = cx;
@@ -152,54 +157,55 @@ export default function ThreeBackground() {
         active = true;
       }
 
-      // Erase a stroke from frost
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = BRUSH_SIZE;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.beginPath();
-      ctx.moveTo(touchX, touchY);
-      ctx.lineTo(cx, cy);
-      ctx.stroke();
+      // Erase (paint black = remove blur)
+      mctx.globalCompositeOperation = "destination-out";
+      mctx.lineWidth = scaledBrush;
+      mctx.lineCap = "round";
+      mctx.lineJoin = "round";
+      mctx.beginPath();
+      mctx.moveTo(touchX, touchY);
+      mctx.lineTo(cx, cy);
+      mctx.stroke();
 
       touchX = cx;
       touchY = cy;
 
       // Move cursor dot
       if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+        cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       }
     };
 
-    /* ── Auto-heal loop ──────────────────────────────────────────── */
+    /* ── Auto-heal + mask update loop ────────────────────────────── */
     let raf = 0;
-    const heal = () => {
-      raf = requestAnimationFrame(heal);
+    let frameCount = 0;
 
-      ctx.globalCompositeOperation = "source-over";
-      const healGrad = ctx.createLinearGradient(0, 0, w, h);
-      healGrad.addColorStop(0, `rgba(11, 20, 40, ${HEAL_ALPHA})`);
-      healGrad.addColorStop(1, `rgba(24, 37, 67, ${HEAL_ALPHA})`);
-      ctx.fillStyle = healGrad;
-      ctx.fillRect(0, 0, w, h);
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+      frameCount++;
 
-      // Restore erase mode for next mouse event
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = BRUSH_SIZE;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
+      // Heal: slowly paint white back (restore blur)
+      mctx.globalCompositeOperation = "source-over";
+      mctx.fillStyle = `rgba(255, 255, 255, ${HEAL_ALPHA})`;
+      mctx.fillRect(0, 0, mw, mh);
+
+      // Update mask every 2nd frame (~30fps) for perf
+      if (frameCount % 2 === 0) {
+        applyMask();
+      }
     };
-    raf = requestAnimationFrame(heal);
+    raf = requestAnimationFrame(loop);
 
     window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("resize", resizeFrost);
+    window.addEventListener("resize", resizeMask);
 
     /* ── Cleanup ─────────────────────────────────────────────────── */
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("resize", resizeFrost);
+      window.removeEventListener("resize", resizeMask);
+      if (prevMaskUrl) URL.revokeObjectURL(prevMaskUrl);
       activeClouds?.destroy();
       activeBirds?.destroy();
     };
@@ -221,10 +227,9 @@ export default function ThreeBackground() {
         aria-hidden="true"
       />
 
-      {/* Layer 2: Frost overlay — erased by mouse, heals back */}
-      <canvas
-        ref={frostRef}
-        className="cloud-frost-eraser"
+      {/* Layer 2: Transparent blur overlay — masked by canvas */}
+      <div
+        ref={blurDivRef}
         style={{
           position: "fixed",
           inset: 0,
@@ -232,11 +237,17 @@ export default function ThreeBackground() {
           width: "100vw",
           height: "100vh",
           pointerEvents: "none",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
+          maskSize: "100% 100%",
+          WebkitMaskSize: "100% 100%",
+          maskRepeat: "no-repeat",
+          WebkitMaskRepeat: "no-repeat",
         }}
         aria-hidden="true"
       />
 
-      {/* Layer 3: Vanta Birds — transparent bg, flies above frost */}
+      {/* Layer 3: Vanta Birds — transparent bg */}
       <div
         ref={birdsMountRef}
         style={{
