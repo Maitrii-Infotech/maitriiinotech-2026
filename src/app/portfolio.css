@@ -420,7 +420,11 @@
     overflow-y: auto;
     pointer-events: none;
     opacity: 0;
-    z-index: 10;
+    /* Sits above ALL page content (heroes use positioned z-index:10 wrappers,
+       e.g. SplineHero on /do-i-need-ai) but below `nav` (z:100) so the Close
+       toggle stays clickable. z:10 tied the SplineHero wrapper and let its
+       text bleed through the overlay on mobile. */
+    z-index: 90;
   }
 
   .nav-overlay .nav-items {
