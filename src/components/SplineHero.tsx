@@ -24,18 +24,15 @@ export default function SplineHero() {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const narrow = window.matchMedia("(max-width: 767px)");
 
     const sync = () => {
-      setShowScene(!reduced.matches && !narrow.matches);
+      setShowScene(!reduced.matches);
     };
 
     sync();
     reduced.addEventListener("change", sync);
-    narrow.addEventListener("change", sync);
     return () => {
       reduced.removeEventListener("change", sync);
-      narrow.removeEventListener("change", sync);
     };
   }, []);
 
