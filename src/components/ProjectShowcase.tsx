@@ -417,21 +417,23 @@ export default function ProjectShowcase() {
                 loading="lazy"
                 decoding="async"
               />
-              <div className="wgl-card__details">
-                <span className="wgl-card__category">{project.category}</span>
-                <h3 className="wgl-card__title">{project.title}</h3>
-                <p className="wgl-card__desc">{project.description}</p>
-                <div className="wgl-card__tech">
-                  {project.technologies.map((tech) => (
-                    <span key={tech} className="wgl-card__tech-chip">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div className="wgl-card__result">
-                  <span className="wgl-card__result-label">Result:</span>
-                  <span className="wgl-card__result-val">{project.results}</span>
-                </div>
+            </div>
+            {/* Info panel — sits BELOW the image (both desktop & mobile),
+                always visible, never overlaps the artwork. */}
+            <div className="wgl-card__details">
+              <span className="wgl-card__category">{project.category}</span>
+              <h3 className="wgl-card__title">{project.title}</h3>
+              <p className="wgl-card__desc">{project.description}</p>
+              <div className="wgl-card__tech">
+                {project.technologies.map((tech) => (
+                  <span key={tech} className="wgl-card__tech-chip">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div className="wgl-card__result">
+                <span className="wgl-card__result-label">Result:</span>
+                <span className="wgl-card__result-val">{project.results}</span>
               </div>
             </div>
           </div>

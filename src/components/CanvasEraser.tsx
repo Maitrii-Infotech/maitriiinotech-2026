@@ -19,7 +19,8 @@ import { createPortal } from "react-dom";
  * Auto-heal: erased areas slowly fill back in via a rAF loop, so the marquee
  * only peeks through where the cursor recently passed.
  *
- * On touch / mobile / reduced-motion the component renders nothing.
+ * Reduced-motion → renders nothing. Everywhere else the navy cover + marquee
+ * run: mouse move erases on desktop, finger drag erases on touch (mobile).
  */
 
 const BRUSH_SIZE = 100;
@@ -77,15 +78,18 @@ export default function CanvasEraser() {
 
   const [mounted, setMounted] = useState(false);
   const [skip, setSkip] = useState(false);
+  // Navy eraser runs on every device — mouse on desktop, finger drag on touch.
+  // Only reduced-motion opts out entirely.
+  const [eraser, setEraser] = useState(false);
 
   /* client-only mount + feature detect */
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    if (reduce || !fine) {
+    if (reduce) {
       setSkip(true);
       return;
     }
+    setEraser(true);
 
     // Preload the (17) unique logos before mounting anything — the marquee
     // renders ~800 duplicate <img> tags of them, so without this the layer
@@ -109,9 +113,9 @@ export default function CanvasEraser() {
     };
   }, []);
 
-  /* main effect — runs after portal mounts the canvas */
+  /* main effect — runs after portal mounts the canvas (desktop eraser only) */
   useEffect(() => {
-    if (!mounted || skip) return;
+    if (!mounted || skip || !eraser) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -146,11 +150,8 @@ export default function CanvasEraser() {
     };
     resize();
 
-    /* mouse → erase */
-    const onMove = (e: MouseEvent) => {
-      const cx = e.clientX;
-      const cy = e.clientY;
-
+    /* erase a stroke from the last point to (cx, cy) */
+    const eraseTo = (cx: number, cy: number) => {
       if (!s.active) {
         s.touchX = cx;
         s.touchY = cy;
@@ -165,6 +166,27 @@ export default function CanvasEraser() {
 
       s.touchX = cx;
       s.touchY = cy;
+    };
+
+    /* mouse (desktop) */
+    const onMove = (e: MouseEvent) => eraseTo(e.clientX, e.clientY);
+
+    /* touch (mobile) — passive so the page still scrolls while erasing.
+       Start/end reset the anchor so a new touch never streaks a line
+       across the screen from the previous finger position. */
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t) return;
+      s.touchX = t.clientX;
+      s.touchY = t.clientY;
+      s.active = true;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) eraseTo(t.clientX, t.clientY);
+    };
+    const onTouchEnd = () => {
+      s.active = false;
     };
 
     /* auto-heal loop */
@@ -188,14 +210,20 @@ export default function CanvasEraser() {
     s.raf = requestAnimationFrame(heal);
 
     window.addEventListener("mousemove", onMove);
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("resize", resize);
 
     return () => {
       cancelAnimationFrame(s.raf);
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("resize", resize);
     };
-  }, [mounted, skip]);
+  }, [mounted, skip, eraser]);
 
   if (skip || !mounted) return null;
 
@@ -222,11 +250,9 @@ export default function CanvasEraser() {
           </div>
         ))}
       </div>
-      <canvas
-        ref={canvasRef}
-        className="canvas-eraser"
-        aria-hidden="true"
-      />
+      {eraser && (
+        <canvas ref={canvasRef} className="canvas-eraser" aria-hidden="true" />
+      )}
     </>,
     document.body
   );

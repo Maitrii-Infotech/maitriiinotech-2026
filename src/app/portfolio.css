@@ -142,7 +142,7 @@
   }
 
   nav .logo {
-    padding: 0.5em 0.75em;
+    padding: 0.25em 0.4em;
     background-color: var(--bg);
     border-radius: 0.4em;
     display: flex;
@@ -1162,7 +1162,7 @@
     }
 
     nav .logo {
-      padding: 0.4em 0.6em;
+      padding: 0.2em 0.35em;
     }
 
     nav .nav-links-desktop,
@@ -1457,6 +1457,42 @@
 
   .spline-hero--ready .spline-hero2-fade {
     opacity: 1;
+  }
+
+  /* Intro loader — covers the hero until the Spline scene is ready (min 2s) */
+  .ai-hero-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    background: var(--gradient-navy);
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+  }
+
+  .ai-hero-loader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ai-hero-loader__ring {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-top-color: var(--maitrii-red);
+    animation: spline-spin 0.9s linear infinite;
+  }
+
+  .ai-hero-loader__label {
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -5042,63 +5078,15 @@
     opacity: 0;
   }
 
-  /* ── Case Study overlay — slides up from below on hover ── */
+  /* ── Info panel — sits BELOW the image, always visible (desktop + mobile).
+     Solid card so navy/red text stays readable on any backdrop (navy eraser
+     on desktop, white page on mobile). ── */
   .wgl-card__details {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: static;
     z-index: 3;
     text-align: left;
-    padding: clamp(2.5rem, 4vw, 3.5rem) 1.25rem 1.25rem;
-    border-radius: 0 0 2vw 2vw;
-    overflow: hidden;
-    border: none;
-    box-shadow: none;
-    opacity: 0;
-    transform: translateY(110%);
-    transition:
-      opacity 0.45s ease,
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-    will-change: transform, opacity;
-  }
-
-  /* Frosted fill — solid bottom corners, no gap at rounded edges */
-  .wgl-card__details::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.55) 28%,
-      rgba(255, 255, 255, 0.92) 72%,
-      rgba(255, 255, 255, 1) 100%
-    );
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    z-index: -1;
-  }
-
-  .wgl-card.is-visible .wgl-card__details {
-    opacity: 1;
-    transform: translateY(110%);
-  }
-
-  /* Desktop: hover pe niche se smooth slide-up */
-  @media (hover: hover) and (pointer: fine) {
-    .wgl-card.is-visible .wgl-card__content:hover .wgl-card__details {
-      transform: translateY(0);
-    }
-  }
-
-  /* Touch/mobile: hover nahi — details hamesha visible */
-  @media (hover: none), (pointer: coarse) {
-    .wgl-card.is-visible .wgl-card__details {
-      transform: translateY(0);
-    }
+    margin-top: 0.9rem;
+    padding: 0 0.15rem;
   }
 
   .wgl-card__category {
@@ -5116,20 +5104,20 @@
     font-weight: 600;
     font-size: clamp(1.15rem, 1.6vw, 1.6rem);
     line-height: 1.15;
-    color: var(--maitrii-red);
+    color: #ffffff;
     margin-bottom: 0.4rem;
     transition: color 0.3s ease;
   }
 
   .wgl-card:hover .wgl-card__title {
-    color: var(--maitrii-red-dark);
+    color: var(--maitrii-red);
   }
 
   .wgl-card__desc {
     font-family: "formula-narrow", sans-serif;
     font-size: clamp(0.78rem, 0.85vw, 0.9rem);
     line-height: 1.4;
-    color: var(--maitrii-navy);
+    color: rgba(255, 255, 255, 0.72);
     margin-bottom: 0.75rem;
   }
 
@@ -5144,17 +5132,17 @@
     display: inline-block;
     padding: 3px 8px;
     border-radius: 999px;
-    background: rgba(11, 20, 40, 0.06);
-    border: 1px solid rgba(11, 20, 40, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     font-family: "supply-mono", monospace;
     font-size: 9px;
-    color: var(--maitrii-navy);
+    color: rgba(255, 255, 255, 0.85);
     letter-spacing: 0.02em;
   }
 
   .wgl-card__result {
     padding-top: 0.55rem;
-    border-top: 1px solid rgba(11, 20, 40, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -5163,7 +5151,7 @@
   .wgl-card__result-label {
     font-family: "supply-mono", monospace;
     font-size: 9px;
-    color: var(--maitrii-navy);
+    color: rgba(255, 255, 255, 0.6);
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -5224,10 +5212,10 @@
 
   @media (max-width: 900px) {
     .wgl-card {
-      width: 72vw;
+      width: 82vw;
       max-width: none;
-      height: 46vh;
-      margin: 8vh auto;
+      height: auto;
+      margin: 6vh auto;
     }
     .wgl-card:nth-child(odd),
     .wgl-card:nth-child(even) {
@@ -5235,9 +5223,6 @@
     }
     .wgl-card__content {
       border-radius: 20px;
-    }
-    .wgl-card__details {
-      border-radius: 0 0 20px 20px;
     }
   }
 
@@ -5599,11 +5584,10 @@
     mix-blend-mode: difference;
   }
 
-  /* On touch / mobile — hide eraser elements entirely */
+  /* On touch / mobile — keep the navy cover + marquee (finger drag erases it),
+     just hide the coral cursor dot (it tracks the mouse, useless on touch). */
   @media (hover: none) and (pointer: coarse) {
-    .canvas-eraser,
-    .eraser-cursor,
-    .eraser-techstack {
+    .eraser-cursor {
       display: none;
     }
   }
