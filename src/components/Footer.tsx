@@ -226,7 +226,7 @@ export default function Footer() {
             <Link
               href="/"
               aria-label="Maitrii Infotech home"
-              className="inline-flex items-center rounded-lg bg-bg px-3 py-2 transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center rounded-lg bg-bg px-1.5 py-1 transition-transform hover:scale-[1.03]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={LOGO} alt="Maitrii Infotech" className="h-9 w-auto object-contain md:h-10" />
