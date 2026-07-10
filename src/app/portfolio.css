@@ -623,7 +623,7 @@
     font-weight: 700;
     font-style: normal;
     text-transform: none;
-    line-height: 0.86;
+    line-height: 0.98;
     font-size: clamp(3rem, 7.4vw, 8.25rem);
     color: var(--maitrii-navy);
     padding-left: 0.5rem;
