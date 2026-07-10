@@ -138,7 +138,13 @@ export default function ServicesStack() {
               </div>
 
               <div className="svc-reveal svc-panel-tile" aria-hidden>
-                <service.icon />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="svc-panel-tile-img"
+                  src={`/images/services/${service.slug}.svg`}
+                  alt=""
+                  loading="lazy"
+                />
               </div>
             </div>
           </article>

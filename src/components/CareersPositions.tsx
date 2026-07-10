@@ -1,32 +1,28 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+"use client";
 
-const JOBS = [
-  {
-    title: "Full Stack Developer",
-    type: "Full-time",
-    location: "Jaipur / Remote",
-    experience: "2-5 years",
-    description: "Join our engineering team to build scalable web applications using MERN.",
-  },
-  {
-    title: "Mobile App Developer",
-    type: "Full-time",
-    location: "Jaipur",
-    experience: "2-5 years",
-    description: "Develop cross-platform mobile applications using React Native, Flutter, Swift.",
-  },
-  {
-    title: "DevOps Engineer",
-    type: "Full-time",
-    location: "Jaipur / Remote",
-    experience: "3-5 years",
-    description: "Manage cloud infrastructure and implement CI/CD pipelines for our projects.",
-  },
-];
+import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import type { JobPosting } from "@/data/careers";
+import CareersApplyModal from "@/components/CareersApplyModal";
 
 /** "Current Opportunities" job listing for the Careers page. */
 export default function CareersPositions() {
+  const [jobs, setJobs] = useState<JobPosting[]>([]);
+  const [applyingTo, setApplyingTo] = useState<JobPosting | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/careers/jobs")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled && data.ok) setJobs(data.jobs);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <section className="careers-positions">
       <div className="ai-section-header animate-fade-up">
@@ -38,10 +34,10 @@ export default function CareersPositions() {
       </div>
 
       <div className="careers-jobs">
-        {JOBS.map((job, index) => (
+        {jobs.map((job, index) => (
           <div
             className="careers-job-card animate-fade-up"
-            key={job.title}
+            key={job.id}
             style={{ animationDelay: `${index * 0.1}s`, opacity: 0 }}
           >
             <div className="careers-job-info">
@@ -53,13 +49,20 @@ export default function CareersPositions() {
                 <span className="mn careers-job-tag">{job.experience}</span>
               </div>
             </div>
-            <Link className="ai-cta-btn careers-job-apply" href="/contact">
+            <button
+              className="ai-cta-btn careers-job-apply"
+              onClick={() => setApplyingTo(job)}
+            >
               Apply Now
               <ArrowRight className="ai-cta-btn-icon" />
-            </Link>
+            </button>
           </div>
         ))}
       </div>
+
+      {applyingTo && (
+        <CareersApplyModal job={applyingTo} onClose={() => setApplyingTo(null)} />
+      )}
     </section>
   );
 }

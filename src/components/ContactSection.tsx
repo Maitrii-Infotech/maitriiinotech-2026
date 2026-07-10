@@ -40,6 +40,7 @@ export default function ContactSection() {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -50,11 +51,28 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    setFormData(EMPTY_FORM);
-    setIsSubmitting(false);
-    setShowSuccess(true);
-    window.setTimeout(() => setShowSuccess(false), 5000);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Failed to send message");
+      }
+
+      setFormData(EMPTY_FORM);
+      setShowSuccess(true);
+      window.setTimeout(() => setShowSuccess(false), 5000);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Failed to send message");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -190,6 +208,10 @@ export default function ContactSection() {
               <div className={`contact-form-success${showSuccess ? " show" : ""}`}>
                 Thanks! Your message has been sent. We&apos;ll get back to you within
                 24 hours.
+              </div>
+
+              <div className={`contact-form-error${errorMsg ? " show" : ""}`}>
+                {errorMsg}
               </div>
             </form>
           </div>

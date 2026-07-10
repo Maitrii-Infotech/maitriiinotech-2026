@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none" role="img" aria-label="Frontend Development">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1428"/><stop offset="1" stop-color="#182543"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E63746"/><stop offset="1" stop-color="#CC1928"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2c50"/><stop offset="1" stop-color="#0B1428"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="focus" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E63746" stop-opacity="0.28"/><stop offset="1" stop-color="#E63746" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+    <pattern id="dots" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#FFFFFF" fill-opacity="0.05"/>
+    </pattern>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#dots)"/>
+  <rect width="800" height="1000" fill="url(#vignette)"/>
+  <ellipse cx="400" cy="500" rx="330" ry="300" fill="url(#focus)"/>
+
+  <!-- floating accents -->
+  <g>
+    <circle cx="150" cy="250" r="6" fill="#E63746"/>
+    <circle cx="650" cy="760" r="6" fill="#E63746"/>
+    <circle cx="620" cy="210" r="4" fill="#FFFFFF" fill-opacity="0.5"/>
+    <circle cx="180" cy="720" r="4" fill="#FFFFFF" fill-opacity="0.4"/>
+  </g>
+
+  <!-- browser window -->
+  <g>
+    <rect x="150" y="330" width="500" height="360" rx="30" fill="#000000" fill-opacity="0.4" filter="url(#soft)"/>
+    <rect x="150" y="330" width="500" height="360" rx="30" fill="url(#panel)"/>
+    <rect x="150.5" y="330.5" width="499" height="359" rx="29.5" fill="none" stroke="url(#coral)" stroke-width="3"/>
+    <path d="M150 360 a30 30 0 0 1 30 -30 h440 a30 30 0 0 1 30 30 v30 h-500 z" fill="url(#sheen)"/>
+
+    <!-- top bar -->
+    <path d="M150 362 a30 30 0 0 1 30 -30 h440 a30 30 0 0 1 30 30 v26 h-500 z" fill="#0B1428" fill-opacity="0.6"/>
+    <line x1="150" y1="388" x2="650" y2="388" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"/>
+    <circle cx="184" cy="374" r="8" fill="#E63746"/>
+    <circle cx="212" cy="374" r="8" fill="#FFFFFF" fill-opacity="0.35"/>
+    <circle cx="240" cy="374" r="8" fill="#FFFFFF" fill-opacity="0.2"/>
+    <rect x="300" y="366" width="320" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.08"/>
+
+    <!-- sidebar -->
+    <rect x="176" y="418" width="92" height="244" rx="12" fill="#FFFFFF" fill-opacity="0.05"/>
+    <rect x="192" y="440" width="58" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.22"/>
+    <rect x="192" y="466" width="46" height="10" rx="5" fill="#E63746"/>
+    <rect x="192" y="492" width="58" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.15"/>
+    <rect x="192" y="518" width="40" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.15"/>
+    <rect x="192" y="544" width="52" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.12"/>
+
+    <!-- code glyph -->
+    <text x="452" y="566" text-anchor="middle" font-family="'Space Mono', monospace" font-size="128" font-weight="700" fill="url(#coral)">&#60;/&#62;</text>
+    <rect x="300" y="628" width="250" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.14"/>
+    <rect x="300" y="648" width="180" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.1"/>
+  </g>
+
+  <!-- corner frame ticks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2.5" fill="none">
+    <path d="M60 96 v-36 h36"/><path d="M740 96 v-36 h-36"/>
+    <path d="M60 904 v36 h36"/><path d="M740 904 v36 h-36"/>
+  </g>
+
+  <line x1="330" y1="760" x2="470" y2="760" stroke="#E63746" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="400" y="800" text-anchor="middle" font-family="'Space Mono', monospace" font-size="26" letter-spacing="10" fill="#E63746">FRONTEND</text>
+</svg>

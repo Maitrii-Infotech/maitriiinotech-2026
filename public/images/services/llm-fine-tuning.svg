@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none" role="img" aria-label="LLM Fine-Tuning">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B1428"/><stop offset="1" stop-color="#182543"/></linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E63746"/><stop offset="1" stop-color="#CC1928"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2c50"/><stop offset="1" stop-color="#0B1428"/></linearGradient>
+    <radialGradient id="focus" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stop-color="#E63746" stop-opacity="0.28"/><stop offset="1" stop-color="#E63746" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.42" r="0.75"><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/></radialGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#FFFFFF" fill-opacity="0.05"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#dots)"/>
+  <rect width="800" height="600" fill="url(#vig)"/>
+  <ellipse cx="400" cy="285" rx="300" ry="230" fill="url(#focus)"/>
+
+  <g transform="translate(400 285)">
+    <g stroke="#E63746" stroke-width="6" stroke-linecap="round">
+      <animate attributeName="stroke-opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/>
+      <path d="M-40 -125 V-160"/><path d="M0 -125 V-160"/><path d="M40 -125 V-160"/>
+      <path d="M-40 125 V160"/><path d="M0 125 V160"/><path d="M40 125 V160"/>
+      <path d="M-125 -40 H-160"/><path d="M-125 0 H-160"/><path d="M-125 40 H-160"/>
+      <path d="M125 -40 H160"/><path d="M125 0 H160"/><path d="M125 40 H160"/>
+    </g>
+    <rect x="-125" y="-125" width="250" height="250" rx="24" fill="url(#panel)" stroke="url(#coral)" stroke-width="3"/>
+    <rect x="-72" y="-72" width="144" height="144" rx="16" fill="#0B1428" stroke="#E63746" stroke-width="2" stroke-opacity="0.6"/>
+    <g stroke="#E63746" stroke-opacity="0.5" stroke-width="2" fill="none">
+      <path d="M-72 -36 H-100"/><path d="M72 36 H100"/><path d="M-36 -72 V-100"/><path d="M36 72 V100"/>
+    </g>
+    <text x="0" y="16" text-anchor="middle" font-family="monospace" font-size="46" font-weight="700" fill="url(#coral)"><animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/>LLM</text>
+    <g fill="#E63746">
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+      <circle cx="-100" cy="-36" r="4"/><circle cx="100" cy="36" r="4"/><circle cx="-36" cy="-100" r="4"/><circle cx="36" cy="100" r="4"/>
+    </g>
+  </g>
+
+  <g stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5" fill="none">
+    <path d="M50 86 v-36 h36"/><path d="M750 86 v-36 h-36"/>
+    <path d="M50 514 v36 h36"/><path d="M750 514 v36 h-36"/>
+  </g>
+  <line x1="345" y1="512" x2="455" y2="512" stroke="#E63746" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="400" y="548" text-anchor="middle" font-family="monospace" font-size="22" letter-spacing="8" fill="#E63746">FINE-TUNE</text>
+</svg>

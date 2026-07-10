@@ -214,6 +214,9 @@ export default function Footer() {
   // FUNDFLICK has its own standalone footer — don't stack the site footer on it.
   if (pathname === "/product/fundflick") return null;
 
+  // Admin panel is a separate internal tool — no public site footer.
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
     <footer
       ref={footerRef}

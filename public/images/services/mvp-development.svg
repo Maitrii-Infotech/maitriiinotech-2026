@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" fill="none" role="img" aria-label="MVP Development">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B1428"/><stop offset="1" stop-color="#182543"/></linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E63746"/><stop offset="1" stop-color="#CC1928"/></linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2c50"/><stop offset="1" stop-color="#0B1428"/></linearGradient>
+    <radialGradient id="focus" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stop-color="#E63746" stop-opacity="0.28"/><stop offset="1" stop-color="#E63746" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx="0.5" cy="0.42" r="0.75"><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/></radialGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#FFFFFF" fill-opacity="0.05"/></pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#dots)"/>
+  <rect width="800" height="600" fill="url(#vig)"/>
+  <ellipse cx="400" cy="285" rx="300" ry="230" fill="url(#focus)"/>
+
+  <g fill="#FFFFFF">
+    <animate attributeName="opacity" values="0.55;1;0.55" dur="4s" repeatCount="indefinite"/>
+    <circle cx="180" cy="150" r="3" fill-opacity="0.5"/>
+    <circle cx="640" cy="190" r="3" fill-opacity="0.4"/>
+    <circle cx="610" cy="420" r="2.5" fill-opacity="0.35"/>
+    <circle cx="200" cy="430" r="2.5" fill-opacity="0.3"/>
+  </g>
+  <circle cx="150" cy="250" r="5" fill="#E63746"/>
+  <circle cx="655" cy="320" r="5" fill="#E63746"/>
+
+  <g transform="translate(400 285)">
+   <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -14; 0 0" keyTimes="0;0.5;1" dur="3.6s" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" repeatCount="indefinite"/>
+    <path d="M-26 70 Q0 175 26 70 Q0 105 -26 70 Z" fill="url(#coral)">
+      <animate attributeName="opacity" values="1;0.5;1" dur="0.42s" repeatCount="indefinite"/>
+    </path>
+    <path d="M-13 70 Q0 132 13 70 Q0 94 -13 70 Z" fill="#FFFFFF" fill-opacity="0.55">
+      <animate attributeName="fill-opacity" values="0.55;0.2;0.55" dur="0.42s" repeatCount="indefinite"/>
+    </path>
+    <path d="M-30 22 L-62 74 L-30 62 Z" fill="url(#coral)"/>
+    <path d="M30 22 L62 74 L30 62 Z" fill="url(#coral)"/>
+    <path d="M0 -122 C42 -80 46 0 30 62 L-30 62 C-46 0 -42 -80 0 -122 Z" fill="url(#panel)" stroke="url(#coral)" stroke-width="3"/>
+    <circle cx="0" cy="-32" r="20" fill="#0B1428" stroke="#E63746" stroke-width="4"/>
+    <circle cx="0" cy="-32" r="9" fill="#E63746"/>
+    <circle cx="0" cy="-122" r="5" fill="#FFFFFF"/>
+   </g>
+  </g>
+
+  <g stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2.5" fill="none">
+    <path d="M50 86 v-36 h36"/><path d="M750 86 v-36 h-36"/>
+    <path d="M50 514 v36 h36"/><path d="M750 514 v36 h-36"/>
+  </g>
+  <line x1="335" y1="512" x2="465" y2="512" stroke="#E63746" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="400" y="548" text-anchor="middle" font-family="monospace" font-size="22" letter-spacing="8" fill="#E63746">MVP</text>
+</svg>

@@ -98,7 +98,7 @@ export default function Services() {
                 <h1>{s.title}</h1>
               </div>
               <div className="service-card-img">
-                <img src={`/images/services/service-${s.img}.jpg`} alt={s.title} />
+                <img src={`/images/services/service-${s.img}.png`} alt={s.title} />
               </div>
             </div>
           </div>

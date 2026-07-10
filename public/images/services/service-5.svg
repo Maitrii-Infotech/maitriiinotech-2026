@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none" role="img" aria-label="AI Solutions">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1428"/><stop offset="1" stop-color="#182543"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E63746"/><stop offset="1" stop-color="#CC1928"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2c50"/><stop offset="1" stop-color="#0B1428"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="focus" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E63746" stop-opacity="0.3"/><stop offset="1" stop-color="#E63746" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+    <pattern id="dots" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#FFFFFF" fill-opacity="0.05"/>
+    </pattern>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#dots)"/>
+  <rect width="800" height="1000" fill="url(#vignette)"/>
+  <ellipse cx="400" cy="500" rx="320" ry="320" fill="url(#focus)"/>
+
+  <!-- neural links -->
+  <g stroke-linecap="round">
+    <g stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5">
+      <line x1="400" y1="500" x2="180" y2="210"/><line x1="400" y1="500" x2="640" y2="180"/>
+      <line x1="400" y1="500" x2="150" y2="500"/><line x1="400" y1="500" x2="660" y2="470"/>
+      <line x1="400" y1="500" x2="200" y2="800"/><line x1="400" y1="500" x2="610" y2="810"/>
+      <line x1="180" y1="210" x2="640" y2="180"/><line x1="150" y1="500" x2="200" y2="800"/>
+      <line x1="660" y1="470" x2="610" y2="810"/><line x1="180" y1="210" x2="150" y2="500"/>
+      <line x1="640" y1="180" x2="660" y2="470"/>
+    </g>
+    <g stroke="url(#coral)" stroke-opacity="0.6" stroke-width="2">
+      <line x1="400" y1="500" x2="400" y2="120"/><line x1="400" y1="500" x2="400" y2="880"/>
+      <line x1="180" y1="210" x2="400" y2="120"/><line x1="610" y1="810" x2="400" y2="880"/>
+    </g>
+  </g>
+
+  <!-- outer nodes -->
+  <g fill="#FFFFFF" fill-opacity="0.9">
+    <circle cx="640" cy="180" r="9"/><circle cx="150" cy="500" r="9"/><circle cx="200" cy="800" r="9"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2">
+    <circle cx="640" cy="180" r="18"/><circle cx="150" cy="500" r="18"/><circle cx="200" cy="800" r="18"/>
+  </g>
+  <g fill="#E63746">
+    <circle cx="180" cy="210" r="11"/><circle cx="660" cy="470" r="11"/><circle cx="610" cy="810" r="11"/>
+    <circle cx="400" cy="120" r="13"/><circle cx="400" cy="880" r="13"/>
+  </g>
+  <g fill="none" stroke="#E63746" stroke-opacity="0.4" stroke-width="2">
+    <circle cx="400" cy="120" r="24"/><circle cx="400" cy="880" r="24"/>
+  </g>
+
+  <ellipse cx="400" cy="500" rx="230" ry="230" fill="none" stroke="#E63746" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="4 14"/>
+
+  <!-- AI chip -->
+  <g>
+    <rect x="290" y="390" width="220" height="220" rx="34" fill="#000000" fill-opacity="0.4" filter="url(#soft)"/>
+    <rect x="290" y="390" width="220" height="220" rx="34" fill="url(#chip)"/>
+    <rect x="290.5" y="390.5" width="219" height="219" rx="33.5" fill="none" stroke="url(#coral)" stroke-width="3"/>
+    <path d="M290 424 a34 34 0 0 1 34 -34 h152 a34 34 0 0 1 34 34 v18 h-220 z" fill="url(#sheen)"/>
+
+    <g fill="#E63746">
+      <rect x="330" y="372" width="10" height="20" rx="3"/><rect x="395" y="372" width="10" height="20" rx="3"/><rect x="460" y="372" width="10" height="20" rx="3"/>
+      <rect x="330" y="608" width="10" height="20" rx="3"/><rect x="395" y="608" width="10" height="20" rx="3"/><rect x="460" y="608" width="10" height="20" rx="3"/>
+      <rect x="272" y="430" width="20" height="10" rx="3"/><rect x="272" y="495" width="20" height="10" rx="3"/><rect x="272" y="560" width="20" height="10" rx="3"/>
+      <rect x="508" y="430" width="20" height="10" rx="3"/><rect x="508" y="495" width="20" height="10" rx="3"/><rect x="508" y="560" width="20" height="10" rx="3"/>
+    </g>
+    <g fill="none" stroke="#E63746" stroke-opacity="0.5" stroke-width="2">
+      <path d="M320 424 h24 v24"/><path d="M480 424 h-24 v24"/><path d="M320 576 h24 v-24"/><path d="M480 576 h-24 v-24"/>
+    </g>
+    <text x="400" y="522" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="4" fill="#FFFFFF">AI</text>
+  </g>
+
+  <g stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2.5" fill="none">
+    <path d="M60 96 v-36 h36"/><path d="M740 96 v-36 h-36"/>
+    <path d="M60 904 v36 h36"/><path d="M740 904 v36 h-36"/>
+  </g>
+
+  <line x1="315" y1="700" x2="485" y2="700" stroke="#E63746" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="400" y="740" text-anchor="middle" font-family="'Space Mono', monospace" font-size="24" letter-spacing="8" fill="#E63746">AI SOLUTIONS</text>
+</svg>

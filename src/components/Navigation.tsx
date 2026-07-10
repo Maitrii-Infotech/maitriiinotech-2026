@@ -149,6 +149,9 @@ export default function Navigation() {
   // from here) — don't stack the site nav on top of it.
   if (pathname === "/product/fundflick") return null;
 
+  // Admin panel is a separate internal tool — no public site nav.
+  if (pathname?.startsWith("/admin")) return null;
+
   return (
     <>
       <nav>
