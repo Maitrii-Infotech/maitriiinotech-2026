@@ -5,14 +5,15 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
-const IMG1 = "/stickycols/cap1-square.jpg";
+const IMG1 = "/stickycols/fundflick-card.png";
 const IMG2 = "/stickycols/cap2-square.jpg";
+const IMG3 = "/stickycols/clinic-card.png";
 
 const SLIDE_TEXT = {
   heading: "Enjoy the view through—the wide panoramic glass window",
   desc: "Get closer to the desert nature than ever before and admire this unique, breathtaking landscape.",
 };
-const MOBILE_SLIDES = [IMG1, IMG2, IMG1];
+const MOBILE_SLIDES = [IMG1, IMG2, IMG3];
 
 /** Pinned sticky-columns project showcase (ported from the capsule reference). */
 export default function StickyCols() {
@@ -55,7 +56,11 @@ export default function StickyCols() {
         scrollTrigger: {
           trigger: ".sticky-cols",
           start: "top 20%",
-          end: "+=90%",
+          // was +=90% — too short for two full crossfade phases, so a normal
+          // scroll pause landed mid-transition looking "stuck" (see the
+          // col-img-2 clip-path reveal note below). Doubled so each phase
+          // gets more scroll distance to resolve into a clean frame.
+          end: "+=180%",
           pin: true,
           scrub: 1,
         },
@@ -252,7 +257,7 @@ export default function StickyCols() {
         <div className="col col-4">
           <div className="col-img col-img-1">
             <div className="col-img-wrapper">
-              <img src={IMG1} alt="project" />
+              <img src={IMG3} alt="Clinic Management System" />
             </div>
           </div>
         </div>

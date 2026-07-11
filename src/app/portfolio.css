@@ -1605,6 +1605,17 @@
     height: 100%;
   }
 
+  /* Zoomed-in start so the GSAP `scale: 1` tween on `.col-img-1 img` actually
+     has something to animate — without this the card looked "done" from
+     frame one while col-1/col-img-2 were still mid-transition, reading as
+     a stuck/half-finished pin instead of one synced reveal. Scoped to col-2
+     only — col-4 reuses the same "col-img-1" class but its image is never
+     scale-tweened (only slides in via col-4's own y transform), so a
+     blanket rule would leave it permanently cropped. */
+  .sticky-cols .col-2 .col-img-1 img {
+    transform: scale(1.35);
+  }
+
   .sticky-cols .col-img-2 {
     clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
     transform: scale(1);
@@ -2845,7 +2856,6 @@
 @layer components {
   .proc {
     position: relative;
-    max-width: 1280px;
     margin: 0 auto;
     padding: 7em 2em 8em 2em;
     overflow: clip;
@@ -2943,6 +2953,7 @@
   /* --- stage: 2D coordinate space cards live in --- */
   .proc-diagram {
     position: relative;
+    width: 100%;
   }
 
   .proc-stage {
@@ -2989,7 +3000,7 @@
 
   .proc-card--red {
     background: var(--gradient-coral);
-    color: var(--maitrii-navy);
+    color: #fff;
   }
 
   .proc-card--navy {
@@ -4406,7 +4417,7 @@
   }
 
   .tm-hero:not(.tm-hero--ready):not(.tm-hero--static)
-    :is(.tm-small-team .word > span, .tm-results .letter, .tm-subline, .tm-card) {
+    :is(.tm-small-team .word > span, .tm-results .letter, .tm-card) {
     visibility: hidden;
   }
 
@@ -4506,6 +4517,12 @@
     display: block;
   }
 
+  /* Mobile swipeable strip — hidden on desktop, shown in place of the
+     GSAP/pointer-driven .tm-cards-row cluster below 1000px. */
+  .tm-mobile-carousel {
+    display: none;
+  }
+
   /* base fan-out via `left`/`top` (not `transform`) — GSAP owns `transform`
      for the intro drop/rotation/scale and the scroll fan-out, so
      positioning here can't use the same property or it'd be overwritten.
@@ -4554,56 +4571,6 @@
   .tm-card:nth-child(6) { z-index: 4; }
   .tm-card:nth-child(7) { z-index: 3; }
   .tm-card:nth-child(8) { z-index: 2; }
-
-  .tm-subline {
-    position: relative;
-    z-index: 2;
-    margin-top: 3em;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1em;
-  }
-
-  /* pull the CTA pill up so it visually sits on the center card's bottom
-     edge, matching the reference — margin (not transform) so it doesn't
-     fight the pill's own hover lift transform */
-  @media (min-width: 1001px) {
-    .tm-arrow-pill {
-      margin-top: -56px;
-    }
-  }
-
-  .tm-arrow-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6em;
-    padding: 0.75em 1.4em;
-    border-radius: 999px;
-    background-color: var(--maitrii-navy);
-    color: var(--bg);
-    font-family: "supply-mono", monospace;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    transition: transform 0.25s ease, background-color 0.3s ease;
-  }
-
-  .tm-arrow-pill:hover {
-    background-color: var(--maitrii-red);
-    transform: translateY(-2px);
-  }
-
-  .tm-ar {
-    display: inline-flex;
-  }
-
-  .tm-subline-text {
-    font-family: "supply-mono", monospace;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    opacity: 0.55;
-  }
 
   /* -- roster grid -- */
   .tm-section {
@@ -4761,8 +4728,7 @@
 
   /* reduced-motion fallback */
   .tm-hero--static .tm-small-team .word > span,
-  .tm-hero--static .tm-results .letter,
-  .tm-hero--static .tm-subline {
+  .tm-hero--static .tm-results .letter {
     transform: none;
     opacity: 1;
   }
@@ -4775,6 +4741,64 @@
 
     .tm-cards-row {
       display: none;
+    }
+
+    /* mobile floor was clamp()'d to 3.5rem min — still wide enough to clip
+       on narrow phones (see the 390px screenshot). Give mobile its own,
+       smaller ceiling. */
+    .tm-results {
+      font-size: clamp(2rem, 11vw, 3.25rem);
+    }
+
+    .tm-mobile-carousel {
+      display: flex;
+      width: 100%;
+      max-width: 100vw;
+      gap: 1em;
+      margin-top: 2.5em;
+      padding: 0.5em 1.25em 1.5em;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tm-mobile-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tm-mcard {
+      flex: 0 0 auto;
+      width: 60vw;
+      max-width: 240px;
+      aspect-ratio: 138 / 225;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 1.2em;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(11, 20, 40, 0.25);
+    }
+
+    .tm-mcard svg {
+      width: 2.2rem;
+      height: 2.2rem;
+      opacity: 0.85;
+    }
+
+    .tm-mcard--navy {
+      background: var(--gradient-navy);
+      color: var(--bg);
+    }
+
+    .tm-mcard--coral {
+      background: var(--gradient-coral);
+      color: var(--bg);
+    }
+
+    .tm-mcard--photo {
+      background: var(--maitrii-navy);
     }
 
     .tm-head {

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none" role="img" aria-label="Clinic Management System">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1428"/><stop offset="1" stop-color="#182543"/>
+    </linearGradient>
+    <radialGradient id="focus" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E63746" stop-opacity="0.3"/><stop offset="1" stop-color="#E63746" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+    <pattern id="dots" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#FFFFFF" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#dots)"/>
+  <rect width="800" height="1000" fill="url(#vignette)"/>
+  <ellipse cx="400" cy="470" rx="330" ry="300" fill="url(#focus)"/>
+
+  <!-- stethoscope icon (simple clean strokes, no traced/complex paths) —
+       whole icon block shrunk + shifted up (was cropping into "MANAGEMENT"
+       when the card is object-fit:cover'd into a wider/shorter container) -->
+  <g transform="translate(160 60) scale(0.6)">
+    <g transform="translate(280 300)" stroke="#FFFFFF" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- left ear tube -->
+      <path d="M40 0 V70 Q40 130 100 130 Q160 130 160 190 V230"/>
+      <!-- right ear tube -->
+      <path d="M200 0 V70 Q200 130 160 130"/>
+      <!-- tube down to chestpiece -->
+      <path d="M160 230 V270"/>
+      <!-- chestpiece ring -->
+      <circle cx="160" cy="320" r="46" stroke-width="16"/>
+    </g>
+    <g fill="#FFFFFF">
+      <circle cx="320" cy="300" r="13"/>
+      <circle cx="480" cy="300" r="13"/>
+      <circle cx="440" cy="620" r="12"/>
+    </g>
+    <!-- medical cross accent -->
+    <g fill="#E63746" fill-opacity="0.9">
+      <rect x="546" y="520" width="16" height="52" rx="4"/>
+      <rect x="528" y="538" width="52" height="16" rx="4"/>
+    </g>
+  </g>
+
+  <text x="400" y="660" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="2" fill="#FFFFFF">CLINIC</text>
+  <text x="400" y="718" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="2" fill="#FFFFFF">MANAGEMENT</text>
+
+  <g stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2.5" fill="none">
+    <path d="M60 96 v-36 h36"/><path d="M740 96 v-36 h-36"/>
+    <path d="M60 904 v36 h36"/><path d="M740 904 v36 h-36"/>
+  </g>
+
+  <line x1="330" y1="810" x2="470" y2="810" stroke="#E63746" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="400" y="850" text-anchor="middle" font-family="'Space Mono', monospace" font-size="24" letter-spacing="6" fill="#E63746">HEALTHCARE SOFTWARE</text>
+</svg>

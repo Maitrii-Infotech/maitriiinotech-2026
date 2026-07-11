@@ -37,6 +37,77 @@ const FAN_MOVES = [
  */
 export default function TeamHero() {
   const rootRef = useRef<HTMLElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  // Mobile carousel — auto-advance one card at a time; pause while the user
+  // is actively touching/dragging it, resume shortly after they let go.
+  useEffect(() => {
+    const carousel = carouselRef.current;
+    if (!carousel) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let paused = false;
+    let resumeTimer = 0;
+    let index = 0;
+    const ADVANCE_MS = 2600;
+
+    // Index-based, not offsetLeft-vs-scrollLeft math — `scroll-snap-type: x
+    // mandatory` snaps any programmatic scrollTo() to the nearest card's own
+    // snap point, which doesn't line up with its raw offsetLeft. Comparing
+    // scrollLeft to offsetLeft directly kept re-targeting the card already
+    // on screen (never advanced). Tracking "current card index" ourselves
+    // and scrolling straight to cards[index].offsetLeft sidesteps that —
+    // the browser's own snap-align:center then settles it precisely.
+    const advance = () => {
+      if (paused) return;
+      const cards = Array.from(carousel.children) as HTMLElement[];
+      if (cards.length === 0) return;
+
+      index = (index + 1) % cards.length;
+      carousel.scrollTo({ left: cards[index].offsetLeft, behavior: "smooth" });
+    };
+
+    const interval = window.setInterval(advance, ADVANCE_MS);
+
+    const onInteractionStart = () => {
+      paused = true;
+      window.clearTimeout(resumeTimer);
+    };
+    const onInteractionEnd = () => {
+      window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        // by now momentum/snap has settled — resync `index` to wherever the
+        // user actually left it, so autoplay continues from there instead
+        // of jumping back to the last auto-advanced position.
+        const cards = Array.from(carousel.children) as HTMLElement[];
+        let nearest = 0;
+        let nearestDist = Infinity;
+        cards.forEach((c, i) => {
+          const dist = Math.abs(c.offsetLeft - carousel.scrollLeft);
+          if (dist < nearestDist) {
+            nearestDist = dist;
+            nearest = i;
+          }
+        });
+        index = nearest;
+        paused = false;
+      }, ADVANCE_MS);
+    };
+
+    carousel.addEventListener("touchstart", onInteractionStart, { passive: true });
+    carousel.addEventListener("touchend", onInteractionEnd, { passive: true });
+    carousel.addEventListener("pointerdown", onInteractionStart);
+    carousel.addEventListener("pointerup", onInteractionEnd);
+
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(resumeTimer);
+      carousel.removeEventListener("touchstart", onInteractionStart);
+      carousel.removeEventListener("touchend", onInteractionEnd);
+      carousel.removeEventListener("pointerdown", onInteractionStart);
+      carousel.removeEventListener("pointerup", onInteractionEnd);
+    };
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -53,7 +124,6 @@ export default function TeamHero() {
     const words = q(".tm-small-team .word > span") as HTMLElement[];
     const letters = q(".tm-results .letter") as HTMLElement[];
     const cards = q(".tm-card") as HTMLElement[];
-    const subline = q(".tm-subline")[0] as HTMLElement;
     const smallTeam = q(".tm-small-team")[0] as HTMLElement;
     const bigResults = q(".tm-results")[0] as HTMLElement;
     const resultsWrap = q(".tm-results-wrap")[0] as HTMLElement;
@@ -61,7 +131,6 @@ export default function TeamHero() {
     const ctx = gsap.context(() => {
       gsap.set(words, { yPercent: 105 });
       gsap.set(letters, { y: 80, autoAlpha: 0 });
-      gsap.set(subline, { autoAlpha: 0, y: 20 });
       cards.forEach((card, i) => {
         gsap.set(card, { y: -400, rotation: ROTATIONS[i] + 25, autoAlpha: 0, scale: 0.7 });
       });
@@ -83,8 +152,7 @@ export default function TeamHero() {
             ease: "back.out(1.4)",
           },
           0.5
-        )
-        .to(subline, { autoAlpha: 1, y: 0, duration: 0.8 }, 1.3);
+        );
 
       intro.eventCallback("onComplete", () => {
         cards.forEach((card, i) => {
@@ -176,7 +244,6 @@ export default function TeamHero() {
             const m = FAN_MOVES[i];
             gsap.set(card, { x: m.x * p, y: m.y * p, rotation: ROTATIONS[i] + m.rot * p });
           });
-          gsap.set(subline, { opacity: 1 - p * 2 });
         },
       });
 
@@ -240,27 +307,21 @@ export default function TeamHero() {
         </div>
       </div>
 
-      <div className="tm-subline">
-        <a href="#tm-roster" className="tm-arrow-pill">
-          Meet the crew
-          <span className="tm-ar">
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            >
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </span>
-        </a>
-        <div className="tm-subline-text">
-          50+ projects shipped. 10+ years of craft. Zero filler.
-        </div>
+      {/* Mobile-only — desktop's floating-card cluster is GSAP/pointer-driven
+          and hidden below 1000px; swap in a plain swipeable strip instead of
+          leaving mobile with no cards at all. */}
+      <div className="tm-mobile-carousel" ref={carouselRef} data-lenis-prevent>
+        {CARD_DATA.map((card, i) =>
+          "image" in card ? (
+            <div className="tm-mcard tm-mcard--photo" key={i}>
+              <img src={card.image} alt={card.name} className="tm-card-img" />
+            </div>
+          ) : (
+            <div className={`tm-mcard tm-mcard--${card.tone}`} key={i}>
+              <User />
+            </div>
+          )
+        )}
       </div>
     </section>
   );

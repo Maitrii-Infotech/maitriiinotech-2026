@@ -18,7 +18,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     description: "Plant Identifier, Leaf Snap, and Plant Care for Flora Information.",
     technologies: ["AI/ML", "Computer Vision", "React Native"],
     results: "Advanced plant recognition & care automation",
-    image: `${BANNER}/gennai2.jpg`,
+    image: `${BANNER}/gennai2-16x10.jpg`,
   },
   {
     title: "SkillLink",

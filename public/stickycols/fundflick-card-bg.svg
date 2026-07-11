@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none" role="img" aria-label="FundFlick">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1428"/><stop offset="1" stop-color="#182543"/>
+    </linearGradient>
+    <radialGradient id="focus" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E63746" stop-opacity="0.3"/><stop offset="1" stop-color="#E63746" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.45"/>
+    </radialGradient>
+    <pattern id="dots" width="42" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#FFFFFF" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#dots)"/>
+  <rect width="800" height="1000" fill="url(#vignette)"/>
+  <ellipse cx="400" cy="470" rx="330" ry="300" fill="url(#focus)"/>
+
+  <!-- icon mark composited in separately (real-browser render of the navbar's actual logo path) -->
+
+  <text x="400" y="630" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="4" fill="#FFFFFF">FUND FLICK</text>
+
+  <g stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="2.5" fill="none">
+    <path d="M60 96 v-36 h36"/><path d="M740 96 v-36 h-36"/>
+    <path d="M60 904 v36 h36"/><path d="M740 904 v36 h-36"/>
+  </g>
+
+  <line x1="330" y1="810" x2="470" y2="810" stroke="#E63746" stroke-opacity="0.4" stroke-width="2"/>
+  <text x="400" y="850" text-anchor="middle" font-family="'Space Mono', monospace" font-size="24" letter-spacing="8" fill="#E63746">FEATURED PRODUCT</text>
+</svg>
