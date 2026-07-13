@@ -52,7 +52,4 @@
     <path d="M60 96 v-36 h36"/><path d="M740 96 v-36 h-36"/>
     <path d="M60 904 v36 h36"/><path d="M740 904 v36 h-36"/>
   </g>
-
-  <line x1="330" y1="810" x2="470" y2="810" stroke="#E63746" stroke-opacity="0.4" stroke-width="2"/>
-  <text x="400" y="850" text-anchor="middle" font-family="'Space Mono', monospace" font-size="24" letter-spacing="6" fill="#E63746">HEALTHCARE SOFTWARE</text>
 </svg>

@@ -9,10 +9,20 @@ const IMG1 = "/stickycols/fundflick-card.png";
 const IMG2 = "/stickycols/cap2-square.jpg";
 const IMG3 = "/stickycols/clinic-card.png";
 
-const SLIDE_TEXT = {
-  heading: "Enjoy the view through—the wide panoramic glass window",
-  desc: "Get closer to the desert nature than ever before and admire this unique, breathtaking landscape.",
-};
+const SLIDE_TEXT = [
+  {
+    heading: "FUNDFLICK — smart fund management for modern businesses",
+    desc: "Smart fund allocation, real-time analytics, and secure transactions—everything a business needs to manage its finances.",
+  },
+  {
+    heading: "Enjoy the view through—the wide panoramic glass window",
+    desc: "Get closer to the desert nature than ever before and admire this unique, breathtaking landscape.",
+  },
+  {
+    heading: "Enjoy the view through—the wide panoramic glass window",
+    desc: "Get closer to the desert nature than ever before and admire this unique, breathtaking landscape.",
+  },
+];
 const MOBILE_SLIDES = [IMG1, IMG2, IMG3];
 
 /** Pinned sticky-columns project showcase (ported from the capsule reference). */
@@ -168,13 +178,13 @@ export default function StickyCols() {
           <div className="col-content">
             <div className="col-content-wrapper">
               <h1 className="font-rader text-2xl font-bold leading-none">
-                Enjoy the view
+                FUNDFLICK
                 <br />
-                through—the wide
+                smart fund
                 <br />
-                panoramic glass
+                management for
                 <br />
-                window
+                modern businesses
               </h1>
               <div className="col-content-para flex items-center gap-4 justify-between">
                 <div className="flex items-center gap-0 justify-center">
@@ -182,9 +192,9 @@ export default function StickyCols() {
                   <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
                 </div>
                 <p className={`font-narrow text-[12px] font-medium ${!reveal ? "mr-6" : "mr-0"}`}>
-                  Get closer to the desert nature than ever before
+                  Smart fund allocation, real-time analytics, and secure
                   <br />
-                  and admire this unique, breathtaking landscape.
+                  transactions—everything a business needs to manage its finances.
                 </p>
               </div>
             </div>
@@ -287,8 +297,8 @@ export default function StickyCols() {
                       </div>
                       <div className="scm-body">
                         <span className="scm-badge-num">0{idx + 1}</span>
-                        <h3 className="scm-heading">{SLIDE_TEXT.heading}</h3>
-                        <p className="scm-desc">{SLIDE_TEXT.desc}</p>
+                        <h3 className="scm-heading">{SLIDE_TEXT[idx].heading}</h3>
+                        <p className="scm-desc">{SLIDE_TEXT[idx].desc}</p>
                       </div>
                     </div>
                   </div>

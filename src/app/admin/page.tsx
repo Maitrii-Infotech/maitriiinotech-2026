@@ -6,6 +6,7 @@ import MaitriiJob from "@/models/MaitriiJob";
 import MaitriiContactSubmission from "@/models/MaitriiContactSubmission";
 import MaitriiJobApplication from "@/models/MaitriiJobApplication";
 import AdminNav from "@/components/admin/AdminNav";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 
 export default async function AdminDashboardPage() {
   if (!(await isAdminAuthed())) redirect("/admin/login");
@@ -39,22 +40,37 @@ export default async function AdminDashboardPage() {
   return (
     <>
       <AdminNav />
-      <h1 className="mb-6 font-rader text-2xl text-maitrii-navy">Dashboard</h1>
+      <AdminPageHeader
+        eyebrow="Overview"
+        title="Dashboard"
+        description="Live counts across job postings, contact enquiries, and candidate applications."
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         {cards.map((card) => (
           <Link
             key={card.href}
             href={card.href}
-            className="rounded-2xl border border-maitrii-navy/10 bg-bg p-6 shadow-sm transition-shadow hover:shadow-md"
+            className="group relative overflow-hidden rounded-2xl border border-maitrii-navy/10 bg-bg p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-maitrii-navy/20 hover:shadow-lg"
           >
+            <span className="absolute inset-x-0 top-0 h-1 scale-x-0 bg-gradient-coral transition-transform duration-300 group-hover:scale-x-100" />
             <p className="font-mono text-xs uppercase tracking-wide text-maitrii-navy/60">
               {card.label}
             </p>
             <p className="mt-2 font-rader text-3xl text-maitrii-navy">{card.count}</p>
-            {card.sub && (
-              <p className="mt-1 font-narrow text-sm text-maitrii-red">{card.sub}</p>
-            )}
+            <div className="mt-1 flex items-center justify-between">
+              {card.sub ? (
+                <span className="inline-flex items-center gap-1.5 font-narrow text-sm text-maitrii-red">
+                  <span className="size-1.5 rounded-full bg-maitrii-red" />
+                  {card.sub}
+                </span>
+              ) : (
+                <span className="font-narrow text-sm text-maitrii-navy/40">All caught up</span>
+              )}
+              <span className="font-mono text-xs text-maitrii-navy/30 transition-all group-hover:translate-x-0.5 group-hover:text-maitrii-red">
+                &#8594;
+              </span>
+            </div>
           </Link>
         ))}
       </div>

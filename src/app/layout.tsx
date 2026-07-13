@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Maitrii Infotech | Portfolio",
   description:
     "Maitrii Infotech — a design and full-stack studio building award-worthy digital experiences.",
-  icons: { icon: "/images/global/site-icon.png" },
+  icons: { icon: { url: "/maitrii-infotech-logo.svg", type: "image/svg+xml" } },
 };
 
 export default function RootLayout({

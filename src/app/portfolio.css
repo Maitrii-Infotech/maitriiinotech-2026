@@ -1015,6 +1015,14 @@
     gap: 2em;
   }
 
+  .services .service-card-desc {
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.1vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.55;
+    opacity: 0.78;
+  }
+
   .services .service-card-img {
     flex: 1;
     aspect-ratio: 4/5;
@@ -1037,6 +1045,10 @@
   .services #service-card-4 .service-card-inner {
     background-color: var(--maitrii-navy);
     color: var(--bg);
+  }
+  .services #service-card-5 .service-card-inner {
+    background: var(--gradient-coral);
+    color: #fff;
   }
 
   /* ---------- contact cta ---------- */
@@ -1334,6 +1346,10 @@
       overflow-wrap: break-word;
     }
 
+    .services .service-card-desc {
+      display: none;
+    }
+
     .services .service-card-img {
       aspect-ratio: 5/3;
       border: 0.2em solid var(--fg);
@@ -1396,6 +1412,14 @@
   }
   .bg-gradient-coral {
     background-image: var(--gradient-coral);
+  }
+
+  /* Admin tab strip scrolls sideways on small screens without a visible scrollbar */
+  .admin-nav-scroll {
+    scrollbar-width: none;
+  }
+  .admin-nav-scroll::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -2194,6 +2218,10 @@
     text-align: center;
   }
 
+  .ai-section-header.services-header-wide {
+    max-width: 860px;
+  }
+
   .ai-section-header h2 {
     color: var(--maitrii-navy);
   }
@@ -2240,13 +2268,17 @@
 
   .ai-benefit-card,
   .ai-service-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 1em;
     padding: 2em;
     background-color: var(--bg2);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='2' cy='2' r='1.5' fill='%230B1428' fill-opacity='0.07'/%3E%3C/svg%3E");
+    background-repeat: repeat;
     border: 1px solid rgba(11, 20, 40, 0.08);
     border-radius: 1.5em;
+    overflow: hidden;
     transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
   }
 
@@ -4644,6 +4676,17 @@
 
   .tm-tcard--placeholder {
     border: 1.5px dashed rgba(11, 20, 40, 0.18);
+  }
+
+  .tm-garland {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72%;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
   }
 
   .tm-tcard--placeholder .tm-tmeta {

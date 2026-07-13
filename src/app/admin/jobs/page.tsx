@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { isAdminAuthed } from "@/lib/adminAuth";
 import AdminNav from "@/components/admin/AdminNav";
+import AdminPageHeader from "@/components/admin/AdminPageHeader";
 import AdminJobsManager from "@/components/admin/AdminJobsManager";
 
 export default async function AdminJobsPage() {
@@ -9,7 +10,11 @@ export default async function AdminJobsPage() {
   return (
     <>
       <AdminNav />
-      <h1 className="mb-6 font-rader text-2xl text-maitrii-navy">Job Postings</h1>
+      <AdminPageHeader
+        eyebrow="Careers"
+        title="Job Postings"
+        description="Create, edit, and retire the roles listed on the public careers page."
+      />
       <AdminJobsManager />
     </>
   );

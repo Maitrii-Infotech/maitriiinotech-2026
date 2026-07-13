@@ -5,10 +5,36 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const SERVICES = [
-  { id: "service-card-1", title: "Frontend Development", img: 1 },
-  { id: "service-card-2", title: "Backend Development", img: 2 },
-  { id: "service-card-3", title: "UI/UX Design", img: 3 },
-  { id: "service-card-4", title: "Web Applications", img: 4 },
+  {
+    id: "service-card-1",
+    title: "Frontend Development",
+    img: 1,
+    desc: "Pixel-accurate, responsive interfaces in React and Next.js — fast to load, smooth to use, and accessible on every screen.",
+  },
+  {
+    id: "service-card-2",
+    title: "Backend Development",
+    img: 2,
+    desc: "Secure APIs, clean data models, and infrastructure that stays fast under load and scales with your product.",
+  },
+  {
+    id: "service-card-3",
+    title: "UI/UX Design",
+    img: 3,
+    desc: "Research-led design systems and prototypes that turn complex flows into interfaces people understand instantly.",
+  },
+  {
+    id: "service-card-4",
+    title: "Web Applications",
+    img: 4,
+    desc: "End-to-end products from MVP to production — engineered for performance, reliability, and real business outcomes.",
+  },
+  {
+    id: "service-card-5",
+    title: "AI Solutions",
+    img: 5,
+    desc: "LLM integrations, RAG pipelines, and intelligent automation that put AI to work inside your product and your workflows.",
+  },
 ];
 
 /** Services header + stacked, pinned service cards (desktop only). */
@@ -96,6 +122,7 @@ export default function Services() {
             <div className="service-card-inner">
               <div className="service-card-content">
                 <h1>{s.title}</h1>
+                <p className="service-card-desc">{s.desc}</p>
               </div>
               <div className="service-card-img">
                 <img src={`/images/services/service-${s.img}.png`} alt={s.title} />
