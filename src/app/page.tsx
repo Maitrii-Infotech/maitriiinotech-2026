@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Hero from "@/components/Hero";
 import AboutHero from "@/components/AboutHero";
 import FeaturedWork from "@/components/FeaturedWork";
@@ -6,6 +5,7 @@ import StickyCols from "@/components/StickyCols";
 import Services from "@/components/Services";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
+import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
   return (
@@ -22,7 +22,8 @@ export default function Home() {
 
       <Testimonials />
 
-      {/* contact cta */}
+      {/* old contact cta — replaced by <ContactSection /> (same form/backend
+          used on /contact, just reused here as the home page's closer)
       <section className="contact-cta">
         <div className="contact-button">
           <Link href="/contact" aria-label="Get in touch" />
@@ -34,6 +35,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      */}
+      <ContactSection />
     </div>
   );
 }
