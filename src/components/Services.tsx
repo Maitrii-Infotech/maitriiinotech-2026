@@ -10,30 +10,61 @@ const SERVICES = [
     title: "Frontend Development",
     img: 1,
     desc: "Pixel-accurate, responsive interfaces in React and Next.js — fast to load, smooth to use, and accessible on every screen.",
+    tech: [
+      { name: "React", icon: "react-1.svg" },
+      { name: "Next.js", icon: "next-js.svg" },
+      { name: "JavaScript", icon: "javascript-r.svg" },
+      { name: "CSS3", icon: "css-3.svg" },
+      { name: "HTML5", icon: "html-1.svg" },
+    ],
   },
   {
     id: "service-card-2",
     title: "Backend Development",
     img: 2,
     desc: "Secure APIs, clean data models, and infrastructure that stays fast under load and scales with your product.",
+    tech: [
+      { name: "PHP", icon: "php-4.svg" },
+      { name: "PostgreSQL", icon: "postgresql.svg" },
+      { name: "MongoDB", icon: "mongodb-icon-2.svg" },
+    ],
   },
   {
     id: "service-card-3",
     title: "UI/UX Design",
     img: 3,
     desc: "Research-led design systems and prototypes that turn complex flows into interfaces people understand instantly.",
+    tech: [
+      { name: "Figma", icon: "figma-icon.svg" },
+      { name: "Adobe XD", icon: "adobe-xd-2.svg" },
+      { name: "Photoshop", icon: "adobe-photoshop-2.svg" },
+      { name: "Illustrator", icon: "adobe-illustrator-cc-3.svg" },
+      { name: "Sketch", icon: "sketch-2.svg" },
+    ],
   },
   {
     id: "service-card-4",
     title: "Web Applications",
     img: 4,
     desc: "End-to-end products from MVP to production — engineered for performance, reliability, and real business outcomes.",
+    tech: [
+      { name: "React", icon: "react-1.svg" },
+      { name: "Next.js", icon: "next-js.svg" },
+      { name: "PostgreSQL", icon: "postgresql.svg" },
+      { name: "MongoDB", icon: "mongodb-icon-2.svg" },
+    ],
   },
   {
     id: "service-card-5",
     title: "AI Solutions",
     img: 5,
     desc: "LLM integrations, RAG pipelines, and intelligent automation that put AI to work inside your product and your workflows.",
+    tech: [
+      { name: "OpenAI", icon: "openai.svg" },
+      { name: "LangChain", icon: "langchain.svg" },
+      { name: "Hugging Face", icon: "huggingface.svg" },
+      { name: "Vercel AI SDK", icon: "vercel.svg" },
+    ],
   },
 ];
 
@@ -142,6 +173,14 @@ export default function Services() {
               <div className="service-card-content">
                 <h1>{s.title}</h1>
                 <p className="service-card-desc">{s.desc}</p>
+                <div className="service-card-tech">
+                  {s.tech.map((t) => (
+                    <span className="service-card-tech-item" key={t.name}>
+                      <img src={`/techstacksvg/${t.icon}`} alt={t.name} />
+                      {t.name}
+                    </span>
+                  ))}
+                </div>
               </div>
               <div className="service-card-img">
                 <img src={`/images/services/service-${s.img}.png`} alt={s.title} />
