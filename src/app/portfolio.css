@@ -3714,15 +3714,39 @@
   }
 
   .contact-info-card {
+    position: relative;
     display: flex;
     align-items: flex-start;
     gap: 1em;
     padding: 1.25em;
-    background-color: var(--bg2);
-    border: 1px solid rgba(11, 20, 40, 0.08);
+    background-color: var(--maitrii-navy);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 1.25em;
-    color: var(--fg);
+    color: #fff;
+    overflow: hidden;
     transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* soft accent glow anchored to the card corner — matches .why-left */
+  .contact-info-card::after {
+    content: "";
+    position: absolute;
+    top: -60%;
+    right: -35%;
+    width: 12em;
+    height: 12em;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--maitrii-red) 45%, transparent),
+      transparent 65%
+    );
+    pointer-events: none;
+  }
+
+  .contact-info-card > * {
+    position: relative;
+    z-index: 1;
   }
 
   a.contact-info-card:hover {
@@ -3759,12 +3783,13 @@
     text-transform: uppercase;
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--maitrii-navy);
+    color: #fff;
   }
 
   .contact-info-value {
     font-family: "formula-narrow", sans-serif;
     font-weight: 600;
+    color: #fff;
     opacity: 0.75;
     overflow-wrap: anywhere;
     word-break: break-word;
