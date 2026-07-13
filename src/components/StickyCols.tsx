@@ -141,13 +141,19 @@ export default function StickyCols() {
         // not gated by scroll visibility.
         autoplay = gsap.timeline({ repeat: -1 });
         for (let i = 1; i < slides.length; i++) {
-          autoplay.to(track, {
-            x: () => -(slides[i].offsetLeft - slides[0].offsetLeft),
-            delay: 2.6,
-            duration: 0.9,
-            ease: "power3.inOut",
-            onStart: () => setActiveSlide(i % realCount),
-          });
+          autoplay
+            .to(track, {
+              x: () => -(slides[i].offsetLeft - slides[0].offsetLeft),
+              delay: 2.6,
+              duration: 0.9,
+              ease: "power3.inOut",
+            })
+            // Flip the dots/counter at the tween's midpoint — that's the frame
+            // the incoming slide crosses the viewport centre. onStart fired
+            // ~0.4s too early (power3.inOut barely moves the track during its
+            // "in" ramp), so the counter read "01" while slide 3 was still
+            // fully on screen — most obvious at the wrap back to the clone.
+            .call(() => setActiveSlide(i % realCount), undefined, "-=0.45");
         }
         autoplay.set(track, { x: 0 });
       }, root);
@@ -292,7 +298,7 @@ export default function StickyCols() {
                     aria-hidden={isClone || undefined}
                   >
                     <div className="scm-card">
-                      <div className="scm-media">
+                      <div className={`scm-media${idx === 2 ? " scm-media--clinic" : ""}`}>
                         <img src={img} alt="project" />
                       </div>
                       <div className="scm-body">

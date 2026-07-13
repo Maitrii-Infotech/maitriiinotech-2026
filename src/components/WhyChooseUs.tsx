@@ -66,7 +66,8 @@ export default function WhyChooseUs({
     if (!root) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    const isMobile = window.matchMedia("(max-width: 1000px)").matches;
+    if (reduce || isMobile) {
       // Keep everything visible, skip motion.
       gsap.set(root.querySelectorAll(".why-line, .why-heading-rule"), { scaleX: 1 });
       return;

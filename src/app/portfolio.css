@@ -494,7 +494,12 @@
   }
 
   .nav-overlay .nav-items .nav-item-children a {
-    display: block;
+    /* inline-flex, not block — Tailwind's preflight sets `svg { display:
+       block }`, so a block anchor drops the external-link icon onto its
+       own line below the label instead of beside it. */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
     font-family: "supply-mono", monospace;
     font-size: 0.8rem;
     text-transform: uppercase;
@@ -1760,7 +1765,14 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
+  }
+
+  /* stethoscope icon sits high in the source art — shift focal point down
+     so it isn't cropped at the top of the 3/2 mobile card */
+  .scm-media--clinic img {
+    object-position: center 25%;
   }
 
   .scm-body {
@@ -3850,40 +3862,48 @@
     background-color: var(--maitrii-navy);
     color: var(--bg);
     border-radius: 0.9em;
-    padding: 0.9em 1.2em;
+    /* No vertical padding while hidden — content-box sizing means padding
+       adds to height independently of max-height, so a hidden box with
+       0.9em top+bottom padding still renders ~1.8em tall (the "gap" below
+       the button). Padding only comes in with .show. */
+    padding: 0 1.2em;
     font-family: "formula-narrow", sans-serif;
     font-weight: 600;
     text-align: center;
     opacity: 0;
     max-height: 0;
     overflow: hidden;
-    transition: opacity 0.4s ease, max-height 0.4s ease, margin-top 0.4s ease;
+    transition: opacity 0.4s ease, max-height 0.4s ease, margin-top 0.4s ease,
+      padding 0.4s ease;
   }
 
   .contact-form-success.show {
     opacity: 1;
     max-height: 100px;
     margin-top: 0.5em;
+    padding: 0.9em 1.2em;
   }
 
   .contact-form-error {
     background-color: var(--maitrii-red-dark);
     color: #ffffff;
     border-radius: 0.9em;
-    padding: 0.9em 1.2em;
+    padding: 0 1.2em;
     font-family: "formula-narrow", sans-serif;
     font-weight: 600;
     text-align: center;
     opacity: 0;
     max-height: 0;
     overflow: hidden;
-    transition: opacity 0.4s ease, max-height 0.4s ease, margin-top 0.4s ease;
+    transition: opacity 0.4s ease, max-height 0.4s ease, margin-top 0.4s ease,
+      padding 0.4s ease;
   }
 
   .contact-form-error.show {
     opacity: 1;
     max-height: 100px;
     margin-top: 0.5em;
+    padding: 0.9em 1.2em;
   }
 
   /* ── Careers "Apply Now" modal ─────────────────────────── */
@@ -5416,6 +5436,12 @@
        per-character in JS instead. */
     opacity: 1;
     text-align: center;
+  }
+
+  @media (max-width: 1000px) {
+    .wgl-logo-bg-text {
+      font-size: clamp(1.75rem, 6vw, 3.5rem);
+    }
   }
 
   /* Red accent letters — mirrors the coral accent letter in the logo SVG */

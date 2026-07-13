@@ -17,7 +17,11 @@ const NAV_ITEMS = [
   {
     label: "Products",
     href: "/product",
-    children: PRODUCTS.map((p) => ({ label: p.name, href: `/product/${p.slug}` })),
+    children: PRODUCTS.map((p) => ({
+      label: p.name,
+      href: `/product/${p.slug}`,
+      external: Boolean(p.externalUrl),
+    })),
   },
   { label: "Team", href: "/team" },
   { label: "Portfolio", href: "/portfolio" },
@@ -177,11 +181,14 @@ export default function Navigation() {
                     <Link
                       key={child.href}
                       href={child.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(child.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                     >
                       {child.label}
-                      <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
+                      {child.external && (
+                        <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
+                      )}
                     </Link>
                   ))}
                 </div>
@@ -236,12 +243,15 @@ export default function Navigation() {
                     <Link
                       key={child.href}
                       href={child.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(child.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                       onClick={closeMenu}
                     >
                       {child.label}
-                      <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
+                      {child.external && (
+                        <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
+                      )}
                     </Link>
                   ))}
                 </div>
