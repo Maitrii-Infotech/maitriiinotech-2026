@@ -998,6 +998,22 @@
     margin-bottom: 6em;
   }
 
+  /* desktop-only bounce, pointing at the service cards below */
+  @media (min-width: 1001px) {
+    .services-header .services-header-arrow-icon {
+      animation: services-arrow-bounce 1.6s ease-in-out infinite;
+    }
+  }
+
+  @keyframes services-arrow-bounce {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(0.5em);
+    }
+  }
+
   /* ---------- services ---------- */
   .services .service-card {
     position: relative;
