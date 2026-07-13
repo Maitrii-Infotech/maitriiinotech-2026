@@ -17,11 +17,7 @@ const NAV_ITEMS = [
   {
     label: "Products",
     href: "/product",
-    children: PRODUCTS.map((p) => ({
-      label: p.name,
-      href: `/product/${p.slug}`,
-      external: Boolean(p.externalUrl),
-    })),
+    children: PRODUCTS.map((p) => ({ label: p.name, href: `/product/${p.slug}` })),
   },
   { label: "Team", href: "/team" },
   { label: "Portfolio", href: "/portfolio" },
@@ -181,9 +177,8 @@ export default function Navigation() {
                     <Link
                       key={child.href}
                       href={child.href}
-                      {...(child.external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
                       {child.label}
                       <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
@@ -241,9 +236,8 @@ export default function Navigation() {
                     <Link
                       key={child.href}
                       href={child.href}
-                      {...(child.external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={closeMenu}
                     >
                       {child.label}
