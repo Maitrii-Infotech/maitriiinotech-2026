@@ -120,6 +120,8 @@ export default function Footer() {
               <a
                 key={social.label}
                 href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label={social.label}
                 className="flex items-center justify-center rounded-full border border-white/15 h-11 w-11 text-white/80 transition-all duration-300 hover:border-maitrii-red hover:text-maitrii-red hover:scale-105 active:scale-95 [&>svg]:h-5 [&>svg]:w-5"
               >
