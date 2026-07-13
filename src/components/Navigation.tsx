@@ -186,9 +186,7 @@ export default function Navigation() {
                         : {})}
                     >
                       {child.label}
-                      {child.external && (
-                        <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
-                      )}
+                      <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
                     </Link>
                   ))}
                 </div>
@@ -249,9 +247,7 @@ export default function Navigation() {
                       onClick={closeMenu}
                     >
                       {child.label}
-                      {child.external && (
-                        <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
-                      )}
+                      <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
                     </Link>
                   ))}
                 </div>
@@ -280,8 +276,8 @@ export default function Navigation() {
             </div>
             <div className="nav-footer-item-copy">
               <p className="mn">
-                <a href="mailto:hello@maitriiinfotech.com">
-                  hello@maitriiinfotech.com
+                <a href="mailto:utkarsh@maitriiinfotech.com">
+                  utkarsh@maitriiinfotech.com
                 </a>
               </p>
             </div>

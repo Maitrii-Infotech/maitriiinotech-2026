@@ -229,7 +229,7 @@
     transform-origin: top center;
     display: flex;
     flex-direction: column;
-    min-width: 220px;
+    min-width: 280px;
     padding: 0.5em;
     background-color: var(--bg);
     border-radius: 1em;
@@ -270,6 +270,10 @@
   }
 
   nav .nav-dropdown-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
     padding: 0.65em 0.9em;
     border-radius: 0.6em;
     white-space: nowrap;
@@ -297,7 +301,7 @@
     }
 
     nav .nav-dropdown-menu {
-      min-width: 170px;
+      min-width: 220px;
     }
   }
 
