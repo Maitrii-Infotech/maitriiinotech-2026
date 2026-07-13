@@ -59,10 +59,28 @@ export default function Services() {
         root.querySelectorAll(".service-card")
       );
 
-      cards.forEach((card, index) => {
-        const isLast = index === cards.length - 1;
-        if (isLast) return;
+      // Each card sits this far below the previous one, so the strip of the
+      // previous card left peeking above it is exactly one `step`. That strip
+      // has to clear the card's top padding + heading, otherwise the next card
+      // slices through the title — so floor `step` at the measured height of
+      // that block instead of trusting 14vh (which is ~112px on a short laptop
+      // viewport, less than the ~120px the padding + 5rem heading needs).
+      const step = Math.max(
+        window.innerHeight * 0.14,
+        ...cards.map((card) => {
+          const innerEl = card.querySelector<HTMLElement>(".service-card-inner");
+          const title = card.querySelector<HTMLElement>(".service-card-content h1");
+          const padTop = innerEl
+            ? parseFloat(getComputedStyle(innerEl).paddingTop)
+            : 32;
+          return (title?.offsetHeight ?? 80) + padTop + 16;
+        })
+      );
 
+      // Every card pins — including the last. Skipping the last one leaves it
+      // scrolling freely upward with the page, so it rides straight over the
+      // previous card and swallows its heading (nothing stops it at 45%).
+      cards.forEach((card, index) => {
         const inner = card.querySelector(".service-card-inner");
         if (!inner) return;
 
@@ -77,7 +95,7 @@ export default function Services() {
         instances.push(pin);
 
         const tween = gsap.to(inner, {
-          y: `-${(cards.length - index) * 14}vh`,
+          y: -(cards.length - index) * step,
           ease: "none",
           scrollTrigger: {
             trigger: card,
@@ -85,6 +103,7 @@ export default function Services() {
             endTrigger: ".testimonials",
             end: "top 90%",
             scrub: true,
+            invalidateOnRefresh: true,
           },
         });
         if (tween.scrollTrigger) instances.push(tween.scrollTrigger);

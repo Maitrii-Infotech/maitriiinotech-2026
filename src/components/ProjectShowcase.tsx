@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import * as THREE from "three";
@@ -113,6 +116,113 @@ type Entry = {
 export default function ProjectShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const logoBgHostRef = useRef<HTMLDivElement>(null);
+  const [portalReady, setPortalReady] = useState(false);
+
+  useEffect(() => setPortalReady(true), []);
+
+  /* ── Background wordmark — "MAITRII INFOTECH" starts shattered into
+     scattered characters and converges into the assembled wordmark as the
+     whole section scrolls by (fixed behind the WebGL cards). ── */
+  useEffect(() => {
+    if (!portalReady) return;
+    const section = sectionRef.current;
+    const host = logoBgHostRef.current;
+    if (!section || !host) return;
+
+    gsap.registerPlugin(ScrollTrigger, SplitText);
+
+    const text = host.querySelector<HTMLElement>(".wgl-logo-bg-text");
+
+    // Split into chars and re-apply the coral accent by index — the text is
+    // plain ("Maitrii Infotech", no markup) so SplitText can't misplace a
+    // nested tag across a word boundary. Chars (spaces excluded):
+    // M A I T R I I | I N F O T E C H — the "I" of "Infotech" is index 7.
+    const applyAccent = (el: HTMLElement) => {
+      const s = new SplitText(el, { type: "chars", charsClass: "wgl-logo-bg-char" });
+      s.chars.forEach((char, i) => {
+        char.classList.toggle("wgl-logo-bg-accent", i === 7);
+      });
+      return s;
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // No motion — just show the finished wordmark in full color, statically.
+      if (text) {
+        applyAccent(text);
+        gsap.set(text, { opacity: 1 });
+      }
+      gsap.set(host, { autoAlpha: 1 });
+      return;
+    }
+
+    gsap.set(host, { autoAlpha: 0 });
+
+    let cancelled = false;
+    let split: SplitText | null = null;
+    let tween: gsap.core.Tween | null = null;
+    let visTrigger: ScrollTrigger | null = null;
+
+    document.fonts.ready.then(() => {
+      if (cancelled) return;
+      if (!text) return;
+
+      split = applyAccent(text);
+      const chars = split.chars;
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      gsap.set(chars, {
+        x: () => gsap.utils.random(-0.45, 0.45) * vw,
+        y: () => gsap.utils.random(-0.35, 0.35) * vh,
+        rotation: () => gsap.utils.random(-140, 140),
+        opacity: 0.22,
+      });
+
+      // Visibility spans the section's time in view — end at "bottom bottom"
+      // (section's bottom edge reaches the viewport's bottom edge), the exact
+      // moment the footer starts appearing. "bottom top" fires only once the
+      // section is fully gone, by which point the footer has already been
+      // growing into view for a whole viewport-height with this fixed layer
+      // bleeding over it.
+      visTrigger = ScrollTrigger.create({
+        trigger: section,
+        start: "top bottom",
+        end: "bottom bottom",
+        onEnter: () => gsap.to(host, { autoAlpha: 1, duration: 0.4 }),
+        onLeave: () => gsap.to(host, { autoAlpha: 0, duration: 0.4 }),
+        onEnterBack: () => gsap.to(host, { autoAlpha: 1, duration: 0.4 }),
+        onLeaveBack: () => gsap.to(host, { autoAlpha: 0, duration: 0.4 }),
+      });
+
+      // ...the characters converge gradually as you scroll into the section,
+      // fully formed (and fading from faint/scattered up to full solid
+      // color) by the section's own vertical midpoint — then hold steady
+      // for the rest of the cards and the footer.
+      tween = gsap.to(chars, {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        opacity: 1,
+        ease: "none",
+        stagger: { each: 0.015, from: "random" },
+        scrollTrigger: {
+          trigger: section,
+          start: "top bottom",
+          end: "center center",
+          scrub: 1,
+        },
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      visTrigger?.kill();
+      tween?.scrollTrigger?.kill();
+      tween?.kill();
+      split?.revert();
+    };
+  }, [portalReady]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -398,9 +508,16 @@ export default function ProjectShowcase() {
       canvas.remove();
     };
   }, []);
-  ///
   return (
     <section className="wgl-showcase" ref={sectionRef} id="projects">
+      {portalReady &&
+        createPortal(
+          <div className="wgl-logo-bg" ref={logoBgHostRef} aria-hidden>
+            <p className="wgl-logo-bg-text">Maitrii Infotech</p>
+          </div>,
+          document.body,
+        )}
+
       <div className="wgl-showcase-header">
         <span className="wgl-showcase-badge">Selected Work</span>
         <h2>Projects We&apos;re Proud Of</h2>

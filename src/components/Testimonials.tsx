@@ -17,12 +17,14 @@ const TESTIMONIALS = [
       "The team built an incredible app that identifies plant diseases and analyzes nutrition levels instantly. Their innovative approach and on-time delivery were key to our growth.",
     name: "Naresh Gupta",
     role: "Founder — Hydro Farms Technology",
+    image: "/client/nareshgupta.webp",
   },
   {
     quote:
       "Working with Maitrii has been a great experience. They understood our vision from the start and delivered creative solutions that went well beyond what we expected.",
     name: "Garvit Kabra",
     role: "Founder — ANJ Enterprises",
+    image: "/client/Garvitsir.webp",
   },
   {
     quote:
@@ -306,7 +308,11 @@ export default function Testimonials() {
               <blockquote className="tst-quote">{t.quote}</blockquote>
               <figcaption className="tst-meta">
                 <span className="tst-avatar" aria-hidden="true">
-                  {t.name.charAt(0)}
+                  {t.image ? (
+                    <img src={t.image} alt="" className="tst-avatar-img" />
+                  ) : (
+                    t.name.charAt(0)
+                  )}
                 </span>
                 <span className="tst-meta-text">
                   <span className="tst-name">{t.name}</span>

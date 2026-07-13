@@ -1123,7 +1123,12 @@
     font-size: 7rem;
   }
 
-  /* footer is now styled with Tailwind utilities directly in Footer.tsx */
+  /* footer is now styled with Tailwind utilities directly in Footer.tsx —
+     just the dot-pattern backdrop lives here to match .contact-section. */
+  .footer-shell {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='2' cy='2' r='1.8' fill='%230B1428' fill-opacity='0.16'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
 
   /* ---------- responsive ---------- */
   @media (max-width: 1000px) {
@@ -2093,9 +2098,39 @@
 
   .tst-meta {
     display: flex;
+    align-items: center;
+    gap: 1em;
+    will-change: transform, opacity;
+  }
+
+  .tst-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75em;
+    height: 2.75em;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--gradient-coral);
+    color: #fff;
+    font-family: "rader", sans-serif;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+  }
+
+  .tst-avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+
+  .tst-meta-text {
+    display: flex;
     align-items: baseline;
     gap: 1.5em;
-    will-change: transform, opacity;
   }
 
   .tst-name {
@@ -2106,6 +2141,7 @@
   }
 
   .tst-role {
+    margin-left: 0.5em;
     color: var(--bg);
     opacity: 0.6;
   }
@@ -2188,9 +2224,15 @@
       width: 100%;
     }
 
-    .tst-meta {
+    .tst-meta-text {
       flex-direction: column;
-      gap: 0.4em;
+      gap: 0.2em;
+    }
+
+    .tst-avatar {
+      width: 2.25em;
+      height: 2.25em;
+      font-size: 0.95rem;
     }
 
     .tst-name {
@@ -3621,10 +3663,15 @@
   .contact-section {
     position: relative;
     background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='2' cy='2' r='1.8' fill='%230B1428' fill-opacity='0.16'/%3E%3C/svg%3E");
+    background-repeat: repeat;
     padding: 8em 2em;
+    overflow: hidden;
   }
 
   .contact-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 4em;
@@ -3632,6 +3679,7 @@
     margin: 0 auto;
   }
 
+  /* corner node/line pattern — decorative, sits behind the grid content */
   .contact-info-col h2 {
     color: var(--maitrii-navy);
     margin-bottom: 0.6em;
@@ -3780,26 +3828,10 @@
   }
 
   .contact-form-submit {
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
     gap: 0.6em;
     width: max-content;
-    padding: 0.9em 1.75em;
-    background: var(--gradient-coral);
-    color: #fff;
-    border-radius: 999px;
-    font-family: "supply-mono", monospace;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    font-weight: 600;
-    box-shadow: 0 8px 24px rgba(230, 55, 70, 0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
-  }
-
-  .contact-form-submit:hover:not(:disabled) {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 28px rgba(230, 55, 70, 0.4);
+    transition: opacity 0.3s ease;
   }
 
   .contact-form-submit:disabled {
@@ -3808,6 +3840,8 @@
   }
 
   .contact-form-submit-icon {
+    position: relative;
+    z-index: 1;
     width: 1em;
     height: 1em;
   }
@@ -5292,7 +5326,7 @@
     font-weight: 600;
     font-size: clamp(1.15rem, 1.6vw, 1.6rem);
     line-height: 1.15;
-    color: #ffffff;
+    color: var(--maitrii-navy);
     margin-bottom: 0.4rem;
     transition: color 0.3s ease;
   }
@@ -5305,7 +5339,7 @@
     font-family: "formula-narrow", sans-serif;
     font-size: clamp(0.78rem, 0.85vw, 0.9rem);
     line-height: 1.4;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(11, 20, 40, 0.72);
     margin-bottom: 0.75rem;
   }
 
@@ -5320,17 +5354,17 @@
     display: inline-block;
     padding: 3px 8px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(11, 20, 40, 0.06);
+    border: 1px solid rgba(11, 20, 40, 0.15);
     font-family: "supply-mono", monospace;
     font-size: 9px;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(11, 20, 40, 0.75);
     letter-spacing: 0.02em;
   }
 
   .wgl-card__result {
     padding-top: 0.55rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(11, 20, 40, 0.12);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -5339,7 +5373,7 @@
   .wgl-card__result-label {
     font-family: "supply-mono", monospace;
     font-size: 9px;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(11, 20, 40, 0.55);
     text-transform: uppercase;
     letter-spacing: 0.1em;
   }
@@ -5349,6 +5383,49 @@
     font-size: clamp(0.8rem, 0.85vw, 0.95rem);
     font-weight: 500;
     color: var(--maitrii-red);
+  }
+
+  /* ── Fixed background wordmark — characters start scattered and converge
+     into "Maitrii Infotech" as the section scrolls, sits behind the WebGL
+     canvas so cards stay legible on top of it ── */
+  .wgl-logo-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vw;
+    pointer-events: none;
+    overflow: hidden;
+    /* hidden until GSAP has scattered the characters — otherwise the
+       assembled, full-opacity wordmark flashes for a frame on mount */
+    opacity: 0;
+  }
+
+  .wgl-logo-bg-text {
+    font-family: "Outfit", "rader", sans-serif;
+    font-weight: 600;
+    font-size: clamp(2.5rem, 8vw, 7rem);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--maitrii-navy);
+    /* MUST stay 1 — opacity multiplies down the tree, so any value < 1 here
+       caps the characters' own GSAP opacity tween and the wordmark can never
+       reach full brand color (it stays washed-out gray). The fade is done
+       per-character in JS instead. */
+    opacity: 1;
+    text-align: center;
+  }
+
+  /* Red accent letters — mirrors the coral accent letter in the logo SVG */
+  .wgl-logo-bg-accent {
+    color: var(--maitrii-red);
+  }
+
+  .wgl-logo-bg-char {
+    display: inline-block;
+    will-change: transform;
   }
 
   /* ── Shared fixed WebGL canvas (behind the cards, transparent) ── */
@@ -5727,6 +5804,8 @@
     width: 55%;
     height: 55%;
     object-fit: contain;
+    opacity: 0.18;
+    filter: grayscale(1.5) brightness(0.25);
   }
 
   @keyframes eraser-marquee-up {
@@ -5760,9 +5839,9 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 36px;
-    height: 36px;
-    margin: -18px 0 0 -18px;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
     border-radius: 50%;
     background: var(--maitrii-red, #E63746);
     pointer-events: none;

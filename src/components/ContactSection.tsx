@@ -113,38 +113,6 @@ export default function ContactSection() {
               </span>
             </div>
           </div>
-
-          <div className="contact-info-decor" aria-hidden>
-            <svg viewBox="0 0 400 320" fill="none">
-              <defs>
-                <radialGradient id="cdGlow1" cx="0.5" cy="0.5" r="0.5">
-                  <stop offset="0" stopColor="#E63746" stopOpacity="0.22" />
-                  <stop offset="1" stopColor="#E63746" stopOpacity="0" />
-                </radialGradient>
-                <radialGradient id="cdGlow2" cx="0.5" cy="0.5" r="0.5">
-                  <stop offset="0" stopColor="#0B1428" stopOpacity="0.15" />
-                  <stop offset="1" stopColor="#0B1428" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <circle cx="140" cy="120" r="150" fill="url(#cdGlow1)" />
-              <circle cx="280" cy="220" r="130" fill="url(#cdGlow2)" />
-              <circle cx="200" cy="160" r="90" stroke="#E63746" strokeOpacity="0.25" strokeDasharray="4 10" />
-              <circle cx="200" cy="160" r="130" stroke="#0B1428" strokeOpacity="0.12" strokeDasharray="2 8" />
-              <g stroke="#0B1428" strokeOpacity="0.15" strokeWidth="1.5">
-                <line x1="90" y1="80" x2="200" y2="160" />
-                <line x1="200" y1="160" x2="320" y2="100" />
-                <line x1="200" y1="160" x2="260" y2="260" />
-                <line x1="200" y1="160" x2="110" y2="230" />
-              </g>
-              <g fill="#E63746">
-                <circle cx="90" cy="80" r="5" />
-                <circle cx="320" cy="100" r="4" />
-                <circle cx="260" cy="260" r="5" />
-                <circle cx="110" cy="230" r="4" />
-              </g>
-              <circle cx="200" cy="160" r="7" fill="#0B1428" />
-            </svg>
-          </div>
         </div>
 
         {/* Contact form */}
@@ -232,8 +200,15 @@ export default function ContactSection() {
                 />
               </div>
 
-              <button className="contact-form-submit" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Sending..." : "Send Message"}
+              <button
+                className="cta-consult cta-consult--hero contact-form-submit"
+                type="submit"
+                disabled={isSubmitting}
+              >
+                <span className="cta-consult-roll">
+                  <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+                  <span aria-hidden>{isSubmitting ? "Sending..." : "Send Message"}</span>
+                </span>
                 {!isSubmitting && <Send className="contact-form-submit-icon" />}
               </button>
 

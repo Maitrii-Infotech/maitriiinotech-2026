@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LOGO, PROJECT_IMAGES } from "@/data/media";
+import { LOGO } from "@/data/media";
 import { PRODUCTS } from "@/data/products";
 import { SOCIAL_LINKS } from "@/components/SocialIcons";
 
@@ -81,135 +81,14 @@ const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] 
   },
 ];
 
-const config = {
-  gravity: 0.25,
-  friction: 0.99,
-  imageSize: 150,
-  horizontalForce: 20,
-  verticalForce: 15,
-  rotationSpeed: 10,
-};
-
-const IMAGE_PATHS = PROJECT_IMAGES;
-
-/* Applied via classList on a document.createElement'd <img> (not JSX), but the
-   literal string below still needs to live in this file so Tailwind's static
-   scan picks the utilities up and generates the CSS for them. */
-const PARTICLE_CLASS =
-  "explosion-particle-img absolute -bottom-[200px] left-1/2 h-auto w-[150px] -translate-x-1/2 rounded-2xl object-cover will-change-transform";
-
-class Particle {
-  el: HTMLElement;
-  x = 0;
-  y = 0;
-  vx: number;
-  vy: number;
-  rotation = 0;
-  rotationSpeed: number;
-
-  constructor(el: HTMLElement) {
-    this.el = el;
-    this.vx = (Math.random() - 0.5) * config.horizontalForce;
-    this.vy = -config.verticalForce - Math.random() * 10;
-    this.rotationSpeed = (Math.random() - 0.5) * config.rotationSpeed;
-  }
-
-  update() {
-    this.vy += config.gravity;
-    this.vx *= config.friction;
-    this.vy *= config.friction;
-    this.rotationSpeed *= config.friction;
-    this.x += this.vx;
-    this.y += this.vy;
-    this.rotation += this.rotationSpeed;
-    this.el.style.transform = `translate(${this.x}px, ${this.y}px) rotate(${this.rotation}deg)`;
-  }
-}
-
-/** Footer with a scroll-triggered image "explosion" (desktop only). */
+/** Site footer. */
 export default function Footer() {
   const pathname = usePathname();
-  const footerRef = useRef<HTMLElement>(null);
-  const explosionRef = useRef<HTMLDivElement>(null);
   // Link columns collapse to an accordion on mobile (footer was too tall
   // with all 4 columns stacked open); md+ always shows them expanded.
   const [openCols, setOpenCols] = useState<Record<string, boolean>>({});
   const toggleCol = (title: string) =>
     setOpenCols((prev) => ({ ...prev, [title]: !prev[title] }));
-
-  useEffect(() => {
-    const footer = footerRef.current;
-    const explosion = explosionRef.current;
-    if (!footer || !explosion) return;
-
-    let hasExploded = false;
-    let animationId = 0;
-
-    IMAGE_PATHS.forEach((path) => {
-      const img = new Image();
-      img.src = path;
-    });
-
-    const createParticles = () => {
-      explosion.innerHTML = "";
-      IMAGE_PATHS.forEach((path) => {
-        const particle = document.createElement("img");
-        particle.src = path;
-        particle.className = PARTICLE_CLASS;
-        particle.style.width = `${config.imageSize}px`;
-        explosion.appendChild(particle);
-      });
-    };
-
-    const explode = () => {
-      if (hasExploded || window.innerWidth <= 1000) return;
-      hasExploded = true;
-
-      createParticles();
-      const particles = Array.from(
-        explosion.querySelectorAll<HTMLElement>(".explosion-particle-img")
-      ).map((el) => new Particle(el));
-
-      const animate = () => {
-        particles.forEach((p) => p.update());
-        animationId = requestAnimationFrame(animate);
-        if (particles.every((p) => p.y > explosion.offsetHeight / 2)) {
-          cancelAnimationFrame(animationId);
-        }
-      };
-      animate();
-    };
-
-    const checkFooterPosition = () => {
-      const rect = footer.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.top > vh + 100) hasExploded = false;
-      if (!hasExploded && rect.top <= vh + 250) explode();
-    };
-
-    let checkTimeout = 0;
-    const onScroll = () => {
-      window.clearTimeout(checkTimeout);
-      checkTimeout = window.setTimeout(checkFooterPosition, 5);
-    };
-    const onResize = () => {
-      hasExploded = false;
-    };
-
-    window.addEventListener("scroll", onScroll);
-    window.addEventListener("resize", onResize);
-
-    createParticles();
-    const initTimer = window.setTimeout(checkFooterPosition, 500);
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
-      window.clearTimeout(checkTimeout);
-      window.clearTimeout(initTimer);
-      cancelAnimationFrame(animationId);
-    };
-  }, []);
 
   // FUNDFLICK has its own standalone footer — don't stack the site footer on it.
   if (pathname === "/product/fundflick") return null;
@@ -218,10 +97,7 @@ export default function Footer() {
   if (pathname?.startsWith("/admin")) return null;
 
   return (
-    <footer
-      ref={footerRef}
-      className="relative z-10 w-full min-h-[85svh] px-4 py-6 md:h-[85svh] md:p-8"
-    >
+    <footer className="footer-shell relative z-10 w-full min-h-[85svh] px-4 py-6 md:h-[85svh] md:p-8">
       <div className="relative flex h-full w-full flex-col gap-10 overflow-hidden rounded-[2em] bg-gradient-navy px-6 py-10 text-white md:gap-12 md:px-14 md:py-14">
         {/* top bar — logo (left) + social pills (right) */}
         <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
@@ -326,11 +202,6 @@ export default function Footer() {
         <p className="relative font-rader text-xs uppercase tracking-widest text-white/60">
           &copy; Maitrii Infotech // 2026
         </p>
-
-        <div
-          ref={explosionRef}
-          className="pointer-events-none absolute bottom-0 left-0 h-[200%] w-full overflow-hidden max-[1000px]:hidden"
-        />
       </div>
     </footer>
   );

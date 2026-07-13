@@ -16,15 +16,14 @@ import { createPortal } from "react-dom";
  *   z:1  .wgl-canvas (ProjectShowcase WebGL) — undisturbed
  *   z:2  .wgl-card (card text overlays) — undisturbed
  *
- * Auto-heal: erased areas slowly fill back in via a rAF loop, so the marquee
- * only peeks through where the cursor recently passed.
+ * Erased areas stay erased (no auto-heal) — the marquee peeks through
+ * everywhere the cursor has passed, permanently.
  *
  * Reduced-motion → renders nothing. Everywhere else the navy cover + marquee
  * run: mouse move erases on desktop, finger drag erases on touch (mobile).
  */
 
 const BRUSH_SIZE = 100;
-const HEAL_ALPHA = 0.08; // how fast erased areas fill back (higher = faster)
 
 /** /public/techstacksvg logos shown in the reveal marquee. */
 const TECH_LOGOS = [
@@ -64,13 +63,30 @@ const TECH_COLUMNS = Array.from({ length: TECH_COLUMN_COUNT }, (_, col) => {
   return [...filled, ...filled];
 });
 
+/** Soft round brush (opaque center fading to transparent edge) — stamped along
+ * the pointer path so the reveal fades in gradually instead of a hard-edged cutout. */
+function makeBrush(size: number): HTMLCanvasElement {
+  const brush = document.createElement("canvas");
+  brush.width = brush.height = size;
+  const bctx = brush.getContext("2d")!;
+  const r = size / 2;
+  const grad = bctx.createRadialGradient(r, r, 0, r, r, r);
+  grad.addColorStop(0, "rgba(0,0,0,1)");
+  grad.addColorStop(0.55, "rgba(0,0,0,0.85)");
+  grad.addColorStop(1, "rgba(0,0,0,0)");
+  bctx.fillStyle = grad;
+  bctx.beginPath();
+  bctx.arc(r, r, r, 0, Math.PI * 2);
+  bctx.fill();
+  return brush;
+}
+
 export default function CanvasEraser() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stateRef = useRef({
     active: false,
     touchX: 0,
     touchY: 0,
-    raf: 0,
     w: 0,
     h: 0,
     dpr: 1,
@@ -122,6 +138,7 @@ export default function CanvasEraser() {
     if (!ctx) return;
 
     const s = stateRef.current;
+    const brush = makeBrush(BRUSH_SIZE);
 
     /* sizing (HiDPI) */
     const resize = () => {
@@ -135,22 +152,18 @@ export default function CanvasEraser() {
 
       ctx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0);
       ctx.globalCompositeOperation = "source-over";
-      
+
       // Create diagonal linear gradient matching the brand's --gradient-navy
       const grad = ctx.createLinearGradient(0, 0, s.w, s.h);
       grad.addColorStop(0, "#0b1428"); // maitrii-navy
       grad.addColorStop(1, "#182543"); // maitrii-navy-deep
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, s.w, s.h);
-
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = BRUSH_SIZE;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
     };
     resize();
 
-    /* erase a stroke from the last point to (cx, cy) */
+    /* erase from the last point to (cx, cy) by stamping the soft brush
+       along the segment — a gradual, faded reveal rather than a hard cutout */
     const eraseTo = (cx: number, cy: number) => {
       if (!s.active) {
         s.touchX = cx;
@@ -159,10 +172,19 @@ export default function CanvasEraser() {
       }
 
       ctx.globalCompositeOperation = "destination-out";
-      ctx.beginPath();
-      ctx.moveTo(s.touchX, s.touchY);
-      ctx.lineTo(cx, cy);
-      ctx.stroke();
+
+      const dx = cx - s.touchX;
+      const dy = cy - s.touchY;
+      const dist = Math.hypot(dx, dy);
+      const step = BRUSH_SIZE / 4;
+      const steps = Math.max(1, Math.round(dist / step));
+
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = s.touchX + dx * t;
+        const y = s.touchY + dy * t;
+        ctx.drawImage(brush, x - BRUSH_SIZE / 2, y - BRUSH_SIZE / 2, BRUSH_SIZE, BRUSH_SIZE);
+      }
 
       s.touchX = cx;
       s.touchY = cy;
@@ -189,26 +211,6 @@ export default function CanvasEraser() {
       s.active = false;
     };
 
-    /* auto-heal loop */
-    const heal = () => {
-      ctx.globalCompositeOperation = "source-over";
-      
-      // Draw matching gradient with healing opacity over the entire canvas
-      const healGrad = ctx.createLinearGradient(0, 0, s.w, s.h);
-      healGrad.addColorStop(0, `rgba(11, 20, 40, ${HEAL_ALPHA})`);
-      healGrad.addColorStop(1, `rgba(24, 37, 67, ${HEAL_ALPHA})`);
-      ctx.fillStyle = healGrad;
-      ctx.fillRect(0, 0, s.w, s.h);
-
-      ctx.globalCompositeOperation = "destination-out";
-      ctx.lineWidth = BRUSH_SIZE;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      s.raf = requestAnimationFrame(heal);
-    };
-    s.raf = requestAnimationFrame(heal);
-
     window.addEventListener("mousemove", onMove);
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
@@ -216,7 +218,6 @@ export default function CanvasEraser() {
     window.addEventListener("resize", resize);
 
     return () => {
-      cancelAnimationFrame(s.raf);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);

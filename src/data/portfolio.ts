@@ -63,15 +63,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     image: `${BANNER}/gendaPhool%20(1).png`,
   },
   {
-    title: "AI2GO",
-    category: "AI Platform",
-    description:
-      "AI-powered platform to automate tasks, generate insights, and enhance customer experience.",
-    technologies: ["React", "JavaScript", "HTML"],
-    results: "Scalable AI adoption",
-    image: `${BANNER}/ai2go.png`,
-  },
-  {
     title: "Meal Boy",
     category: "Food Delivery",
     description: "Food delivery platform with live order tracking and fast delivery.",
