@@ -9,6 +9,7 @@ import {
   ShoppingBag,
   Palette,
 } from "lucide-react";
+import FeatureCardGrid from "@/components/FeatureCardGrid";
 
 const OVERVIEW = [
   {
@@ -67,41 +68,23 @@ const OVERVIEW = [
   },
 ];
 
-/** Services page overview grid — reuses the .ai-service-card pattern from AIServices. */
+/** Services page overview grid. */
 export default function ServicesOverview() {
   return (
-    <section className="ai-services">
-      <div className="ai-section-header services-header-wide animate-fade-up">
-        <span className="mn ai-section-badge">
-          <span className="ai-section-dot animate-pulse" />
-          What We Do
-        </span>
-        <h2>Transform Your Business Idea with our Custom Technology Solutions</h2>
-        <p>
-          At our company, development is more than just writing code. We offer a
+    <FeatureCardGrid
+      sectionClassName="ai-services"
+      gridClassName="ai-services-grid"
+      cardClassName="ai-service-card"
+      headerClassName="services-header-wide"
+      eyebrow="What We Do"
+      heading="Transform Your Business Idea with our Custom Technology Solutions"
+      description="At our company, development is more than just writing code. We offer a
           comprehensive range of technology development services tailored to your
           needs. We focus on the entire product with the end user in mind, ensuring
           a seamless experience. Our feature ownership approach means our
           programmers not only implement new features but also guarantee their
-          stability throughout the delivery cycle.
-        </p>
-      </div>
-
-      <div className="ai-services-grid">
-        {OVERVIEW.map((service, index) => (
-          <div
-            className="ai-service-card animate-fade-up"
-            key={service.title}
-            style={{ animationDelay: `${index * 0.1}s`, opacity: 0 }}
-          >
-            <div className="ai-card-icon">
-              <service.icon />
-            </div>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+          stability throughout the delivery cycle."
+      items={OVERVIEW}
+    />
   );
 }

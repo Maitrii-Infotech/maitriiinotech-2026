@@ -1,4 +1,5 @@
 import { Brain, FileText, Eye, Sparkles, Layers, TrendingUp } from "lucide-react";
+import FeatureCardGrid from "@/components/FeatureCardGrid";
 
 const SERVICES = [
   {
@@ -42,31 +43,14 @@ const SERVICES = [
 /** "Our AI Services" — service capability grid. */
 export default function AIServices() {
   return (
-    <section className="ai-services">
-      <div className="ai-section-header animate-fade-up">
-        <span className="mn ai-section-badge">
-          <span className="ai-section-dot animate-pulse" />
-          Our AI Services
-        </span>
-        <h2>Let Your Creativity Flow</h2>
-        <p>Our AI development service takes care of the rest</p>
-      </div>
-
-      <div className="ai-services-grid">
-        {SERVICES.map((service, index) => (
-          <div
-            className="ai-service-card animate-fade-up"
-            key={service.title}
-            style={{ animationDelay: `${index * 0.1}s`, opacity: 0 }}
-          >
-            <div className="ai-card-icon">
-              <service.icon />
-            </div>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-          </div>
-        ))}
-      </div>
-    </section>
+    <FeatureCardGrid
+      sectionClassName="ai-services"
+      gridClassName="ai-services-grid"
+      cardClassName="ai-service-card"
+      eyebrow="Our AI Services"
+      heading="Let Your Creativity Flow"
+      description="Our AI development service takes care of the rest"
+      items={SERVICES}
+    />
   );
 }

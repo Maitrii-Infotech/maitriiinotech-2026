@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
+import { ArrowUpRight } from "lucide-react";
 import { LOGO } from "@/data/media";
 import ConsultButton from "@/components/ConsultButton";
 import { PRODUCTS } from "@/data/products";
@@ -180,6 +181,7 @@ export default function Navigation() {
                       rel="noopener noreferrer"
                     >
                       {child.label}
+                      <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
                     </Link>
                   ))}
                 </div>
@@ -239,6 +241,7 @@ export default function Navigation() {
                       onClick={closeMenu}
                     >
                       {child.label}
+                      <ArrowUpRight className="nav-dropdown-external-icon" size={14} aria-hidden="true" />
                     </Link>
                   ))}
                 </div>

@@ -305,8 +305,13 @@ export default function Testimonials() {
             <figure className="tst-slide" key={t.name}>
               <blockquote className="tst-quote">{t.quote}</blockquote>
               <figcaption className="tst-meta">
-                <span className="tst-name">{t.name}</span>
-                <span className="mn tst-role">{t.role}</span>
+                <span className="tst-avatar" aria-hidden="true">
+                  {t.name.charAt(0)}
+                </span>
+                <span className="tst-meta-text">
+                  <span className="tst-name">{t.name}</span>
+                  <span className="mn tst-role">{t.role}</span>
+                </span>
               </figcaption>
             </figure>
           ))}
