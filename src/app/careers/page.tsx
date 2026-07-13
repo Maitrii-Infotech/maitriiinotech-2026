@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import CareersHero from "@/components/CareersHero";
 import CareersBenefits from "@/components/CareersBenefits";
 import CareersPositions from "@/components/CareersPositions";
-import CareersCTA from "@/components/CareersCTA";
 
 export const metadata: Metadata = {
   title: "Careers | Maitrii Infotech",
@@ -16,7 +15,7 @@ export default function Careers() {
       <CareersHero />
       <CareersBenefits />
       <CareersPositions />
-      <CareersCTA />
+   
     </div>
   );
 }
