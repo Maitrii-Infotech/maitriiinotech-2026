@@ -615,6 +615,20 @@
     visibility: hidden;
   }
 
+  .hero2:not(.hero2--ready):not(.hero2--static)
+    :is(.hero2-line, .hero2-underline, .hero2-subtext, .hero2-actions) {
+    visibility: hidden;
+  }
+
+  /* faint tiled "MAITRII INFOTECH" watermark behind the headline */
+  .hero2-bg-text {
+    z-index: 0;
+    opacity: 0.5;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='580' height='100' viewBox='0 0 580 100'%3E%3Ctext x='0' y='66' font-family='Arial, sans-serif' font-weight='700' font-size='30' letter-spacing='3'%3E%3Ctspan fill='%23ffffff' fill-opacity='0.1'%3EMAITRII %3C/tspan%3E%3Ctspan fill='%23E63746' fill-opacity='0.65'%3EI%3C/tspan%3E%3Ctspan fill='%23ffffff' fill-opacity='0.1'%3ENFOTECH%3C/tspan%3E%3Ctspan fill='%23E63746' fill-opacity='0.65'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
   .hero ::selection {
     background: var(--maitrii-red);
     color: #fff;
@@ -1082,6 +1096,12 @@
     overflow: hidden;
   }
 
+  /* desktop already reveals every card via the pin/stack scroll — the
+     View More toggle only exists for the mobile stacked layout */
+  .services-viewmore {
+    display: none;
+  }
+
   .services #service-card-1 .service-card-inner {
     background: var(--gradient-coral);
     color: #fff;
@@ -1101,6 +1121,10 @@
   .services #service-card-5 .service-card-inner {
     background: var(--gradient-coral);
     color: #fff;
+  }
+  .services #service-card-6 .service-card-inner {
+    background: var(--gradient-navy);
+    color: var(--bg);
   }
 
   /* ---------- contact cta ---------- */
@@ -1407,10 +1431,41 @@
       display: none;
     }
 
+    .services .service-card-tech {
+      display: none;
+    }
+
     .services .service-card-img {
       aspect-ratio: 5/3;
       border: 0.2em solid var(--fg);
       border-radius: 1em;
+    }
+
+    /* mobile-only "View More" — AI Solutions + DevOps collapsed by default,
+       smooth open/close both ways via the grid-rows 0fr/1fr accordion trick */
+    .services-extra {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .services-extra--open {
+      grid-template-rows: 1fr;
+    }
+
+    .services-extra-inner {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 2em;
+    }
+
+    .services-viewmore {
+      display: inline-flex;
+      align-self: center;
+      margin-top: 1em;
+      border: none;
+      cursor: pointer;
     }
 
     .contact-cta {

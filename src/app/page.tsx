@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Hero2 from "@/components/Hero2";
 import AboutHero from "@/components/AboutHero";
 import FeaturedWork from "@/components/FeaturedWork";
 import StickyCols from "@/components/StickyCols";
@@ -10,7 +11,8 @@ import ContactSection from "@/components/ContactSection";
 export default function Home() {
   return (
     <div className="page home-page">
-      <Hero />
+      {/* <Hero /> */}
+      <Hero2 />
 
       {/* <AboutHero /> */}
       <WhyChooseUs />

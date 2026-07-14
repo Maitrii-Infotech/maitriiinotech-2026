@@ -202,7 +202,7 @@ export default function Footer() {
 
         {/* copyright */}
         <p className="relative font-rader text-xs uppercase tracking-widest text-white/60">
-          &copy; Maitrii Infotech // 2026
+          &copy; {new Date().getFullYear()} Maitrii Infotech Pvt. Ltd. All rights reserved.
         </p>
       </div>
     </footer>
