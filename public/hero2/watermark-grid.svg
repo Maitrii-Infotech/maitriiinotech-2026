@@ -166,7 +166,6 @@
   <text x="2320" y="1584"><tspan fill="#ffffff" fill-opacity="0.1">MAITRII </tspan><tspan fill="#E63746" fill-opacity="0.65">I</tspan><tspan fill="#ffffff" fill-opacity="0.1">NFOTECH</tspan><tspan fill="#E63746" fill-opacity="0.65">.</tspan></text>
  </g>
 
- <!-- the '2' coach: same x, same baseline, and sized to the same width as the
-      wordmark it replaces -->
+ <!-- the '2' coach: same x and baseline as the wordmark it replaces -->
  <text x="1160" y="834" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="46.5"><tspan fill="#ffffff" fill-opacity="0.45">maitrii</tspan><tspan fill="#E63746" fill-opacity="0.9">i</tspan><tspan fill="#ffffff" fill-opacity="0.45">nfotech</tspan><tspan fill="#E63746" fill-opacity="0.9">.</tspan></text>
 </svg>
