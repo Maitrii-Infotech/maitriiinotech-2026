@@ -1435,7 +1435,13 @@
       display: none;
     }
 
+    .services .service-card-content {
+      flex: none;
+    }
+
     .services .service-card-img {
+      flex: none;
+      width: 100%;
       aspect-ratio: 5/3;
       border: 0.2em solid var(--fg);
       border-radius: 1em;
