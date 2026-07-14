@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="46" viewBox="0 0 300 46" role="img" aria-label="maitrii infotech - Innovate Integrate Implement">
+  <title>maitrii infotech</title>
+
+  <!-- transparent bg — text only, blends into the watermark grid -->
+
+  <text x="150" y="26" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19">
+    <tspan fill="#ffffff" fill-opacity="0.55">maitrii</tspan><tspan fill="#E63746">i</tspan><tspan fill="#ffffff" fill-opacity="0.55">nfotech</tspan><tspan fill="#E63746">.</tspan>
+  </text>
+
+  <text x="150" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="6" letter-spacing="1.2" fill="#ffffff" fill-opacity="0.4">
+    Innovate &#183; Integrate &#183; Implement
+  </text>
+</svg>
