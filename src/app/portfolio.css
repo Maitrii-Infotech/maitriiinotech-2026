@@ -130,7 +130,7 @@
 
   /* ---------- navbar ---------- */
   nav {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
@@ -138,7 +138,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    z-index: 100;
+    z-index: 1000;
   }
 
   nav .logo {
@@ -374,6 +374,12 @@
   body:has(.portfolio-page) .cta-consult:hover,
   body:has(.careers-page) .cta-consult:hover {
     color: #fff;
+  }
+
+  /* Home page CTA — deeper red weight: same two brand tokens, dark stop
+     leading instead of trailing, so the idle pill reads more saturated. */
+  body:has(.home-page) .cta-consult {
+    background: linear-gradient(135deg, var(--maitrii-red-dark) 0%, var(--maitrii-red) 100%);
   }
 
   .cta-consult-roll {
@@ -5660,7 +5666,7 @@
     font-family: "Outfit", "rader", sans-serif;
     font-weight: 600;
     font-size: clamp(2.5rem, 8vw, 7rem);
-    text-transform: uppercase;
+    text-transform: lowercase;
     letter-spacing: 0.02em;
     color: var(--maitrii-navy);
     /* MUST stay 1 — opacity multiplies down the tree, so any value < 1 here

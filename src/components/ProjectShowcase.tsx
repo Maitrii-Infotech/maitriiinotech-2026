@@ -135,13 +135,13 @@ export default function ProjectShowcase() {
     const text = host.querySelector<HTMLElement>(".wgl-logo-bg-text");
 
     // Split into chars and re-apply the coral accent by index — the text is
-    // plain ("Maitrii Infotech", no markup) so SplitText can't misplace a
-    // nested tag across a word boundary. Chars (spaces excluded):
-    // M A I T R I I | I N F O T E C H — the "I" of "Infotech" is index 7.
+    // plain ("maitriiinfotech.", no markup, no space) so SplitText can't
+    // misplace a nested tag. Chars: m a i t r i i | i n f o t e c h . —
+    // the "i" of "infotech" is index 7, the trailing "." is index 15.
     const applyAccent = (el: HTMLElement) => {
       const s = new SplitText(el, { type: "chars", charsClass: "wgl-logo-bg-char" });
       s.chars.forEach((char, i) => {
-        char.classList.toggle("wgl-logo-bg-accent", i === 7);
+        char.classList.toggle("wgl-logo-bg-accent", i === 7 || i === 15);
       });
       return s;
     };
@@ -513,7 +513,7 @@ export default function ProjectShowcase() {
       {portalReady &&
         createPortal(
           <div className="wgl-logo-bg" ref={logoBgHostRef} aria-hidden>
-            <p className="wgl-logo-bg-text">Maitrii Infotech</p>
+            <p className="wgl-logo-bg-text">maitriiinfotech.</p>
           </div>,
           document.body,
         )}
