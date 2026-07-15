@@ -58,7 +58,7 @@ export default function Hero2() {
     >
       <div className="hero2-bg-text absolute inset-0" aria-hidden />
 
-      <div className="relative z-10 flex mt-8 flex-col gap-10">
+      <div className="relative z-10 flex mt-4 flex-col gap-10">
         <div className="flex flex-col mt- gap-6">
           <h2 className="font-rader text-4xl font-bold leading-none tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
             <span className="hero2-line block whitespace-nowrap">We Manage Your</span>
