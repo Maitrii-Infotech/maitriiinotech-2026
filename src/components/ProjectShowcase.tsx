@@ -513,7 +513,10 @@ export default function ProjectShowcase() {
       {portalReady &&
         createPortal(
           <div className="wgl-logo-bg" ref={logoBgHostRef} aria-hidden>
-            <p className="wgl-logo-bg-text">maitriiinfotech.</p>
+            <div className="wgl-logo-bg-frame">
+              <p className="wgl-logo-bg-text">maitriiinfotech.</p>
+              <p className="wgl-logo-bg-tagline">Innovate &middot; Integrate &middot; Implement</p>
+            </div>
           </div>,
           document.body,
         )}

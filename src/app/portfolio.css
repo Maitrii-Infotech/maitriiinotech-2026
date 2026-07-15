@@ -5662,6 +5662,22 @@
     opacity: 0;
   }
 
+  /* frame box around the wordmark — same treatment as the nav logo's own
+     rounded box (padding + solid bg + border-radius), scaled up to fit.
+     Nav's box has no border because it always sits over a dark hero; this
+     wordmark can land on the page's own white background, so a border is
+     added here to keep the rectangle visible against a same-color page. */
+  .wgl-logo-bg-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.6em 1.2em;
+    background-color: var(--bg);
+    border: 1.5px solid var(--maitrii-navy);
+    border-radius: 0.5em;
+  }
+
   .wgl-logo-bg-text {
     font-family: "Outfit", "rader", sans-serif;
     font-weight: 600;
@@ -5675,6 +5691,15 @@
        per-character in JS instead. */
     opacity: 1;
     text-align: center;
+  }
+
+  .wgl-logo-bg-tagline {
+    font-family: "supply-mono", monospace;
+    font-size: clamp(0.7rem, 1.2vw, 1rem);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--maitrii-navy);
+    opacity: 0.6;
   }
 
   @media (max-width: 1000px) {
