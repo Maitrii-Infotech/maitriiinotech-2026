@@ -5662,26 +5662,43 @@
     opacity: 0;
   }
 
-  /* frame box around the wordmark — same treatment as the nav logo's own
-     rounded box (padding + solid bg + border-radius), scaled up to fit.
-     Nav's box has no border because it always sits over a dark hero; this
-     wordmark can land on the page's own white background, so a border is
-     added here to keep the rectangle visible against a same-color page. */
+  /* no separate outer border — the rectangle IS the tagline's own flanking
+     lines, drawn as two SVG paths that start at the tagline and grow up
+     around the sides to enclose the wordmark (see .wgl-logo-bg-rect below). */
   .wgl-logo-bg-frame {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.3em;
-    padding: 0.6em 1.2em;
-    background-color: var(--bg);
-    border: 1.5px solid var(--maitrii-navy);
-    border-radius: 0.5em;
+    gap: clamp(0.4rem, 1vw, 0.85rem);
+    /* scaled with vw (same curve as the text below) instead of a fixed em —
+       a fixed em is relative to the 16px root, not this element's own huge
+       clamped font-size, so it read as barely-there padding (text crowding
+       the border) at desktop sizes despite looking fine at mobile sizes. */
+    padding: clamp(0.75rem, 1.8vw, 1.75rem) clamp(1.25rem, 3vw, 3rem);
+  }
+
+  .wgl-logo-bg-rect {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .wgl-logo-bg-rect-path {
+    fill: none;
+    stroke: var(--maitrii-navy);
+    stroke-width: clamp(2px, 0.35vw, 4px);
+    vector-effect: non-scaling-stroke;
   }
 
   .wgl-logo-bg-text {
     font-family: "Outfit", "rader", sans-serif;
     font-weight: 600;
     font-size: clamp(2.5rem, 8vw, 7rem);
+    line-height: 1.15;
     text-transform: lowercase;
     letter-spacing: 0.02em;
     color: var(--maitrii-navy);
@@ -5694,12 +5711,31 @@
   }
 
   .wgl-logo-bg-tagline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    gap: clamp(0.4em, 0.8vw, 0.6em);
     font-family: "supply-mono", monospace;
-    font-size: clamp(0.7rem, 1.2vw, 1rem);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-weight: 600;
+    font-size: clamp(0.65rem, 1vw, 0.85rem);
+    letter-spacing: 0.02em;
+    text-transform: none;
     color: var(--maitrii-navy);
-    opacity: 0.6;
+    opacity: 0.7;
+  }
+
+  .wgl-logo-bg-tagline-word {
+    display: inline-block;
+  }
+
+  .wgl-logo-bg-tagline-dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--maitrii-red);
+    flex: none;
   }
 
   @media (max-width: 1000px) {

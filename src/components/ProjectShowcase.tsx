@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import * as THREE from "three";
@@ -130,9 +131,42 @@ export default function ProjectShowcase() {
     const host = logoBgHostRef.current;
     if (!section || !host) return;
 
-    gsap.registerPlugin(ScrollTrigger, SplitText);
+    gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 
     const text = host.querySelector<HTMLElement>(".wgl-logo-bg-text");
+    const frame = host.querySelector<HTMLElement>(".wgl-logo-bg-frame");
+    const tagline = host.querySelector<HTMLElement>(".wgl-logo-bg-tagline");
+    const rectSvg = host.querySelector<SVGSVGElement>(".wgl-logo-bg-rect");
+    const rectLeft = host.querySelector<SVGPathElement>(".wgl-logo-bg-rect-path--left");
+    const rectRight = host.querySelector<SVGPathElement>(".wgl-logo-bg-rect-path--right");
+    const rectPaths = [rectLeft, rectRight].filter(Boolean) as SVGPathElement[];
+    const taglineWords = Array.from(
+      host.querySelectorAll<HTMLElement>(".wgl-logo-bg-tagline-word"),
+    );
+
+    // Build the two rectangle-outline paths from the LIVE measured geometry.
+    // viewBox is set to the frame's real pixel box (1:1, no aspect stretch),
+    // so DrawSVG's dash math stays undistorted. Each path starts AT the
+    // tagline (just outside "Innovate" on the left / "Implement" on the
+    // right, at the tagline's vertical centre — i.e. on the bottom edge),
+    // runs out to its bottom corner, up the side, and in across the top to
+    // dead centre. Drawn 0→100%, they grow out of the tagline, up around the
+    // wordmark, and meet/touch at the top-centre.
+    const buildRect = () => {
+      if (!frame || !tagline || !rectSvg || !rectLeft || !rectRight) return;
+      const fr = frame.getBoundingClientRect();
+      const tg = tagline.getBoundingClientRect();
+      const W = fr.width;
+      const H = fr.height;
+      if (!W || !H) return;
+      const gap = Math.max(10, W * 0.015); // breathing room text→line
+      const leftStart = tg.left - fr.left - gap;
+      const rightStart = tg.right - fr.left + gap;
+      const midY = tg.top - fr.top + tg.height / 2; // bottom edge sits on tagline
+      rectSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      rectLeft.setAttribute("d", `M ${leftStart} ${midY} L 0 ${midY} L 0 0 L ${W / 2} 0`);
+      rectRight.setAttribute("d", `M ${rightStart} ${midY} L ${W} ${midY} L ${W} 0 L ${W / 2} 0`);
+    };
 
     // Split into chars and re-apply the coral accent by index — the text is
     // plain ("maitriiinfotech.", no markup, no space) so SplitText can't
@@ -153,6 +187,9 @@ export default function ProjectShowcase() {
         gsap.set(text, { opacity: 1 });
       }
       gsap.set(host, { autoAlpha: 1 });
+      buildRect();
+      if (rectPaths.length) gsap.set(rectPaths, { drawSVG: "100%" });
+      if (taglineWords.length) gsap.set(taglineWords, { opacity: 1, y: 0 });
       return;
     }
 
@@ -162,6 +199,8 @@ export default function ProjectShowcase() {
     let split: SplitText | null = null;
     let tween: gsap.core.Tween | null = null;
     let visTrigger: ScrollTrigger | null = null;
+    let revealTl: gsap.core.Timeline | null = null;
+    let resizeObserver: ResizeObserver | null = null;
 
     document.fonts.ready.then(() => {
       if (cancelled) return;
@@ -178,6 +217,30 @@ export default function ProjectShowcase() {
         rotation: () => gsap.utils.random(-140, 140),
         opacity: 0.22,
       });
+
+      // The rectangle + tagline stay hidden while the name is still
+      // scattered. Once the chars have fully reconnected: the two rect
+      // paths draw outward from the tagline up the sides and across the top,
+      // "growing" a rectangle around the wordmark that meets at the
+      // top-centre — then the three tagline words reveal one at a time.
+      buildRect();
+      if (rectPaths.length) gsap.set(rectPaths, { drawSVG: "0%" });
+      if (taglineWords.length) gsap.set(taglineWords, { opacity: 0, y: 6 });
+
+      const tl = gsap.timeline({ paused: true });
+      if (rectPaths.length) {
+        tl.to(rectPaths, {
+          drawSVG: "100%",
+          duration: 0.8,
+          ease: "power2.inOut",
+        });
+      }
+      tl.to(
+        taglineWords,
+        { opacity: 1, y: 0, duration: 0.4, stagger: 0.18, ease: "power2.out" },
+        rectPaths.length ? "-=0.2" : 0,
+      );
+      revealTl = tl;
 
       // Visibility spans the section's time in view — end at "bottom bottom"
       // (section's bottom edge reaches the viewport's bottom edge), the exact
@@ -199,6 +262,17 @@ export default function ProjectShowcase() {
       // fully formed (and fading from faint/scattered up to full solid
       // color) by the section's own vertical midpoint — then hold steady
       // for the rest of the cards and the footer.
+      //
+      // The frame/divider/tagline reveal is driven by THIS SAME trigger's
+      // own progress (checked on every scroll-driven update) instead of a
+      // separate point-trigger keyed to "center center" — a second trigger
+      // computes that pixel boundary independently and can land a hair off
+      // from this one's "end", so landing scroll exactly on the boundary
+      // could cross this trigger's end without ever crossing the other
+      // one's start. Reading progress off the tween's own scrollTrigger
+      // can't drift out of sync with itself, and re-checks on every tick
+      // while scrolling continues past it either way.
+      let revealed = false;
       tween = gsap.to(chars, {
         x: 0,
         y: 0,
@@ -211,13 +285,44 @@ export default function ProjectShowcase() {
           start: "top bottom",
           end: "center center",
           scrub: 1,
+          onUpdate: (self) => {
+            if (self.progress >= 1 && !revealed) {
+              revealed = true;
+              revealTl?.play();
+            } else if (self.progress < 1 && revealed) {
+              revealed = false;
+              revealTl?.reverse();
+            }
+          },
         },
       });
+
+      // The section holds 14 project cards, each with its own <img> —
+      // late-loading images shift the section's height after ScrollTrigger's
+      // initial measurement, so its cached "center center" pixel goes stale
+      // (drifted ~9px in testing) and the reveal above can fire late/early.
+      // Re-measure whenever the section's actual height changes.
+      let resizeRAF = 0;
+      resizeObserver = new ResizeObserver(() => {
+        cancelAnimationFrame(resizeRAF);
+        resizeRAF = requestAnimationFrame(() => {
+          // rebuild the outline for the new box, then re-pin it to the
+          // current draw state so a resize can't leave it half-drawn or
+          // showing stale coordinates.
+          buildRect();
+          if (rectPaths.length) gsap.set(rectPaths, { drawSVG: revealed ? "100%" : "0%" });
+          ScrollTrigger.refresh();
+        });
+      });
+      resizeObserver.observe(section);
+      if (frame) resizeObserver.observe(frame);
     });
 
     return () => {
       cancelled = true;
+      resizeObserver?.disconnect();
       visTrigger?.kill();
+      revealTl?.kill();
       tween?.scrollTrigger?.kill();
       tween?.kill();
       split?.revert();
@@ -515,7 +620,24 @@ export default function ProjectShowcase() {
           <div className="wgl-logo-bg" ref={logoBgHostRef} aria-hidden>
             <div className="wgl-logo-bg-frame">
               <p className="wgl-logo-bg-text">maitriiinfotech.</p>
-              <p className="wgl-logo-bg-tagline">Innovate &middot; Integrate &middot; Implement</p>
+              <p className="wgl-logo-bg-tagline">
+                <span className="wgl-logo-bg-tagline-word">Innovate</span>
+                <span className="wgl-logo-bg-tagline-dot" aria-hidden />
+                <span className="wgl-logo-bg-tagline-word">Integrate</span>
+                <span className="wgl-logo-bg-tagline-dot" aria-hidden />
+                <span className="wgl-logo-bg-tagline-word">Implement</span>
+              </p>
+              {/* the "line beside the tagline" IS the rectangle — the two
+                  paths start at the tagline (just outside Innovate / just
+                  outside Implement) and draw out to the corners, up the
+                  sides, and in across the top to meet at top-centre,
+                  enclosing the wordmark. Geometry is computed in JS from the
+                  live measured box (see buildRect) so no aspect-stretch can
+                  distort the draw. */}
+              <svg className="wgl-logo-bg-rect" aria-hidden>
+                <path className="wgl-logo-bg-rect-path wgl-logo-bg-rect-path--left" />
+                <path className="wgl-logo-bg-rect-path wgl-logo-bg-rect-path--right" />
+              </svg>
             </div>
           </div>,
           document.body,

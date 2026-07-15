@@ -41,7 +41,7 @@ export default function Hero2() {
         // opacity snaps in fast — the bar keeps drawing rightward well after
         // it's already visible, decoupled durations (not a single synced tween)
         .to(underline, { opacity: 1, duration: 0.3, ease: "power1.out" }, "underline")
-        .to(underline, { scaleX: 1, duration: 1.5, ease: "power2.out" }, "underline+=0.1")
+        .to(underline, { scaleX: 1, duration: 3, ease: "power2.out" }, "underline+=0.1")
         .to(subtext, { y: 0, opacity: 1, duration: 0.6 }, "underline")
         .to(actions, { y: 0, opacity: 1, duration: 0.6 }, "underline+=0.2");
     });
