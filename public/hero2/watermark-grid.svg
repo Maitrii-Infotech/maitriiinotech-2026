@@ -202,8 +202,8 @@
   <circle cx="329" cy="829" r="4.5" fill="#ffffff" fill-opacity="0.1"/>
   <text x="420" y="834"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
   <circle cx="749" cy="829" r="4.5" fill="#ffffff" fill-opacity="0.1"/>
-  <text x="1260" y="834"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="1589" cy="829" r="4.5" fill="#ffffff" fill-opacity="0.1"/>
+  <text x="840" y="834"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
+  <circle cx="1169" cy="829" r="4.5" fill="#ffffff" fill-opacity="0.1"/>
   <text x="1680" y="834"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
   <circle cx="2009" cy="829" r="4.5" fill="#ffffff" fill-opacity="0.1"/>
   <text x="2100" y="834"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
@@ -391,7 +391,7 @@
  </g>
 
  <!-- the '2' coach: same x and baseline as the wordmark it replaces -->
- <text x="840" y="834" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="46.5"><tspan fill="#ffffff" fill-opacity="0.45">maitrii</tspan><tspan fill="#E63746" fill-opacity="0.9">i</tspan><tspan fill="#ffffff" fill-opacity="0.45">nfotech</tspan></text>
+ <text x="1260" y="834" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="46.5"><tspan fill="#ffffff" fill-opacity="0.45">maitrii</tspan><tspan fill="#E63746" fill-opacity="0.9">i</tspan><tspan fill="#ffffff" fill-opacity="0.45">nfotech</tspan></text>
  <!-- trailing dot drawn as a real circle — the Arial "." glyph reads squarish at this weight/size -->
- <circle cx="1169" cy="829" r="4.5" fill="#E63746" fill-opacity="0.9"/>
+ <circle cx="1589" cy="829" r="4.5" fill="#E63746" fill-opacity="0.9"/>
 </svg>
