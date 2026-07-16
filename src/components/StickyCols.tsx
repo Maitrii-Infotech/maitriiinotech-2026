@@ -15,12 +15,12 @@ const SLIDE_TEXT = [
     desc: "Smart fund allocation, real-time analytics, and secure transactions—everything a business needs to manage its finances.",
   },
   {
-    heading: "Enjoy the view through—the wide panoramic glass window",
-    desc: "Get closer to the desert nature than ever before and admire this unique, breathtaking landscape.",
+    heading: "FLEET & LOGISTICS — real-time tracking for every vehicle",
+    desc: "Live GPS tracking, route optimization, and maintenance alerts—keep every vehicle moving and on schedule.",
   },
   {
-    heading: "Enjoy the view through—the wide panoramic glass window",
-    desc: "Get closer to the desert nature than ever before and admire this unique, breathtaking landscape.",
+    heading: "CLINIC MANAGEMENT — smart care for growing practices",
+    desc: "Patient records, appointment scheduling, and doctor workflows—everything a clinic needs to focus on care.",
   },
 ];
 const MOBILE_SLIDES = [IMG1, IMG2, IMG3];
@@ -222,13 +222,13 @@ export default function StickyCols() {
         <div className="col col-3">
           <div className="col-content-wrapper">
             <h1 className="font-rader text-2xl font-bold leading-none">
-              Enjoy the view
+              Real-time fleet
               <br />
-              through—the wide
+              intelligence for
               <br />
-              panoramic glass
+              every vehicle,
               <br />
-              window
+              every mile
             </h1>
             <div
               className={`col-content-para flex items-center gap-4 justify-between ${
@@ -242,28 +242,28 @@ export default function StickyCols() {
                 <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
               </div>
               <p className="font-narrow text-[12px] font-medium">
-                Get closer to the desert nature than ever before
+                Live GPS tracking, route optimization, and maintenance
                 <br />
-                and admire this unique, breathtaking landscape.
+                alerts—keep every vehicle moving and on schedule.
               </p>
             </div>
           </div>
           <div className="col-content-wrapper-2">
             <h1 className="font-rader text-2xl font-bold leading-none">
-              Enjoy the view
+              Smart care,
               <br />
-              through—the wide
+              zero paperwork,
               <br />
-              panoramic glass
+              for growing
               <br />
-              window
+              clinics
             </h1>
             <div className="col-content-para flex items-center gap-4 justify-between">
               <div className="flex items-center gap-0 justify-center"></div>
               <p className={`font-narrow text-[12px] font-medium ${!reveal ? "mr-0" : "mr-6"}`}>
-                Get closer to the desert nature than ever before
+                Patient records, appointment scheduling, and doctor
                 <br />
-                and admire this unique, breathtaking landscape.
+                workflows—everything a clinic needs to focus on care.
               </p>
             </div>
           </div>
