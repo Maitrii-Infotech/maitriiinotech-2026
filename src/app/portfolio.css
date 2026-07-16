@@ -1793,6 +1793,18 @@
     transform: scale(1);
   }
 
+  /* card 2's second image is the Fleet & Logistics logo mark (transparent
+     SVG) — white card surface + contain fit so it isn't cropped by the
+     shared .col-img img { object-fit: cover } rule above */
+  .sticky-cols .col-2 .col-img-2 .col-img-wrapper {
+    background-color: #fff;
+  }
+
+  .sticky-cols .col-2 .col-img-2 .col-img-wrapper img {
+    object-fit: contain;
+    padding: 5rem;
+  }
+
   .sticky-cols .line {
     display: block;
     will-change: transform;

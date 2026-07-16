@@ -53,6 +53,93 @@
     overflow-x: clip;
   }
 
+  /* ---------------------- NAVBAR (single-page) ---------------------- */
+  .fl-nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.9rem 1.5rem;
+    /* opaque cream — over the dark hero a translucent bar swallowed the dark
+       logo/links + the red CTA (all blended into the hero) */
+    background: var(--fl-cream);
+    border-bottom: 1px solid rgba(20, 16, 15, 0.1);
+  }
+  @media (min-width: 768px) {
+    .fl-nav {
+      padding: 0.9rem 3rem;
+    }
+  }
+
+  .fl-nav-links {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  @media (min-width: 1000px) {
+    .fl-nav-links {
+      display: flex;
+    }
+  }
+  .fl-nav-link {
+    position: relative;
+    padding: 0.5em 0.9em;
+    font-size: 0.72rem;
+    color: rgba(20, 16, 15, 0.6);
+    border-radius: 999px;
+    transition: color 0.25s ease;
+  }
+  .fl-nav-link:hover {
+    color: var(--fl-ink);
+  }
+  .fl-nav-link--active {
+    color: var(--fl-red);
+  }
+  .fl-nav-link--active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.1em;
+    transform: translateX(-50%);
+    width: 0.35em;
+    height: 0.35em;
+    border-radius: 999px;
+    background: var(--fl-red);
+  }
+
+  .fl-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .fl-nav-back {
+    display: none;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 0.72rem;
+    color: rgba(20, 16, 15, 0.65);
+    transition: color 0.25s ease;
+  }
+  .fl-nav-back:hover {
+    color: var(--fl-red);
+  }
+  @media (min-width: 640px) {
+    .fl-nav-back {
+      display: inline-flex;
+    }
+  }
+
+  /* offset in-page anchors so the sticky nav doesn't cover section tops */
+  #overview,
+  #route,
+  #why,
+  #faq {
+    scroll-margin-top: 84px;
+  }
+
   /* ---------------------- HERO ---------------------- */
   .fl-hero {
     position: relative;

@@ -14,11 +14,12 @@ const STAGES = [
   { label: "ON SCHEDULE", top: "74%", left: "16%", rot: -5 },
 ];
 
-// Scattered sticker photos
+// Scattered sticker photos (the first two are brand-colored SVG logo marks
+// on a white card, like the Fundflick logo card; the third is a real photo)
 const PHOTOS = [
-  { src: "/img/fleet-logistics-1.png", top: "22%", left: "64%", rot: 7, w: "w-44" },
-  { src: "/img/fleet-logistics-2.png", top: "58%", left: "10%", rot: -6, w: "w-40" },
-  { src: "/img/contact-1.webp", top: "80%", left: "64%", rot: 9, w: "w-44" },
+  { src: "/img/fleet-logistics-1.svg", top: "22%", left: "64%", rot: 7, w: "w-44", logo: true },
+  { src: "/img/fleet-logistics-2.svg", top: "58%", left: "10%", rot: -6, w: "w-40", logo: true },
+  { src: "/img/contact-1.webp", top: "80%", left: "64%", rot: 9, w: "w-44", logo: false },
 ];
 
 export default function TruckJourney() {
@@ -158,7 +159,9 @@ export default function TruckJourney() {
             <img
               src={p.src}
               alt=""
-              className="w-full h-44 object-cover select-none pointer-events-none"
+              className={`w-full h-44 select-none pointer-events-none ${
+                p.logo ? "object-contain p-4" : "object-cover"
+              }`}
             />
           </div>
         </div>

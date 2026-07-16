@@ -36,6 +36,8 @@ export default function SmoothScroll() {
 
     let isMobile = window.innerWidth <= 900;
     let lenis = new Lenis(settings(isMobile));
+    // expose for programmatic anchor scrolling (fleet single-page nav)
+    (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
 
     const onScroll = () => ScrollTrigger.update();
     lenis.on("scroll", onScroll);
@@ -50,6 +52,7 @@ export default function SmoothScroll() {
       if (wasMobile !== isMobile) {
         lenis.destroy();
         lenis = new Lenis(settings(isMobile));
+        (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
         lenis.on("scroll", onScroll);
       }
     };
@@ -66,6 +69,7 @@ export default function SmoothScroll() {
       window.clearTimeout(refreshTimer);
       gsap.ticker.remove(raf);
       lenis.destroy();
+      delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
   }, [disabled]);
 

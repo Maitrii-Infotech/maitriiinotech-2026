@@ -396,7 +396,7 @@ export default function FleetExperience() {
       </section>
 
       {/* =================== MANIFEST + STATS =================== */}
-      <section className="fl-manifest">
+      <section className="fl-manifest" id="overview">
         <p className="fl-manifest-eyebrow mn">( Cargo Manifest )</p>
         <p className="fl-manifest-lead font-rader">
           {"A logistics cockpit built for dispatchers who need visibility — not guesswork."
@@ -432,7 +432,7 @@ export default function FleetExperience() {
       </section>
 
       {/* ===================== THE ROUTE ===================== */}
-      <section className="fl-route">
+      <section className="fl-route" id="route">
         <div className="fl-route-head">
           <p className="fl-route-eyebrow mn">( The Route )</p>
           <h2 className="fl-route-title font-rader">
@@ -500,7 +500,7 @@ export default function FleetExperience() {
       </section>
 
       {/* ===================== WHY ===================== */}
-      <section className="fl-why">
+      <section className="fl-why" id="why">
         <div className="fl-why-left">
           <p className="fl-why-eyebrow mn">( Why Fleet Intelligence )</p>
           <h2 className="fl-why-heading font-rader">
@@ -536,7 +536,7 @@ export default function FleetExperience() {
       </section>
 
       {/* ===================== FAQ ===================== */}
-      <section className="fl-faq">
+      <section className="fl-faq" id="faq">
         <p className="fl-faq-eyebrow mn">( FAQ )</p>
         <h2 className="fl-faq-title font-rader">Questions from the depot</h2>
         <div className="fl-faq-list">

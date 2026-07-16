@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
 const IMG1 = "/stickycols/fundflick-logo-card.svg";
-const IMG2 = "/stickycols/cap2-square.jpg";
+const IMG2 = "/img/fleet-logistics-1.svg";
 const IMG3 = "/stickycols/clinic-card.png";
 
 const SLIDE_TEXT = [
@@ -89,8 +89,7 @@ export default function StickyCols() {
             duration: 0.8,
           },
           "<"
-        )
-        .to(".col-img-2 img", { scale: 1.6, duration: 0.8 }, "<");
+        );
 
       tl.add(() => setReveal(false));
       tl.add(() => setReveal(true));
@@ -215,7 +214,7 @@ export default function StickyCols() {
           </div>
           <div className="col col-img-2 p-2">
             <div className="col-img-wrapper">
-              <img src={IMG2} alt="project" />
+              <img src={IMG2} alt="Fleet & Logistics" />
             </div>
           </div>
         </div>
