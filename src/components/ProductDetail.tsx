@@ -18,6 +18,7 @@ export default function ProductDetail({
   whyEyebrow,
   whyTitle,
   whySubtitle,
+  afterFeatures,
 }: {
   product: Product;
   others: Product[];
@@ -26,6 +27,7 @@ export default function ProductDetail({
   whyEyebrow?: string;
   whyTitle?: React.ReactNode;
   whySubtitle?: string;
+  afterFeatures?: React.ReactNode;
 }) {
   return (
     <>
@@ -114,6 +116,8 @@ export default function ProductDetail({
           ))}
         </div>
       </section>
+
+      {afterFeatures}
 
       {/* Why Choose Us Section */}
       {reasons && (

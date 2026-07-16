@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ProductDetail from "@/components/ProductDetail";
+import TruckJourney from "@/components/TruckJourney";
 import { PRODUCTS, getProductBySlug } from "@/data/products";
 
 export const metadata: Metadata = {
@@ -72,6 +73,7 @@ export default function FleetLogisticsPage() {
         }
         whySubtitle="An intelligent logistics cockpit designed to optimize trip routing, fuel spend, and driver operations."
         reasons={FLEET_REASONS}
+        afterFeatures={<TruckJourney />}
       />
     </div>
   );
