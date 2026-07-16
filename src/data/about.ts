@@ -61,4 +61,32 @@ export const LEADERSHIP_TEAM = [
     linkedin: "#",
     email: "utkarsh@maitriiinfotech.com",
   },
+    {
+
+      name: "Dileep Rajoriya",
+      role: "FullStack Developer",
+      bio: "Dileep is a skilled FullStack Developer with a passion for creating seamless user experiences. He excels in both front-end and back-end development, bringing innovative solutions to complex problems.",
+      image: "/ourTeam/deelip.png",
+      linkedin: "#",
+      email: "deelip.rajoriya@maitriiinfotech.com"
+    },
+
+
+  { 
+    name: "Anjali Jangid",
+    role: "FullStack Developer",
+    bio: "Anjali is a skilled FullStack Developer with a passion for creating seamless user experiences. She excels in both front-end and back-end development, bringing innovative solutions to complex problems.",
+    image: "/ourTeam/anjli.jpg",
+    linkedin: "#",
+    email: "anjali.jangid@maitriiinfotech.com"
+  },
+  { 
+    name: "Vishvajeet Shukla",
+    role: "FullStack Developer",
+    bio: "Vishvajeet is a talented FullStack Developer with expertise in building robust web applications. He is dedicated to delivering high-quality code and innovative solutions that enhance user experiences.",
+    image: "/ourTeam/vishvajeetshukla.in.png",
+    linkedin: "#",
+    email: "vishvajeet.shukla@maitriiinfotech.com"
+
+  }
 ];

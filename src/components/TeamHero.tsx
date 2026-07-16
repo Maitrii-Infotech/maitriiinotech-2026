@@ -9,11 +9,13 @@ import { User } from "lucide-react";
 // stay abstract brand-toned placeholders (no fake stock-photo "team").
 const CARD_DATA = [
   { tone: "navy" as const },
-  { tone: "coral" as const },
-  { tone: "navy" as const },
+ { image: "/ourTeam/deelip.png", name: "Dileep" },
+
+ {image:"/ourTeam/anjli.jpg",name:"Anjali Jangid"},
+
   { image: "/maitriiinfotechmedia/team/utkarsh-goyal.png", name: "Utkarsh Goyal" },
   { image: "/maitriiinfotechmedia/team/kanishk-goyal.jpg", name: "Kanishk Goyal" },
-  { tone: "navy" as const },
+  { image: "/ourTeam/vishvajeetshukla.in.png", name: "Vishvajeet Shukla" },
   { tone: "coral" as const },
   { tone: "navy" as const },
 ];
