@@ -167,6 +167,7 @@ export const PRODUCTS: Product[] = [
     summary:
       "A fleet and logistics management platform built for dispatchers and fleet owners who need visibility without the guesswork. Live GPS tracking, route optimization, and maintenance alerts keep vehicles moving and costs down.",
     tags: ["Logistics", "SaaS", "Real-Time Tracking"],
+    media: { type: "video", src: "/video/truckhero.mp4" },
     ctaTitle: "Ready to Take Control of Your Fleet?",
     ctaDescription:
       "Join fleet operators who trust our platform for real-time tracking, routing, and maintenance management.",

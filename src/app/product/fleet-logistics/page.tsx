@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import ProductDetail from "@/components/ProductDetail";
 import TruckJourney from "@/components/TruckJourney";
+import FleetLogisticsNavbar from "./FleetLogisticsNavbar";
 import { PRODUCTS, getProductBySlug } from "@/data/products";
+import "./fleet-logistics.css";
 
 export const metadata: Metadata = {
   title: "Fleet & Logistics | Maitrii Infotech",
@@ -56,7 +58,8 @@ export default function FleetLogisticsPage() {
   const others = PRODUCTS.filter((p) => p.slug !== "fleet-logistics");
 
   return (
-    <div className="page product-detail-page">
+    <div className="page product-detail-page fl-scope">
+      <FleetLogisticsNavbar />
       <ProductDetail
         product={product}
         others={others}

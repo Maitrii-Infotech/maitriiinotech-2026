@@ -1,0 +1,48 @@
+/* Fleet & Logistics product page — its own scoped 2-color palette (red +
+   cream only, matching the truck illustration), applied only inside
+   `.fl-scope`. Deliberate exception to the sitewide navy/red tokens, same
+   pattern as FUNDFLICK's `.ff-scope` — reuses the shared
+   ProductDetail/WhyChooseUs/Faq markup as-is, just shadows the CSS custom
+   properties those components already read (--maitrii-*, --gradient-*,
+   --bg/--bg2/--fg and their Tailwind --color-* twins), so no component
+   markup needs to change. The "navy" surface role maps to red instead of a
+   third dark color — only red + cream are theme colors here; black/white
+   stay plain neutrals for text, same as the rest of the site. */
+@layer components {
+  .fl-scope {
+    --fl-red: #ed2d2f;
+    --fl-cream: #fffefa;
+
+    /* portfolio.css raw tokens */
+    --bg: var(--fl-cream);
+    --bg2: var(--fl-cream);
+    --fg: #000000;
+    --maitrii-navy: var(--fl-red);
+    --maitrii-navy-deep: var(--fl-red);
+    --maitrii-red: var(--fl-red);
+    --maitrii-red-dark: var(--fl-red);
+    --gradient-navy: linear-gradient(135deg, var(--fl-red) 0%, var(--fl-red) 100%);
+    --gradient-coral: linear-gradient(135deg, var(--fl-red) 0%, var(--fl-red) 100%);
+
+    /* Tailwind @theme tokens (bg-maitrii-navy, text-maitrii-red, bg-bg ...) */
+    --color-bg: var(--fl-cream);
+    --color-bg2: var(--fl-cream);
+    --color-fg: #000000;
+    --color-maitrii-navy: var(--fl-red);
+    --color-maitrii-navy-deep: var(--fl-red);
+    --color-maitrii-red: var(--fl-red);
+    --color-maitrii-red-dark: var(--fl-red);
+
+    background: var(--fl-cream);
+  }
+
+  /* ConsultButton's white hover fill-rise vanishes on this cream surface —
+     same fix already applied to .portfolio-page / .careers-page. */
+  body:has(.fl-scope) .cta-consult::after {
+    background: var(--fl-red);
+  }
+
+  body:has(.fl-scope) .cta-consult:hover {
+    color: #fff;
+  }
+}

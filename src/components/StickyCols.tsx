@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import FundflickLogo from "@/app/product/fundflick/FundflickLogo";
 
 const IMG1 = "/stickycols/fundflick-card.png";
 const IMG2 = "/stickycols/cap2-square.jpg";
@@ -183,19 +184,20 @@ export default function StickyCols() {
         <div className="col col-1">
           <div className="col-content">
             <div className="col-content-wrapper">
-              <h1 className="font-rader text-2xl font-bold leading-none">
-                FUNDFLICK
-                <br />
-                smart fund
-                <br />
-                management for
-                <br />
-                modern businesses
-              </h1>
+              <div>
+                <FundflickLogo className="mb-5 h-8 w-auto text-maitrii-navy" />
+                <h1 className="font-rader text-2xl font-bold leading-none">
+                  smart fund
+                  <br />
+                  management for
+                  <br />
+                  modern businesses
+                </h1>
+              </div>
               <div className="col-content-para flex items-center gap-4 justify-between">
                 <div className="flex items-center gap-0 justify-center">
                   <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">1</h3>
-                  <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
+                  <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-navy/30">3</h3>
                 </div>
                 <p className={`font-narrow text-[12px] font-medium ${!reveal ? "mr-6" : "mr-0"}`}>
                   Smart fund allocation, real-time analytics, and secure

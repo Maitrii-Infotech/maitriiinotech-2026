@@ -9,14 +9,14 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
 
 // Stage "stickers" placed along the route (like city labels)
 const STAGES = [
-  { label: "GPS TRACKED", top: "20%", left: "8%", rot: -8 },
+  { label: "GPS TRACKED", top: "34%", left: "10%", rot: -8 },
   { label: "ROUTE OPTIMIZED", top: "46%", left: "66%", rot: 6 },
   { label: "ON SCHEDULE", top: "74%", left: "16%", rot: -5 },
 ];
 
 // Scattered sticker photos
 const PHOTOS = [
-  { src: "/img/fleet-logistics-1.png", top: "26%", left: "62%", rot: 7, w: "w-44" },
+  { src: "/img/fleet-logistics-1.png", top: "22%", left: "64%", rot: 7, w: "w-44" },
   { src: "/img/fleet-logistics-2.png", top: "58%", left: "10%", rot: -6, w: "w-40" },
   { src: "/img/contact-1.webp", top: "80%", left: "64%", rot: 9, w: "w-44" },
 ];
@@ -82,7 +82,7 @@ export default function TruckJourney() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[220vh] overflow-hidden bg-white"
+      className="relative w-full h-[220vh] overflow-hidden bg-bg"
       style={{ fontFamily: "var(--font-outfit), sans-serif" }}
     >
       {/* dashed road (fills the whole section) */}
@@ -95,7 +95,7 @@ export default function TruckJourney() {
         <path
           id="tj-path"
           d="M -80 220 C 360 80, 560 520, 860 470 S 1180 760, 700 1020 S 180 1320, 760 1500 S 1320 1680, 1560 1900"
-          stroke="#b91c1c"
+          stroke="var(--maitrii-red-dark)"
           strokeWidth="4"
           strokeLinecap="round"
           strokeDasharray="2 26"
@@ -115,14 +115,14 @@ export default function TruckJourney() {
 
       {/* ===== Intro copy (top) ===== */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-24 md:pt-32">
-        <span className="tj-rise inline-block rounded-full bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-[#b91c1c] shadow-md -rotate-3">
+        <span className="tj-rise inline-block rounded-full bg-white px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-maitrii-red-dark shadow-md -rotate-3">
           Fleet intelligence, live
         </span>
-        <h2 className="tj-rise mt-7 text-5xl sm:text-7xl md:text-8xl font-black uppercase leading-[0.9] tracking-tight text-[#1f1300]">
+        <h2 className="tj-rise mt-7 text-5xl sm:text-7xl md:text-8xl font-black uppercase leading-[0.9] tracking-tight text-black">
           Track your fleet, <br />
-          <span className="text-[#b91c1c]">mile by mile</span>
+          <span className="text-maitrii-red-dark">mile by mile</span>
         </h2>
-        <p className="tj-rise mt-7 max-w-md text-base sm:text-lg font-semibold leading-relaxed text-[#1f1300]">
+        <p className="tj-rise mt-7 max-w-md text-base sm:text-lg font-semibold leading-relaxed text-black">
           Live GPS tracking, smart route optimization, and maintenance alerts —
           Maitrii keeps every vehicle in your fleet visible and on schedule.
         </p>
@@ -136,7 +136,7 @@ export default function TruckJourney() {
           style={{ top: s.top, left: s.left, transform: `rotate(${s.rot}deg)` }}
         >
           <span
-            className="text-3xl sm:text-5xl font-black uppercase italic text-[#e11d48]"
+            className="text-3xl sm:text-5xl font-black uppercase italic text-maitrii-red"
             style={{
               textShadow:
                 "2px 2px 0 #fff, -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff",
@@ -166,10 +166,10 @@ export default function TruckJourney() {
 
       {/* ===== Outro (bottom) ===== */}
       <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-10 text-center px-6">
-        <h3 className="tj-rise text-4xl sm:text-6xl font-black uppercase leading-none text-[#1f1300]">
+        <h3 className="tj-rise text-4xl sm:text-6xl font-black uppercase leading-none text-black">
           Every Mile. Visible.
         </h3>
-        <p className="tj-rise mt-4 text-sm font-bold uppercase tracking-widest text-[#b91c1c]">
+        <p className="tj-rise mt-4 text-sm font-bold uppercase tracking-widest text-maitrii-red-dark">
           One cockpit, your entire fleet
         </p>
       </div>
