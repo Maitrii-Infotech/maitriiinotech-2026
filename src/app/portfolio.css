@@ -5692,6 +5692,40 @@
     color: var(--maitrii-red);
   }
 
+  .wgl-card__cta {
+    margin-top: 0.9rem;
+  }
+
+  .wgl-card__cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: "supply-mono", monospace;
+    font-size: clamp(0.7rem, 0.75vw, 0.8rem);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--maitrii-navy);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 2px;
+    transition: color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .wgl-card__cta-btn:hover {
+    color: var(--maitrii-red);
+    border-color: var(--maitrii-red);
+  }
+
+  .wgl-card__cta-icon {
+    width: 0.95em;
+    height: 0.95em;
+    transition: transform 0.3s ease;
+  }
+
+  .wgl-card__cta-btn:hover .wgl-card__cta-icon {
+    transform: translateX(4px);
+  }
+
   /* ── Fixed background wordmark — characters start scattered and converge
      into "Maitrii Infotech" as the section scrolls, sits behind the WebGL
      canvas so cards stay legible on top of it ── */

@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SERVICES } from "@/data/services";
 import { PRODUCTS } from "@/data/products";
-
-const SITE_URL = "https://maitrii.vercel.app";
+import { SITE_URL } from "@/lib/seo";
 
 const STATIC_ROUTES = [
   "",

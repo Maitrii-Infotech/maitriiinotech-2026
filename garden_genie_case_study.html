@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Garden Genie AI — Engineering Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:   #0A1A0D;
+    --green:    #15803D;
+    --signal:   #4ADE80;
+    --dim:      #1A2E1D;
+    --card-bg:  #F7FAF8;
+    --sand:     #F2EDE4;
+    --ink:      #1A2318;
+    --muted:    #5A7060;
+    --border:   #D5E3D8;
+    --white:    #FFFFFF;
+    --code-bg:  #0F1F12;
+    --mono:     'JetBrains Mono', monospace;
+    --display:  'Space Grotesk', sans-serif;
+    --body:     'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ───────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,26,13,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(74,222,128,0.12);
+    padding: 16px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 18px; font-weight: 700;
+    color: var(--signal);
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: rgba(255,255,255,0.45); font-weight: 400; }
+  .nav-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--signal);
+    background: rgba(74,222,128,0.12);
+    border: 1px solid rgba(74,222,128,0.25);
+    padding: 4px 10px; border-radius: 20px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* ── HERO ───────────────────────────────────── */
+  .hero {
+    background: var(--forest);
+    padding: 100px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 60% 100%, rgba(21,128,61,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 28px; height: 1px;
+    background: var(--signal);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--white);
+    max-width: 820px;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--signal);
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.55);
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 2px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 20px 28px;
+    border-radius: 4px;
+    min-width: 160px;
+  }
+  .hero-stat-val {
+    font-family: var(--display);
+    font-size: 32px; font-weight: 700;
+    color: var(--signal);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+
+  /* ── SECTION BASE ───────────────────────────── */
+  section { padding: 88px 48px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .section-lead {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 620px;
+    line-height: 1.75;
+    margin-bottom: 56px;
+  }
+
+  /* ── NOT A WRAPPER BANNER ───────────────────── */
+  .not-wrapper-banner {
+    background: var(--forest);
+    padding: 56px 48px;
+    text-align: center;
+  }
+  .not-wrapper-banner p {
+    font-family: var(--display);
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    max-width: 760px;
+    margin: 0 auto;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+  }
+  .not-wrapper-banner strong {
+    color: var(--signal);
+    font-weight: 700;
+  }
+
+  /* ── PIPELINE ───────────────────────────────── */
+  .pipeline-section { background: var(--sand); }
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .pipeline::before {
+    content: '';
+    position: absolute;
+    left: 30px; top: 32px; bottom: 32px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--signal) 0%, var(--green) 100%);
+    opacity: 0.4;
+  }
+  .pipeline-step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 28px;
+    padding: 32px 0;
+    align-items: flex-start;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .pipeline-step.visible { opacity: 1; transform: translateX(0); }
+  .pipeline-step:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .step-node {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--display);
+    font-size: 18px; font-weight: 700;
+    color: var(--signal);
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+    border: 2px solid rgba(74,222,128,0.3);
+  }
+  .step-body {}
+  .step-label {
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .step-title {
+    font-family: var(--display);
+    font-size: 20px; font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
+  }
+  .step-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 640px;
+    margin-bottom: 14px;
+  }
+  .step-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    background: rgba(21,128,61,0.08);
+    border: 1px solid rgba(21,128,61,0.2);
+    color: var(--green);
+    padding: 4px 10px; border-radius: 4px;
+  }
+  .step-tag + .step-tag { margin-left: 6px; }
+
+  /* ── CODE BLOCK ─────────────────────────────── */
+  .code-block {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin: 20px 0;
+    overflow-x: auto;
+    border: 1px solid rgba(74,222,128,0.1);
+    position: relative;
+  }
+  .code-block::before {
+    content: attr(data-label);
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(74,222,128,0.5);
+    display: block;
+    margin-bottom: 14px;
+  }
+  .code-block pre {
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.78);
+    white-space: pre;
+  }
+  .code-block .kw  { color: #4ADE80; }
+  .code-block .fn  { color: #86EFAC; }
+  .code-block .st  { color: #FCA5A5; }
+  .code-block .cm  { color: rgba(255,255,255,0.3); font-style: italic; }
+  .code-block .nu  { color: #FDE68A; }
+  .code-block .op  { color: rgba(255,255,255,0.45); }
+
+  /* ── DEPTH SECTIONS ─────────────────────────── */
+  .depth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .depth-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+  .depth-card:hover { border-color: rgba(21,128,61,0.4); }
+  .depth-card-icon {
+    width: 40px; height: 40px;
+    background: rgba(21,128,61,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .depth-card-icon svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 1.8; }
+  .depth-card h3 {
+    font-family: var(--display);
+    font-size: 17px; font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+  .depth-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── DECISION TABLE ─────────────────────────── */
+  .decision-section { background: var(--forest); }
+  .decision-section .section-title { color: var(--white); }
+  .decision-section .section-lead { color: rgba(255,255,255,0.45); }
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .comparison-table thead tr {
+    background: rgba(255,255,255,0.05);
+  }
+  .comparison-table th {
+    font-family: var(--display);
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 16px 24px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .th-wrapper { color: #F87171; }
+  .th-ours    { color: var(--signal); }
+  .th-layer   { color: rgba(255,255,255,0.35); }
+  .comparison-table td {
+    padding: 16px 24px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+  }
+  .comparison-table tr:last-child td { border-bottom: none; }
+  .comparison-table tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  .td-layer {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .td-wrapper {
+    color: rgba(248,113,113,0.75);
+    font-size: 13px;
+  }
+  .td-ours {
+    color: rgba(74,222,128,0.85);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── TECH STACK ─────────────────────────────── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .stack-pill {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stack-pill-cat {
+    font-family: var(--mono);
+    font-size: 9px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .stack-pill-name {
+    font-family: var(--display);
+    font-size: 14px; font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ── FEATURE HIGHLIGHT ──────────────────────── */
+  .highlight-block {
+    border-left: 3px solid var(--signal);
+    background: rgba(74,222,128,0.05);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .highlight-block p {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  .highlight-block strong { color: var(--green); }
+
+  /* ── EXPERTISE SUMMARY ──────────────────────── */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+  .expertise-cell {
+    background: var(--white);
+    padding: 28px;
+  }
+  .expertise-cell-domain {
+    font-family: var(--mono);
+    font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+  .expertise-cell-what {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ─────────────────────────────────── */
+  footer {
+    background: var(--forest);
+    padding: 40px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.3);
+    font-family: var(--mono);
+  }
+  footer .f-brand {
+    font-family: var(--display);
+    font-size: 15px; font-weight: 700;
+    color: var(--signal);
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .hero { padding: 64px 20px 56px; }
+    section { padding: 56px 20px; }
+    .depth-grid { grid-template-columns: 1fr; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .pipeline::before { left: 28px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pipeline-step { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    🌿 Garden Genie AI <span>/ Engineering Case Study</span>
+  </div>
+  <div class="nav-tag">v4.2.0 · Production</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="section-inner">
+    <div class="hero-eyebrow">Case Study · Plant Intelligence Platform</div>
+    <h1>Five layers of custom<br/>ML between a photo<br/>and a <em>diagnosis.</em></h1>
+    <p class="hero-sub">
+      Garden Genie AI is not a vision API with a prompt in front of it.
+      It is a purpose-trained object detection model, a computer vision preprocessing pipeline, a dual-AI cross-validation architecture, and a semantic fuzzy matching engine — deployed as a single production system.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">1</div>
+        <div class="hero-stat-label">Custom-trained<br/>YOLO model</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">10</div>
+        <div class="hero-stat-label">Annotated plant<br/>species</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">5</div>
+        <div class="hero-stat-label">Independent AI<br/>processing stages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">&lt;2s</div>
+        <div class="hero-stat-label">End-to-end<br/>analysis time</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">0</div>
+        <div class="hero-stat-label">Off-the-shelf<br/>wrappers used</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOT A WRAPPER BANNER -->
+<div class="not-wrapper-banner">
+  <p>
+    Calling this a "ChatGPT wrapper" is like calling an MRI machine
+    a "magnet with a display." <strong>The technology is in what happens between input and output</strong> — and every stage of that pipeline was built, trained, or engineered from scratch.
+  </p>
+</div>
+
+<!-- PIPELINE -->
+<section class="pipeline-section">
+  <div class="section-inner">
+    <div class="section-eyebrow">Architecture</div>
+    <h2 class="section-title">What actually happens between your photo and the result</h2>
+    <p class="section-lead">
+      Each stage is an independently engineered system. Remove any one and the product breaks. That is what architecture means.
+    </p>
+
+    <div class="pipeline">
+
+      <div class="pipeline-step">
+        <div class="step-node">01</div>
+        <div class="step-body">
+          <div class="step-label">Computer Vision · No API Required</div>
+          <div class="step-title">Smart Image Intelligence</div>
+          <p class="step-desc">
+            Every uploaded image is classified using edge density analysis — a classical computer vision technique using PIL's FIND_EDGES filter. Edge pixels above a threshold of 30 are counted; edge density above 0.15 (normalized over 10,000 pixels) identifies a close-up shot. Wide shots route differently than close-ups. This runs with zero API calls and zero latency.
+          </p>
+          <span class="step-tag">PIL FIND_EDGES</span>
+          <span class="step-tag">Density Threshold 0.15</span>
+          <span class="step-tag">LANCZOS Resampling</span>
+
+          <div class="code-block" data-label="image_utils.py — edge density classifier">
+<pre><span class="kw">def</span> <span class="fn">detect_image_type</span>(image_data: <span class="fn">bytes</span>) -> <span class="fn">str</span>:
+    <span class="cm"># Resize to 100×100 for fast analysis, convert to greyscale</span>
+    small_img = img.resize((<span class="nu">100</span>, <span class="nu">100</span>)).convert(<span class="st">'L'</span>)
+    edges = small_img.filter(ImageFilter.FIND_EDGES)
+
+    <span class="cm"># Count pixels with strong edge signal</span>
+    edge_pixels = <span class="fn">sum</span>(<span class="nu">1</span> <span class="kw">for</span> pixel <span class="kw">in</span> edges.getdata() <span class="kw">if</span> pixel > <span class="nu">30</span>)
+    edge_density = edge_pixels / <span class="nu">10000</span>  <span class="cm"># Normalised 0–1</span>
+
+    <span class="cm"># Close-ups show fine leaf texture → high edge density</span>
+    <span class="kw">return</span> <span class="st">"close_up"</span> <span class="kw">if</span> edge_density > <span class="nu">0.15</span> <span class="kw">else</span> <span class="st">"wide_view"</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="step-node">02</div>
+        <div class="step-body">
+          <div class="step-label">Custom ML · Trained from Annotated Data</div>
+          <div class="step-title">YOLO Plant Gatekeeper</div>
+          <p class="step-desc">
+            A custom-trained YOLOv8 model (<code style="font-family:var(--mono);font-size:12px;background:rgba(0,0,0,0.06);padding:1px 5px;border-radius:3px">best.pt</code>) runs inference on the best-selected image. Critically, YOLO does not identify the plant species — it acts as a binary guard: is there a plant in this image? If not, the request is killed immediately before any OpenAI API call is made. This protects cost, latency, and result quality simultaneously.
+          </p>
+          <span class="step-tag">YOLOv8 · best.pt</span>
+          <span class="step-tag">10 annotated species</span>
+          <span class="step-tag">Confidence max selection</span>
+
+          <div class="highlight-block">
+            <p>Training a domain-specific YOLO model required annotated image datasets for 10 Indian houseplant species under real household conditions — variable lighting, potted plants, partial occlusion, mixed backgrounds. The resulting <strong>learned feature weights</strong> are irreproducible without that training pipeline.</p>
+          </div>
+
+          <div class="code-block" data-label="analyze_service.py — YOLO gatekeeper">
+<pre>yolo_results = model(<span class="st">"/tmp/temp_detect.jpg"</span>, verbose=<span class="kw">False</span>)
+detections = yolo_results[<span class="nu">0</span>].boxes
+
+<span class="kw">if</span> <span class="fn">len</span>(detections) == <span class="nu">0</span>:
+    <span class="kw">return</span> {<span class="st">"success"</span>: <span class="kw">False</span>,
+            <span class="st">"error"</span>: <span class="st">"No plant detected in image"</span>}
+    <span class="cm"># ↑ Request stops here. No OpenAI call made.</span>
+
+<span class="cm"># Highest-confidence detection wins</span>
+confidences = detections.conf.cpu().numpy()
+best_det_idx = confidences.argmax()
+yolo_confidence = <span class="fn">float</span>(confidences[best_det_idx])
+yolo_class_name = model.names[<span class="fn">int</span>(detections.cls[best_det_idx].item())]</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="step-node">03</div>
+        <div class="step-body">
+          <div class="step-label">Dual-AI Cross-Validation · Independent Pipelines</div>
+          <div class="step-title">GPT-4o Plant Pathologist</div>
+          <p class="step-desc">
+            All uploaded images (not just the best one) are sent to GPT-4o independently — with no knowledge of what YOLO detected. Two AI systems, two independent verdicts. This is cross-validation borrowed from clinical diagnostics. Temperature is set to 0.0 — this is a measurement instrument, not a creative tool. Every run must produce the same output for the same input.
+          </p>
+          <span class="step-tag">GPT-4o vision</span>
+          <span class="step-tag">Temperature 0.0</span>
+          <span class="step-tag">10-species whitelist</span>
+          <span class="step-tag">70% confidence gate</span>
+
+          <div class="code-block" data-label="analyze_service.py — pathology prompt (excerpt)">
+<pre><span class="st">"""You are an expert plant pathologist specialising in Indian houseplants.
+
+SUPPORTED PLANTS (identify ONLY these 10):
+  Rosa · Dypsis lutescens · Hibiscus rosa-sinensis
+  Codiaeum variegatum · Spathiphyllum · Sansevieria trifasciata
+  Solanum lycopersicum · Ficus lyrata · Epipremnum aureum
+  Murraya koenigii
+
+RULES:
+  - Plant NOT in list OR confidence &lt;70% → return "Unknown"
+  - BE SPECIFIC: 'Nutrient deficiency' → name the NUTRIENT
+    (Iron / Nitrogen / Magnesium / Calcium / Phosphorus / Potassium)
+  - Evidence-based only. Do not hallucinate.
+"""</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="step-node">04</div>
+        <div class="step-body">
+          <div class="step-label">Post-Processing · Domain Rule Enforcement</div>
+          <div class="step-title">Nutrient Specificity & JSON Extraction</div>
+          <p class="step-desc">
+            After GPT-4o responds, a custom JSON extractor handles three output formats (clean JSON, markdown-fenced JSON, JSON embedded in prose). A second post-processing pass enforces domain rules: if the model returns a generic nutrient deficiency, the specific chemical symbol is resolved automatically. A farmer needs to know whether to buy an iron chelate or a nitrogen fertiliser — that distinction is clinically critical.
+          </p>
+          <span class="step-tag">Regex JSON extraction</span>
+          <span class="step-tag">Brace-matching parser</span>
+          <span class="step-tag">Chemical symbol resolution</span>
+
+          <div class="code-block" data-label="analyze_service.py — nutrient specificity enforcement">
+<pre><span class="kw">if</span> <span class="st">"nitrogen"</span> <span class="kw">in</span> disease_lower <span class="kw">and</span> <span class="st">"deficiency"</span> <span class="kw">in</span> disease_lower:
+    diagnosis[<span class="st">"disease_scientific_name"</span>] = <span class="st">"N (Nitrogen)"</span>
+<span class="kw">elif</span> <span class="st">"iron"</span> <span class="kw">in</span> disease_lower <span class="kw">and</span> <span class="st">"deficiency"</span> <span class="kw">in</span> disease_lower:
+    diagnosis[<span class="st">"disease_scientific_name"</span>] = <span class="st">"Fe (Iron)"</span>
+<span class="kw">elif</span> <span class="st">"magnesium"</span> <span class="kw">in</span> disease_lower <span class="kw">and</span> <span class="st">"deficiency"</span> <span class="kw">in</span> disease_lower:
+    diagnosis[<span class="st">"disease_scientific_name"</span>] = <span class="st">"Mg (Magnesium)"</span>
+<span class="cm"># ... Ca (Calcium), P (Phosphorus), K (Potassium)</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="pipeline-step">
+        <div class="step-node">05</div>
+        <div class="step-body">
+          <div class="step-label">Semantic Matching · Custom Similarity Engine</div>
+          <div class="step-title">Fuzzy Product Recommendation</div>
+          <p class="step-desc">
+            A custom two-phase similarity engine matches the AI diagnosis against a proprietary product database. Phase 1 tries scientific name + disease. Phase 2 falls back to common name + disease. Each comparison uses Python's SequenceMatcher (Ratcliff/Obershelp algorithm) with a 70% threshold. A faster second path uses RapidFuzz (C extension) with configurable disease/plant weighting (60%/40%). No external service is involved.
+          </p>
+          <span class="step-tag">SequenceMatcher</span>
+          <span class="step-tag">RapidFuzz (C extension)</span>
+          <span class="step-tag">2-phase fallback</span>
+          <span class="step-tag">In-memory cache</span>
+
+          <div class="code-block" data-label="products.py — two-phase fuzzy matching">
+<pre><span class="cm"># Phase 1: scientific name + disease → product DB</span>
+plant_sim = <span class="fn">calculate_similarity</span>(plant_scientific_name, product.scientific_name)
+disease_sim = <span class="fn">calculate_similarity</span>(disease_name, product.disease)
+combined = (plant_sim <span class="op">*</span> <span class="nu">0.5</span>) <span class="op">+</span> (disease_sim <span class="op">*</span> <span class="nu">0.5</span>)
+
+<span class="cm"># Phase 2 (fallback): common name + disease</span>
+<span class="kw">if</span> best_score <span class="op">&lt;</span> threshold <span class="kw">and</span> plant_common_name:
+    plant_sim = <span class="fn">calculate_similarity</span>(plant_common_name, product.scientific_name)
+    combined = (plant_sim <span class="op">*</span> <span class="nu">0.5</span>) <span class="op">+</span> (disease_sim <span class="op">*</span> <span class="nu">0.5</span>)
+
+<span class="kw">return</span> match <span class="kw">if</span> best_score <span class="op">>=</span> <span class="nu">0.70</span> <span class="kw">else</span> <span class="kw">None</span></pre>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ENGINEERING DEPTH -->
+<section style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Backend Engineering</div>
+    <h2 class="section-title">Production-grade infrastructure that makes AI usable at scale</h2>
+    <p class="section-lead">The AI is only as good as the system surrounding it. These are the engineering decisions that make Garden Genie AI reliable in production.</p>
+
+    <div class="depth-grid">
+      <div class="depth-card">
+        <div class="depth-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <h3>Parallel Async S3 Uploads</h3>
+        <p>All uploaded images are stored to AWS S3 simultaneously using <code style="font-family:var(--mono);font-size:12px">asyncio.gather()</code>. Sequential uploads would add N × upload_time to total latency. With gather, the overhead is always the time of a single upload regardless of image count.</p>
+      </div>
+
+      <div class="depth-card">
+        <div class="depth-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Non-Blocking Database Persistence</h3>
+        <p>Database writes never block the HTTP response. FastAPI's <code style="font-family:var(--mono);font-size:12px">BackgroundTasks</code> schedules the database insert <em>after</em> the response is already sent. Users receive their diagnosis result without waiting for any I/O.</p>
+      </div>
+
+      <div class="depth-card">
+        <div class="depth-card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3>PostgreSQL Connection Resilience</h3>
+        <p><code style="font-family:var(--mono);font-size:12px">pool_pre_ping=True</code>, keepalives (idle: 30s, interval: 10s, count: 5), and 1-hour connection recycling prevent the stale-connection 500 errors common with serverless PostgreSQL like Neon.</p>
+      </div>
+
+      <div class="depth-card">
+        <div class="depth-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>In-Memory Product Cache</h3>
+        <p>Products are loaded from PostgreSQL into a Python list at startup. Every product search scans in-memory rather than querying the database — sub-millisecond search time for any realistic catalog size, regardless of load.</p>
+      </div>
+
+      <div class="depth-card">
+        <div class="depth-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>OTP + JWT Authentication</h3>
+        <p>Mobile-first authentication via E2A SMS gateway for Indian numbers. OTP stored with 5-minute TTL, deleted on successful verification. Persistent JWT issued on verification — appropriate for mobile apps where session re-authentication is friction.</p>
+      </div>
+
+      <div class="depth-card">
+        <div class="depth-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h3>Excel Import with Fuzzy Plant Mapping</h3>
+        <p>Product database is seeded from Excel at startup. If a row has a common plant name but no scientific name, the system fuzzy-matches it against a Plant Map to resolve it automatically. Low-confidence matches are logged for human review; bad data is skipped, not inserted.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="decision-section">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:rgba(74,222,128,0.6)">The Wrapper Question — Answered Directly</div>
+    <h2 class="section-title">What a wrapper does vs. what this system does</h2>
+    <p class="section-lead">Layer by layer.</p>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th class="th-layer">Stage</th>
+          <th class="th-wrapper">A Generic Wrapper</th>
+          <th class="th-ours">Garden Genie AI</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-layer">Image Input</td>
+          <td class="td-wrapper">Accepts any image, forwards as-is</td>
+          <td class="td-ours">Classifies as close-up vs. wide-view using edge density analysis; applies type-aware LANCZOS optimisation; selects best image from multi-upload</td>
+        </tr>
+        <tr>
+          <td class="td-layer">Plant Detection</td>
+          <td class="td-wrapper">None. Sends all images to vision API regardless</td>
+          <td class="td-ours">Custom-trained YOLO model confirms plant presence; rejects non-plant images before any LLM call; returns class and confidence from learned weights</td>
+        </tr>
+        <tr>
+          <td class="td-layer">Species ID</td>
+          <td class="td-wrapper">Open-ended vision prompt, any output accepted</td>
+          <td class="td-ours">Whitelist of 10 species; 70% confidence gate; independent of YOLO result (cross-validation); structured JSON schema enforced</td>
+        </tr>
+        <tr>
+          <td class="td-layer">Disease Diagnosis</td>
+          <td class="td-wrapper">"What's wrong with this plant?" prompt</td>
+          <td class="td-ours">Structured pathology protocol: abiotic-first assessment, systemic vs. isolated damage, specific nutrient chemical symbols enforced in post-processing</td>
+        </tr>
+        <tr>
+          <td class="td-layer">AI Response</td>
+          <td class="td-wrapper">Free text displayed directly to user</td>
+          <td class="td-ours">JSON extracted via regex + brace-matching parser handling 3 output formats; schema validated; domain rules applied; temperature 0.0 for determinism</td>
+        </tr>
+        <tr>
+          <td class="td-layer">Product Match</td>
+          <td class="td-wrapper">None</td>
+          <td class="td-ours">Two-phase weighted fuzzy similarity engine (SequenceMatcher + RapidFuzz); 70% threshold; scientific-name-first with common-name fallback; in-memory product cache</td>
+        </tr>
+        <tr>
+          <td class="td-layer">Storage</td>
+          <td class="td-wrapper">None</td>
+          <td class="td-ours">Parallel async S3 uploads; PostgreSQL persistence via background task; UUID-tracked detection history per user</td>
+        </tr>
+        <tr>
+          <td class="td-layer">Auth</td>
+          <td class="td-wrapper">None or API key passthrough</td>
+          <td class="td-ours">SMS OTP via E2A gateway; JWT; dual endpoints (authenticated with YOLO + unauthenticated direct mode)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section style="background: var(--card-bg);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Technology</div>
+    <h2 class="section-title">Full-stack, production-deployed</h2>
+    <p class="section-lead">Every component chosen for reliability and correctness in the Indian market context.</p>
+
+    <div class="stack-grid">
+      <div class="stack-pill"><div class="stack-pill-cat">ML Model</div><div class="stack-pill-name">YOLOv8 (custom)</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Vision AI</div><div class="stack-pill-name">GPT-4o</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Backend</div><div class="stack-pill-name">FastAPI + Uvicorn</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Language</div><div class="stack-pill-name">Python 3.11</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Database</div><div class="stack-pill-name">Neon PostgreSQL</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">ORM</div><div class="stack-pill-name">SQLAlchemy</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Image Storage</div><div class="stack-pill-name">AWS S3</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Compute</div><div class="stack-pill-name">AWS EC2 (Ubuntu)</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Containers</div><div class="stack-pill-name">Docker + Compose</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Mobile</div><div class="stack-pill-name">React Native 0.81</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Mobile SDK</div><div class="stack-pill-name">Expo SDK 54</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">JS Engine</div><div class="stack-pill-name">Hermes</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Image Processing</div><div class="stack-pill-name">Pillow (PIL)</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Fuzzy Match</div><div class="stack-pill-name">RapidFuzz</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">SMS / OTP</div><div class="stack-pill-name">E2A Gateway</div></div>
+      <div class="stack-pill"><div class="stack-pill-cat">Auth</div><div class="stack-pill-name">JWT (python-jose)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE SUMMARY -->
+<section style="background: var(--white);">
+  <div class="section-inner">
+    <div class="section-eyebrow">Expertise Map</div>
+    <h2 class="section-title">Domains of engineering expertise demonstrated</h2>
+
+    <div class="expertise-grid">
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">Machine Learning</div>
+        <div class="expertise-cell-what">Custom YOLO model trained on 10 annotated Indian plant species with domain-specific visual conditions</div>
+      </div>
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">Object Detection</div>
+        <div class="expertise-cell-what">YOLO deployed as binary gatekeeper — separates detection from classification with highest-confidence box selection</div>
+      </div>
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">Computer Vision</div>
+        <div class="expertise-cell-what">Edge density analysis (FIND_EDGES + pixel counting) for image type classification with zero API dependency</div>
+      </div>
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">Prompt Engineering</div>
+        <div class="expertise-cell-what">Zero-temperature structured pathology prompt with species whitelist, confidence gate, and domain constraints enforced in post-processing</div>
+      </div>
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">AI Architecture</div>
+        <div class="expertise-cell-what">Dual-model cross-validation: YOLO and GPT-4o run independently; confirmation bias eliminated by design</div>
+      </div>
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">NLP / Fuzzy Matching</div>
+        <div class="expertise-cell-what">Two-phase weighted similarity engine using SequenceMatcher and RapidFuzz with calibrated threshold and fallback strategy</div>
+      </div>
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">Backend Engineering</div>
+        <div class="expertise-cell-what">FastAPI with Domain Driven Design: async S3 uploads, background DB writes, connection pooling with keepalives</div>
+      </div>
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">Data Engineering</div>
+        <div class="expertise-cell-what">Excel import pipeline with fuzzy scientific name resolution, confidence thresholds, and unmapped-plant logging</div>
+      </div>
+      <div class="expertise-cell">
+        <div class="expertise-cell-domain">Mobile Engineering</div>
+        <div class="expertise-cell-what">React Native with guided two-shot capture, SVG circular progress animation, client-side fuzzy plant validation, and staged result reveal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">🌿 Garden Genie AI</div>
+  <p>v4.2.0 · Production · hydrofarmtech.com</p>
+</footer>
+
+<script>
+  // Scroll-triggered pipeline reveal
+  const steps = document.querySelectorAll('.pipeline-step');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(steps).indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  steps.forEach(step => observer.observe(step));
+</script>
+
+</body>
+</html>

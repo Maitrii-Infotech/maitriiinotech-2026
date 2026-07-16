@@ -677,6 +677,21 @@ export default function ProjectShowcase() {
                 <span className="wgl-card__result-label">Result:</span>
                 <span className="wgl-card__result-val">{project.results}</span>
               </div>
+              {project.link && (
+                <div className="wgl-card__cta">
+                  <a
+                    href={project.link}
+                    target={project.link.startsWith("http") || project.link.includes("gardengenai") ? "_blank" : "_self"}
+                    rel="noopener noreferrer"
+                    className="wgl-card__cta-btn"
+                  >
+                    <span>
+                      {project.link.startsWith("http") ? "Visit Website" : "View Case Study"}
+                    </span>
+                    <ArrowRight className="wgl-card__cta-icon" />
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         ))}

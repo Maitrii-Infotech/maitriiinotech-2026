@@ -1,0 +1,697 @@
+/* Clinic Management — light theme, strictly 3 colors: white (bg), black (text),
+   and one accent #5b84d8. Neutrals are black/white at reduced alpha only (no new
+   hues). Its own component set (ClinicExperience.tsx + ClinicNavbar.tsx). The
+   `.cl-scope` block shadows the sitewide tokens so shared bits (ConsultButton,
+   navbar) stay on-palette. All in @layer components so utilities still win. */
+@layer components {
+  .cl-scope {
+    --cl-accent: #5b84d8;
+    --cl-accent-deep: #3f66c0; /* same hue, darker — for gradients/hover only */
+    --cl-ink: #000000;
+    --cl-bg: #ffffff;
+    --cl-line: rgba(0, 0, 0, 0.12);
+    --cl-tint: rgba(91, 132, 216, 0.07); /* accent wash */
+
+    /* portfolio.css raw tokens (ConsultButton, navbar) */
+    --bg: var(--cl-bg);
+    --bg2: var(--cl-bg);
+    --fg: var(--cl-ink);
+    --maitrii-navy: var(--cl-accent);
+    --maitrii-navy-deep: var(--cl-accent-deep);
+    --maitrii-red: var(--cl-accent);
+    --maitrii-red-dark: var(--cl-accent-deep);
+    --gradient-navy: linear-gradient(135deg, var(--cl-accent) 0%, var(--cl-accent-deep) 100%);
+    --gradient-coral: linear-gradient(135deg, var(--cl-accent) 0%, var(--cl-accent-deep) 100%);
+
+    /* Tailwind @theme twins */
+    --color-bg: var(--cl-bg);
+    --color-bg2: var(--cl-bg);
+    --color-fg: var(--cl-ink);
+    --color-maitrii-navy: var(--cl-accent);
+    --color-maitrii-navy-deep: var(--cl-accent-deep);
+    --color-maitrii-red: var(--cl-accent);
+    --color-maitrii-red-dark: var(--cl-accent-deep);
+
+    background: var(--cl-bg);
+    color: var(--cl-ink);
+  }
+
+  .cl-experience {
+    background: var(--cl-bg);
+    color: var(--cl-ink);
+    overflow-x: clip;
+  }
+
+  /* ConsultButton on the white surfaces — keep an accent fill-rise (the default
+     white rise would make the button vanish). */
+  body:has(.cl-scope) .cta-consult::after {
+    background: var(--cl-accent-deep);
+  }
+  body:has(.cl-scope) .cta-consult:hover {
+    color: #fff;
+  }
+
+  /* ---------------------- NAVBAR ---------------------- */
+  .cl-nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.9rem 1.5rem;
+    background: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid var(--cl-line);
+    backdrop-filter: blur(10px);
+  }
+  @media (min-width: 768px) {
+    .cl-nav {
+      padding: 0.9rem 3rem;
+    }
+  }
+  .cl-nav-logo {
+    filter: none; /* dark logo reads on white */
+  }
+  .cl-nav-links {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  @media (min-width: 1000px) {
+    .cl-nav-links {
+      display: flex;
+    }
+  }
+  .cl-nav-link {
+    position: relative;
+    padding: 0.5em 0.9em;
+    font-size: 0.72rem;
+    color: rgba(0, 0, 0, 0.55);
+    border-radius: 999px;
+    transition: color 0.25s ease;
+  }
+  .cl-nav-link:hover {
+    color: var(--cl-ink);
+  }
+  .cl-nav-link--active {
+    color: var(--cl-accent);
+  }
+  .cl-nav-link--active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.1em;
+    transform: translateX(-50%);
+    width: 0.35em;
+    height: 0.35em;
+    border-radius: 999px;
+    background: var(--cl-accent);
+  }
+  .cl-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .cl-nav-back {
+    display: none;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 0.72rem;
+    color: rgba(0, 0, 0, 0.55);
+    transition: color 0.25s ease;
+  }
+  .cl-nav-back:hover {
+    color: var(--cl-accent);
+  }
+  @media (min-width: 640px) {
+    .cl-nav-back {
+      display: inline-flex;
+    }
+  }
+
+  #overview,
+  #capabilities,
+  #why,
+  #faq {
+    scroll-margin-top: 84px;
+  }
+
+  /* shared eyebrow / outline button */
+  .cl-eyebrow,
+  .cl-eyebrow--ink {
+    color: var(--cl-accent);
+    letter-spacing: 0.08em;
+  }
+  .cl-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.9em 1.5em;
+    border: 1px solid var(--cl-line);
+    border-radius: 999px;
+    color: var(--cl-ink);
+    font-size: 0.8rem;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .cl-outline-btn:hover {
+    background: var(--cl-tint);
+    border-color: var(--cl-accent);
+    color: var(--cl-accent);
+  }
+  /* used inside the accent CTA panel (dark surface) */
+  .cl-outline-btn--light {
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #fff;
+  }
+  .cl-outline-btn--light:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #fff;
+    color: #fff;
+  }
+
+  /* ---------------------- HERO ---------------------- */
+  .cl-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--cl-bg);
+  }
+  .cl-hero-media {
+    position: absolute;
+    inset: -8% 0;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.9;
+  }
+  /* white wash so black text reads over the footage */
+  .cl-hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(85% 70% at 80% 6%, var(--cl-tint), transparent 55%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.72) 45%, var(--cl-bg) 100%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.35) 55%, transparent 100%);
+  }
+  .cl-hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 78%);
+    opacity: 0.6;
+  }
+  .cl-hero-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    --mx: 720;
+    --my: 300;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at calc(var(--mx) * 1px) calc(var(--my) * 1px),
+      rgba(91, 132, 216, 0.16),
+      transparent 68%
+    );
+  }
+
+  .cl-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem 0;
+  }
+  .cl-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.5em 1.1em;
+    color: var(--cl-ink);
+    border: 1px solid var(--cl-line);
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .cl-hero-badge-pulse {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 999px;
+    background: var(--cl-accent);
+    box-shadow: 0 0 0 0 rgba(91, 132, 216, 0.7);
+    animation: cl-pulse 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  @keyframes cl-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(91, 132, 216, 0.5); }
+    70% { box-shadow: 0 0 0 0.7em rgba(91, 132, 216, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(91, 132, 216, 0); }
+  }
+  .cl-hero-title {
+    margin: 0.4em 0 0;
+    font-size: clamp(3rem, 9vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--cl-ink);
+  }
+  .cl-hero-line {
+    display: block;
+    overflow: hidden;
+  }
+  .cl-hero-line > span {
+    display: block;
+  }
+  .cl-hero-sub {
+    margin-top: 1.5rem;
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.4vw, 1.35rem);
+    line-height: 1.5;
+    color: rgba(0, 0, 0, 0.68);
+  }
+  .cl-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.4rem;
+  }
+  .cl-hero-ecg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 100%;
+    height: 120px;
+    color: var(--cl-accent);
+    filter: drop-shadow(0 0 5px rgba(91, 132, 216, 0.4));
+  }
+  .cl-hero-ecg-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--cl-accent);
+    box-shadow: 0 0 12px 3px rgba(91, 132, 216, 0.6);
+    pointer-events: none;
+  }
+
+  /* ---------------------- INTRO + STATS ---------------------- */
+  .cl-intro {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(5rem, 10vw, 9rem) 2rem clamp(2rem, 5vw, 4rem);
+  }
+  .cl-lead {
+    margin-top: 1rem;
+    max-width: 22ch;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    color: var(--cl-ink);
+  }
+  .cl-word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    margin-right: 0.28em;
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+  }
+  .cl-word {
+    display: inline-block;
+  }
+  .cl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-top: 2rem;
+  }
+  .cl-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5em 1em;
+    color: var(--cl-ink);
+    border: 1px solid var(--cl-line);
+    border-radius: 999px;
+  }
+  .cl-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--cl-line);
+  }
+  .cl-stat-value {
+    display: flex;
+    align-items: baseline;
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    line-height: 1;
+    color: var(--cl-ink);
+  }
+  .cl-stat-suffix {
+    font-size: 0.5em;
+    margin-left: 0.05em;
+    color: var(--cl-accent);
+  }
+  .cl-stat-label {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  /* ---------------------- DIVIDER ---------------------- */
+  .cl-divider {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    color: var(--cl-accent);
+  }
+  .cl-divider svg {
+    width: 100%;
+    height: 60px;
+    filter: drop-shadow(0 0 3px rgba(91, 132, 216, 0.3));
+  }
+
+  /* ---------------------- CAPABILITIES (bento) ---------------------- */
+  .cl-cap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(3rem, 6vw, 5rem) 2rem clamp(4rem, 8vw, 7rem);
+  }
+  .cl-cap-head {
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .cl-cap-title {
+    margin-top: 0.4rem;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--cl-ink);
+  }
+  .cl-bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .cl-bento-card {
+    position: relative;
+    overflow: hidden;
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    background: var(--cl-bg);
+    border: 1px solid var(--cl-line);
+    box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease,
+      box-shadow 0.4s ease;
+  }
+  .cl-bento-card--wide {
+    grid-column: span 2;
+  }
+  .cl-bento-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cl-accent);
+    box-shadow: 0 26px 50px -28px rgba(91, 132, 216, 0.55);
+  }
+  .cl-bento-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3em;
+    height: 3em;
+    border-radius: 0.9em;
+    color: var(--cl-accent);
+    background: var(--cl-tint);
+    border: 1px solid rgba(91, 132, 216, 0.25);
+  }
+  .cl-bento-icon svg {
+    width: 1.5em;
+    height: 1.5em;
+  }
+  .cl-bento-title {
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    color: var(--cl-ink);
+  }
+  .cl-bento-desc {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: rgba(0, 0, 0, 0.62);
+    max-width: 52ch;
+  }
+  .cl-bento-mark {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -1.5rem;
+    width: 8rem;
+    height: 8rem;
+    color: rgba(91, 132, 216, 0.07);
+    pointer-events: none;
+  }
+
+  /* ---------------------- WHY (accent-wash band) ---------------------- */
+  .cl-why {
+    background: var(--cl-tint);
+    color: var(--cl-ink);
+    padding: clamp(4rem, 8vw, 8rem) 2rem;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    max-width: 1400px;
+    margin: 0 auto;
+    border-radius: 2rem;
+  }
+  .cl-why-head {
+    position: sticky;
+    top: 6rem;
+    height: max-content;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .cl-why-title {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 0.98;
+    color: var(--cl-ink);
+  }
+  .cl-why-sub {
+    max-width: 40ch;
+    color: rgba(0, 0, 0, 0.6);
+  }
+  .cl-why-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .cl-why-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--cl-line);
+  }
+  .cl-why-row:last-child {
+    border-bottom: 1px solid var(--cl-line);
+  }
+  .cl-why-num {
+    color: var(--cl-accent);
+    padding-top: 0.5em;
+    flex-shrink: 0;
+  }
+  .cl-why-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3em;
+    height: 3em;
+    flex-shrink: 0;
+    border-radius: 0.9em;
+    color: var(--cl-accent);
+    background: var(--cl-bg);
+    border: 1px solid rgba(91, 132, 216, 0.25);
+  }
+  .cl-why-icon svg {
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .cl-why-row-title {
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    color: var(--cl-ink);
+  }
+  .cl-why-row-desc {
+    margin-top: 0.4em;
+    max-width: 48ch;
+    color: rgba(0, 0, 0, 0.62);
+  }
+
+  /* ---------------------- FAQ ---------------------- */
+  .cl-faq {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(4rem, 7vw, 7rem) 2rem;
+    text-align: center;
+  }
+  .cl-faq-title {
+    margin-top: 0.4rem;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--cl-ink);
+  }
+  .cl-faq-list {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: left;
+  }
+  .cl-faq-item {
+    border: 1px solid var(--cl-line);
+    border-radius: 1.25rem;
+    background: var(--cl-bg);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .cl-faq-item--open {
+    background: var(--cl-tint);
+    border-color: var(--cl-accent);
+  }
+  .cl-faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.35rem 1.5rem;
+    text-align: left;
+    font-size: 1.1rem;
+    color: var(--cl-ink);
+  }
+  .cl-faq-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--cl-line);
+    color: var(--cl-accent);
+    transition: transform 0.3s ease;
+  }
+  .cl-faq-item--open .cl-faq-icon {
+    transform: rotate(135deg);
+    border-color: var(--cl-accent);
+  }
+  .cl-faq-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .cl-faq-a-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+  .cl-faq-item--open .cl-faq-a-wrap {
+    grid-template-rows: 1fr;
+  }
+  .cl-faq-a {
+    overflow: hidden;
+    margin: 0 1.5rem;
+    color: rgba(0, 0, 0, 0.66);
+    line-height: 1.6;
+  }
+  .cl-faq-item--open .cl-faq-a {
+    padding-bottom: 1.35rem;
+  }
+
+  /* ---------------------- CTA (accent panel) ---------------------- */
+  .cl-cta {
+    display: flex;
+    justify-content: center;
+    padding: clamp(2rem, 5vw, 4rem) 2rem clamp(4rem, 8vw, 7rem);
+  }
+  .cl-cta-inner {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
+    text-align: center;
+    border-radius: 2rem;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--cl-accent) 0%, var(--cl-accent-deep) 100%);
+    color: #fff;
+  }
+  .cl-cta-pulse {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 1.25rem;
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .cl-cta-pulse svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .cl-cta-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: #fff;
+  }
+  .cl-cta-sub {
+    max-width: 48ch;
+    margin: 1rem auto 0;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .cl-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  /* ConsultButton on the accent panel — flip to a white pill (an accent pill
+     would vanish), ink fill-rise on hover. Beats the cream-surface fix above. */
+  .cl-scope .cl-cta .cta-consult {
+    background: #fff;
+    color: var(--cl-accent);
+  }
+  .cl-scope .cl-cta .cta-consult::after {
+    background: var(--cl-ink);
+  }
+  .cl-scope .cl-cta .cta-consult:hover {
+    color: #fff;
+  }
+
+  /* ---------------------- responsive ---------------------- */
+  @media (max-width: 1000px) {
+    .cl-bento {
+      grid-template-columns: 1fr;
+    }
+    .cl-bento-card--wide {
+      grid-column: auto;
+    }
+    .cl-why {
+      grid-template-columns: 1fr;
+      border-radius: 0;
+    }
+    .cl-why-head {
+      position: static;
+    }
+  }
+}

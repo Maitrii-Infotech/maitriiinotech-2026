@@ -9,9 +9,28 @@ export type PortfolioProject = {
   technologies: string[];
   results: string;
   image: string;
+  link?: string;
 };
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    title: "Lamsor Exports",
+    category: "Web Development",
+    description: "Premium international exporter platform for dehydrated products, spices, and agricultural goods.",
+    technologies: ["Next.js", "AWS S3", "Tailwind CSS"],
+    results: "Seamless global supply chain presence",
+    image: `${BANNER}/lamsorexport.avif`,
+    link: "https://www.lamsorexports.com/",
+  },
+  {
+    title: "Aakhri Pal",
+    category: "Web Platform",
+    description: "Online end-of-life planning and legacy documentation platform helping families secure documents, assets, and wishes.",
+    technologies: ["React JS", "Tailwind CSS", "Firebase"],
+    results: "Secure digital legacy & planning for thousands of families",
+    image: `${BANNER}/aakhripal.png`,
+    link: "https://aakhripal.com/",
+  },
   {
     title: "GardenGenAI",
     category: "AI & Web Development",
@@ -19,6 +38,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     technologies: ["AI/ML", "Computer Vision", "React Native"],
     results: "Advanced plant recognition & care automation",
     image: `${BANNER}/gennai2-16x10.jpg`,
+    link: "/product/gardengenai",
   },
   {
     title: "SkillLink",

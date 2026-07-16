@@ -44,6 +44,8 @@ export default function AboutTeam() {
     return () => ctx.revert();
   }, []);
 
+  const directors = LEADERSHIP_TEAM.filter((person) => person.role === "Director");
+
   return (
     <section className="abt-team" ref={rootRef}>
       <div className="abt-section-header">
@@ -56,7 +58,7 @@ export default function AboutTeam() {
       </div>
 
       <div className="abt-team-grid">
-        {LEADERSHIP_TEAM.map((person) => (
+        {directors.map((person) => (
           <div className="abt-team-card-anim" key={person.name}>
             <div className="abt-team-card">
               <div className="abt-team-photo">

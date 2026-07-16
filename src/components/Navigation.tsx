@@ -153,6 +153,9 @@ export default function Navigation() {
   // Fleet & Logistics runs its own red/cream scope with its own navbar.
   if (pathname === "/product/fleet-logistics") return null;
 
+  // Clinic Management runs its own dark navy scope with its own navbar.
+  if (pathname === "/product/clinic") return null;
+
   // Admin panel is a separate internal tool — no public site nav.
   if (pathname?.startsWith("/admin")) return null;
 
