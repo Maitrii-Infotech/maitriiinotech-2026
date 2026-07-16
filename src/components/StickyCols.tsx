@@ -4,9 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import FundflickLogo from "@/app/product/fundflick/FundflickLogo";
 
-const IMG1 = "/stickycols/fundflick-card.png";
+const IMG1 = "/stickycols/fundflick-logo-card.svg";
 const IMG2 = "/stickycols/cap2-square.jpg";
 const IMG3 = "/stickycols/clinic-card.png";
 
@@ -185,7 +184,6 @@ export default function StickyCols() {
           <div className="col-content">
             <div className="col-content-wrapper">
               <div>
-                <FundflickLogo className="mb-5 h-8 w-auto text-maitrii-navy" />
                 <h1 className="font-rader text-2xl font-bold leading-none">
                   smart fund
                   <br />
@@ -197,7 +195,7 @@ export default function StickyCols() {
               <div className="col-content-para flex items-center gap-4 justify-between">
                 <div className="flex items-center gap-0 justify-center">
                   <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">1</h3>
-                  <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-navy/30">3</h3>
+                  <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
                 </div>
                 <p className={`font-narrow text-[12px] font-medium ${!reveal ? "mr-6" : "mr-0"}`}>
                   Smart fund allocation, real-time analytics, and secure
@@ -212,7 +210,7 @@ export default function StickyCols() {
         <div className="col col-2">
           <div className="col-img col-img-1">
             <div className="col-img-wrapper">
-              <img src={IMG1} alt="project" />
+              <img src={IMG1} alt="Fundflick" />
             </div>
           </div>
           <div className="col col-img-2 p-2">

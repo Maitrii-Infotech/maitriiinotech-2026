@@ -1,48 +1,673 @@
-/* Fleet & Logistics product page — its own scoped 2-color palette (red +
-   cream only, matching the truck illustration), applied only inside
-   `.fl-scope`. Deliberate exception to the sitewide navy/red tokens, same
-   pattern as FUNDFLICK's `.ff-scope` — reuses the shared
-   ProductDetail/WhyChooseUs/Faq markup as-is, just shadows the CSS custom
-   properties those components already read (--maitrii-*, --gradient-*,
-   --bg/--bg2/--fg and their Tailwind --color-* twins), so no component
-   markup needs to change. The "navy" surface role maps to red instead of a
-   third dark color — only red + cream are theme colors here; black/white
-   stay plain neutrals for text, same as the rest of the site. */
+/* Fleet & Logistics — bespoke, single-scroll "route" experience (red + cream).
+   This page does NOT reuse the shared ProductDetail template; it has its own
+   component set (FleetExperience.tsx) and its own design system below. The
+   `.fl-scope` block still shadows the sitewide navy/red tokens so shared bits
+   that live here — <ConsultButton> and the fleet navbar — stay on-palette.
+   Everything is in @layer components so Tailwind utilities still win. */
 @layer components {
   .fl-scope {
     --fl-red: #ed2d2f;
+    --fl-red-deep: #c81f21;
     --fl-cream: #fffefa;
+    --fl-ink: #14100f;
 
-    /* portfolio.css raw tokens */
+    /* portfolio.css raw tokens (consumed by ConsultButton, navbar) */
     --bg: var(--fl-cream);
     --bg2: var(--fl-cream);
-    --fg: #000000;
+    --fg: var(--fl-ink);
     --maitrii-navy: var(--fl-red);
     --maitrii-navy-deep: var(--fl-red);
     --maitrii-red: var(--fl-red);
-    --maitrii-red-dark: var(--fl-red);
-    --gradient-navy: linear-gradient(135deg, var(--fl-red) 0%, var(--fl-red) 100%);
-    --gradient-coral: linear-gradient(135deg, var(--fl-red) 0%, var(--fl-red) 100%);
+    --maitrii-red-dark: var(--fl-red-deep);
+    --gradient-navy: linear-gradient(135deg, var(--fl-red) 0%, var(--fl-red-deep) 100%);
+    --gradient-coral: linear-gradient(135deg, var(--fl-red) 0%, var(--fl-red-deep) 100%);
 
-    /* Tailwind @theme tokens (bg-maitrii-navy, text-maitrii-red, bg-bg ...) */
+    /* Tailwind @theme twins (text-maitrii-red, bg-(--fl-cream) ...) */
     --color-bg: var(--fl-cream);
     --color-bg2: var(--fl-cream);
-    --color-fg: #000000;
+    --color-fg: var(--fl-ink);
     --color-maitrii-navy: var(--fl-red);
     --color-maitrii-navy-deep: var(--fl-red);
     --color-maitrii-red: var(--fl-red);
-    --color-maitrii-red-dark: var(--fl-red);
+    --color-maitrii-red-dark: var(--fl-red-deep);
 
     background: var(--fl-cream);
+    color: var(--fl-ink);
   }
 
-  /* ConsultButton's white hover fill-rise vanishes on this cream surface —
-     same fix already applied to .portfolio-page / .careers-page. */
+  /* ConsultButton's white hover fill-rise vanishes on the cream surfaces —
+     keep a red fill + white label there (matches .portfolio-page fix). */
   body:has(.fl-scope) .cta-consult::after {
     background: var(--fl-red);
   }
-
   body:has(.fl-scope) .cta-consult:hover {
     color: #fff;
+  }
+
+  /* ========================================================= *
+   *  Fleet experience — layout + motion hooks
+   * ========================================================= */
+  .fl-experience {
+    background: var(--fl-cream);
+    color: var(--fl-ink);
+    overflow-x: clip;
+  }
+
+  /* ---------------------- HERO ---------------------- */
+  .fl-hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--fl-ink);
+    color: var(--fl-cream);
+  }
+
+  .fl-hero-media {
+    position: absolute;
+    inset: -8% 0;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .fl-hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(120% 90% at 80% 0%, rgba(237, 45, 47, 0.45), transparent 55%),
+      linear-gradient(180deg, rgba(20, 16, 15, 0.7) 0%, rgba(20, 16, 15, 0.35) 45%, rgba(20, 16, 15, 0.85) 100%);
+  }
+
+  .fl-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem 0;
+  }
+
+  .fl-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.5em 1.1em;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .fl-hero-badge-dot {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 999px;
+    background: var(--fl-red);
+    box-shadow: 0 0 0.8em var(--fl-red);
+  }
+
+  .fl-hero-title {
+    margin: 0.4em 0 0;
+    font-size: clamp(3rem, 9vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .fl-hero-line {
+    display: block;
+    overflow: hidden;
+  }
+  .fl-hero-line > span {
+    display: block;
+  }
+
+  .fl-hero-sub {
+    margin-top: 1.5rem;
+    max-width: 44ch;
+    font-size: clamp(1rem, 1.4vw, 1.35rem);
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .fl-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.4rem;
+  }
+
+  .fl-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.9em 1.5em;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.8rem;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .fl-outline-btn:hover {
+    background: #fff;
+    color: var(--fl-ink);
+  }
+
+  .fl-hero-scroll {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 1.6rem;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75em;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .fl-hero-scroll-track {
+    position: relative;
+    width: 2px;
+    height: 46px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.28);
+    overflow: hidden;
+  }
+  .fl-hero-scroll-dot {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 45%;
+    background: var(--fl-red);
+    animation: fl-scroll 1.8s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  }
+  @keyframes fl-scroll {
+    0% { transform: translateY(-110%); }
+    100% { transform: translateY(240%); }
+  }
+
+  /* ---------------------- MANIFEST + STATS ---------------------- */
+  .fl-manifest {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(5rem, 10vw, 9rem) 2rem clamp(3rem, 6vw, 5rem);
+  }
+
+  .fl-manifest-eyebrow,
+  .fl-route-eyebrow,
+  .fl-why-eyebrow,
+  .fl-faq-eyebrow {
+    color: var(--fl-red);
+    letter-spacing: 0.08em;
+  }
+
+  .fl-manifest-lead {
+    margin-top: 1rem;
+    max-width: 20ch;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+    color: var(--fl-ink);
+  }
+  .fl-word-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    margin-right: 0.28em; /* real word gap — a space inside overflow:hidden gets trimmed */
+    /* extend the clip box below the baseline so descenders (g/p/y) aren't cut,
+       then pull it back so line spacing is unchanged */
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+  }
+  .fl-word {
+    display: inline-block;
+  }
+
+  .fl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin-top: 2rem;
+  }
+  .fl-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5em 1em;
+    color: var(--fl-ink);
+    border: 1px solid rgba(20, 16, 15, 0.16);
+    border-radius: 999px;
+  }
+
+  .fl-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(20, 16, 15, 0.12);
+  }
+  .fl-stat-value {
+    display: flex;
+    align-items: baseline;
+    color: var(--fl-red);
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    line-height: 1;
+  }
+  .fl-stat-suffix {
+    font-size: 0.5em;
+    margin-left: 0.05em;
+  }
+  .fl-stat-label {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    color: rgba(20, 16, 15, 0.7);
+  }
+
+  /* ---------------------- THE ROUTE ---------------------- */
+  .fl-route {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(3rem, 6vw, 6rem) 2rem clamp(4rem, 8vw, 7rem);
+    color: var(--fl-red); /* road = currentColor */
+  }
+
+  .fl-route-head {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 6vw, 5rem);
+    color: var(--fl-ink);
+  }
+  .fl-route-title {
+    margin-top: 0.4rem;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+  }
+
+  .fl-road {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .fl-road-trail {
+    color: var(--fl-red);
+  }
+
+  .fl-truck {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: clamp(104px, 12vw, 168px);
+    opacity: 0;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .fl-truck-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* keep the truck's own line-art shading (flattening it makes a shapeless
+       blob); add a crisp edge + soft cast shadow so it separates from cream */
+    transform: scaleX(-1);
+    filter:
+      drop-shadow(0 0 1px rgba(20, 16, 15, 0.55))
+      drop-shadow(0 14px 18px rgba(20, 16, 15, 0.28));
+  }
+
+  .fl-waypoints {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 6vw, 5rem);
+  }
+  .fl-waypoint {
+    position: relative;
+    display: flex;
+  }
+  .fl-waypoint--right {
+    justify-content: flex-end;
+  }
+  .fl-waypoint--left {
+    justify-content: flex-start;
+  }
+
+  .fl-waypoint-card {
+    position: relative;
+    width: min(440px, 47%);
+    padding: 2em;
+    background: var(--fl-cream);
+    border: 1px solid rgba(20, 16, 15, 0.1);
+    border-radius: 1.5em;
+    color: var(--fl-ink);
+    box-shadow: 0 30px 60px -34px rgba(20, 16, 15, 0.5);
+  }
+
+  /* small route-pin straddling the card's road-facing edge (inside the card,
+     so it stays attached to it rather than floating on the row) */
+  .fl-node {
+    position: absolute;
+    top: 2.2em;
+    width: 1.05em;
+    height: 1.05em;
+    border-radius: 999px;
+    background: var(--fl-red);
+    border: 3px solid var(--fl-cream);
+    box-shadow: 0 0 0 3px var(--fl-red);
+  }
+  .fl-waypoint--right .fl-node {
+    left: -0.55em;
+  }
+  .fl-waypoint--left .fl-node {
+    right: -0.55em;
+  }
+
+  .fl-waypoint-index {
+    display: block;
+    color: var(--fl-red);
+    letter-spacing: 0.06em;
+  }
+  .fl-waypoint-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3em;
+    height: 3em;
+    margin: 1em 0 0.9em;
+    border-radius: 0.9em;
+    background: rgba(237, 45, 47, 0.1);
+    border: 1px solid rgba(237, 45, 47, 0.22);
+    color: var(--fl-red);
+  }
+  .fl-waypoint-icon svg {
+    width: 1.5em;
+    height: 1.5em;
+  }
+  .fl-waypoint-title {
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    color: var(--fl-ink);
+  }
+  .fl-waypoint-desc {
+    margin-top: 0.6em;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: rgba(20, 16, 15, 0.72);
+  }
+
+  /* ---------------------- WHY ---------------------- */
+  .fl-why {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(4rem, 8vw, 8rem) 2rem;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+  .fl-why-left {
+    position: sticky;
+    top: 6rem;
+    height: max-content;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 2.5rem;
+    border-radius: 1.75rem;
+    background: var(--fl-red);
+    color: #fff;
+    overflow: hidden;
+  }
+  .fl-why-left .fl-why-eyebrow {
+    color: rgba(255, 255, 255, 0.85);
+    align-self: flex-start;
+    padding: 0.5em 1.1em;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+  }
+  .fl-why-heading {
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    line-height: 0.95;
+    color: #fff;
+  }
+  .fl-why-sub {
+    max-width: 34ch;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .fl-why-right {
+    display: flex;
+    flex-direction: column;
+  }
+  .fl-why-row {
+    position: relative;
+    padding: 2.5rem 0;
+  }
+  .fl-why-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--fl-red);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .fl-why-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+  .fl-why-num {
+    color: var(--fl-red);
+    padding-top: 0.4em;
+    flex-shrink: 0;
+  }
+  .fl-why-content {
+    flex: 1;
+  }
+  .fl-why-row-title {
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    color: var(--fl-ink);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fl-why-row-desc {
+    margin-top: 0.5em;
+    max-width: 48ch;
+    color: rgba(20, 16, 15, 0.7);
+  }
+  .fl-why-arrow {
+    align-self: center;
+    font-size: 1.8rem;
+    color: var(--fl-red);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fl-why-row:hover .fl-why-row-title {
+    transform: translateX(0.4em);
+  }
+  .fl-why-row:hover .fl-why-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ---------------------- FAQ ---------------------- */
+  .fl-faq {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(3rem, 6vw, 6rem) 2rem;
+    text-align: center;
+  }
+  .fl-faq-title {
+    margin-top: 0.4rem;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--fl-ink);
+  }
+  .fl-faq-list {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: left;
+  }
+  .fl-faq-item {
+    border: 1px solid rgba(20, 16, 15, 0.1);
+    border-radius: 1.25rem;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .fl-faq-item--open {
+    background: rgba(237, 45, 47, 0.05);
+    border-color: rgba(237, 45, 47, 0.25);
+  }
+  .fl-faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.35rem 1.5rem;
+    text-align: left;
+    font-size: 1.1rem;
+    color: var(--fl-ink);
+  }
+  .fl-faq-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(20, 16, 15, 0.15);
+    color: var(--fl-red);
+    transition: transform 0.3s ease;
+  }
+  .fl-faq-item--open .fl-faq-icon {
+    transform: rotate(135deg);
+  }
+  .fl-faq-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .fl-faq-a-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+  .fl-faq-item--open .fl-faq-a-wrap {
+    grid-template-rows: 1fr;
+  }
+  .fl-faq-a {
+    overflow: hidden;
+    margin: 0 1.5rem;
+    color: rgba(20, 16, 15, 0.75);
+    line-height: 1.6;
+  }
+  .fl-faq-item--open .fl-faq-a {
+    padding-bottom: 1.35rem;
+  }
+
+  /* ---------------------- DESTINATION / CTA ---------------------- */
+  .fl-dest {
+    display: flex;
+    justify-content: center;
+    padding: clamp(3rem, 6vw, 6rem) 2rem clamp(4rem, 8vw, 7rem);
+  }
+  .fl-dest-inner {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.5rem);
+    text-align: center;
+    background: var(--gradient-navy); /* → flat red in this scope */
+    border-radius: 2rem;
+    color: #fff;
+    overflow: hidden;
+  }
+  .fl-dest-pin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 1.25rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+  .fl-dest-pin svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .fl-dest-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: #fff;
+  }
+  .fl-dest-sub {
+    max-width: 48ch;
+    margin: 1rem auto 0;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .fl-dest-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .fl-outline-btn--dark {
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+
+  /* Destination CTA sits on a red panel — the coral pill would vanish. Flip it
+     to a cream pill with an ink fill-rise (beats the cream-surface fix above by
+     specificity). */
+  .fl-scope .fl-dest .cta-consult {
+    background: var(--fl-cream);
+    color: var(--fl-red);
+  }
+  .fl-scope .fl-dest .cta-consult::after {
+    background: var(--fl-ink);
+  }
+  .fl-scope .fl-dest .cta-consult:hover {
+    color: #fff;
+  }
+
+  /* ---------------------- responsive / reduced motion ---------------------- */
+  @media (max-width: 1000px) {
+    .fl-road,
+    .fl-truck {
+      display: none;
+    }
+    .fl-waypoint,
+    .fl-waypoint--left,
+    .fl-waypoint--right {
+      justify-content: stretch;
+    }
+    .fl-waypoint-card {
+      width: 100%;
+    }
+    .fl-node {
+      display: none;
+    }
+    .fl-stats {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .fl-why {
+      grid-template-columns: 1fr;
+    }
+    .fl-why-left {
+      position: static;
+    }
   }
 }

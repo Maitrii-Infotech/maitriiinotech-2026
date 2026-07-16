@@ -1756,18 +1756,6 @@
     overflow: hidden;
   }
 
-  /* card 1 (Fundflick logo card) swaps to a white surface, so its
-     text needs the dark-on-light pair instead of the shared white-on-navy
-     rule above (.sticky-cols .col h1/p color: var(--bg)) */
-  .sticky-cols .col-1 .col-content-wrapper {
-    background-color: #fff;
-  }
-
-  .sticky-cols .col-1 .col-content-wrapper h1,
-  .sticky-cols .col-1 .col-content-wrapper p {
-    color: var(--maitrii-navy);
-  }
-
   .sticky-cols .col-content-wrapper-2 {
     position: absolute;
     top: 0;
