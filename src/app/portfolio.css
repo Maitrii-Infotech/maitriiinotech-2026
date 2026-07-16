@@ -4618,12 +4618,22 @@
     margin: 0 auto;
   }
 
+  .abt-team-card-anim {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
   .abt-team-card {
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     height: 100%;
+    max-width: 28rem;
+    width: 100%;
+    margin: 0 auto;
     padding: 3em 2.5em;
     background-color: var(--bg2);
     border: 1px solid rgba(11, 20, 40, 0.08);
@@ -4678,10 +4688,12 @@
     margin-top: 1.1em;
     font-size: 1rem;
     opacity: 0.7;
+    flex-grow: 1;
   }
 
   .abt-team-social {
     display: flex;
+    justify-content: center;
     gap: 0.75em;
     margin-top: auto;
     padding-top: 1.5em;

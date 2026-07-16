@@ -27,17 +27,17 @@ export default function AboutTeam() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      ScrollTrigger.batch(".abt-team-card", {
-        start: "top 88%",
-        onEnter: (batch) =>
-          gsap.from(batch, {
-            y: 60,
-            opacity: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: "power3.out",
-          }),
-        once: true,
+      gsap.from(".abt-team-card-anim", {
+        y: 60,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".abt-team-grid",
+          start: "top 88%",
+          once: true,
+        },
       });
     }, root);
 
@@ -57,26 +57,28 @@ export default function AboutTeam() {
 
       <div className="abt-team-grid">
         {LEADERSHIP_TEAM.map((person) => (
-          <div className="abt-team-card" key={person.name}>
-            <div className="abt-team-photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={person.image} alt={person.name} loading="lazy" decoding="async" />
-            </div>
-            <h3>{person.name}</h3>
-            <span className="mn abt-team-role">{person.role}</span>
-            <p>{person.bio}</p>
-            <div className="abt-team-social">
-              <a
-                href={person.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${person.name} on LinkedIn`}
-              >
-                <LinkedinIcon />
-              </a>
-              <a href={`mailto:${person.email}`} aria-label={`Email ${person.name}`}>
-                <Mail />
-              </a>
+          <div className="abt-team-card-anim" key={person.name}>
+            <div className="abt-team-card">
+              <div className="abt-team-photo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={person.image} alt={person.name} loading="lazy" decoding="async" />
+              </div>
+              <h3>{person.name}</h3>
+              <span className="mn abt-team-role">{person.role}</span>
+              <p>{person.bio}</p>
+              <div className="abt-team-social">
+                <a
+                  href={person.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${person.name} on LinkedIn`}
+                >
+                  <LinkedinIcon />
+                </a>
+                <a href={`mailto:${person.email}`} aria-label={`Email ${person.name}`}>
+                  <Mail />
+                </a>
+              </div>
             </div>
           </div>
         ))}
