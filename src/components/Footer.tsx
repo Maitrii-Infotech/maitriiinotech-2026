@@ -201,8 +201,11 @@ export default function Footer() {
         <div className="relative mt-auto h-px w-full bg-white/10" />
 
         {/* copyright */}
-        <p className="relative font-rader text-xs uppercase tracking-widest text-white/60">
-          &copy; {new Date().getFullYear()} Maitrii Infotech Pvt. Ltd. All rights reserved.
+        <p className="relative font-rader text-xs uppercase tracking-wide text-white/60 sm:tracking-widest">
+          &copy; {new Date().getFullYear()} Maitrii Infotech Pvt. Ltd.
+          <br className="sm:hidden" />
+          <span className="hidden sm:inline"> </span>
+          All rights reserved.
         </p>
       </div>
     </footer>
