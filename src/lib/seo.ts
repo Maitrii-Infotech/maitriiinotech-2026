@@ -35,3 +35,27 @@ export const WEBSITE_JSON_LD = {
   name: SITE_NAME,
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
+
+export function buildBlogPostingJsonLd(post: {
+  title: string;
+  slug: string;
+  excerpt: string;
+  coverImage: string;
+  publishedAt: string | null;
+  updatedAt: string | null;
+}) {
+  const url = `${SITE_URL}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    headline: post.title,
+    description: post.excerpt,
+    image: post.coverImage ? [`${SITE_URL}${post.coverImage}`] : undefined,
+    datePublished: post.publishedAt || post.updatedAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || undefined,
+    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}

@@ -64,8 +64,8 @@ export const LEADERSHIP_TEAM = [
     {
 
       name: "Dileep Rajoriya",
-      role: "FullStack Developer",
-      bio: "Dileep is a skilled FullStack Developer with a passion for creating seamless user experiences. He excels in both front-end and back-end development, bringing innovative solutions to complex problems.",
+      role: "DevOps Engineer",
+      bio: "Dileep is a skilled DevOps Engineer who manages servers, AWS S3, and cloud infrastructure to keep everything running smoothly. He ensures reliable deployments, scalable architecture, and seamless CI/CD pipelines across all projects.",
       image: "/ourTeam/deelip.png",
       linkedin: "#",
       email: "deelip.rajoriya@maitriiinfotech.com"
@@ -79,6 +79,14 @@ export const LEADERSHIP_TEAM = [
     image: "/ourTeam/anjli.jpg",
     linkedin: "#",
     email: "anjali.jangid@maitriiinfotech.com"
+  },
+  {
+    name: "Kartik Sharma",
+    role: "FullStack Developer",
+    bio: "Kartik is a versatile FullStack Developer who thrives on building scalable, performant web applications. With a strong command of modern frameworks and a keen eye for detail, he turns complex requirements into elegant, user-friendly solutions.",
+    image: "/ourTeam/kartik.jpg",
+    linkedin: "#",
+    email: "kartik.sharma@maitriiinfotech.com"
   },
   { 
     name: "Vishvajeet Shukla",

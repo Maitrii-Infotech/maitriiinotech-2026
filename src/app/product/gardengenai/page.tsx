@@ -29,14 +29,6 @@ export default function GardenGenaiCaseStudy() {
 
   return (
     <div className="gg-scope">
-      {/* NAV */}
-      <nav className="gg-nav">
-        <div className="gg-nav-logo">
-          🌿 Garden Genie AI <span>/ Engineering Case Study</span>
-        </div>
-        <div className="gg-nav-tag">v4.2.0 · Production</div>
-      </nav>
-
       {/* HERO */}
       <section className="gg-hero">
         <div className="gg-section-inner">

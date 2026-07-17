@@ -5,21 +5,29 @@ import { dbConnect } from "@/lib/mongodb";
 import MaitriiJob from "@/models/MaitriiJob";
 import MaitriiContactSubmission from "@/models/MaitriiContactSubmission";
 import MaitriiJobApplication from "@/models/MaitriiJobApplication";
-import AdminNav from "@/components/admin/AdminNav";
+import MaitriiBlogPost from "@/models/MaitriiBlogPost";
+import AdminShell from "@/components/admin/AdminShell";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 
 export default async function AdminDashboardPage() {
   if (!(await isAdminAuthed())) redirect("/admin/login");
 
   await dbConnect();
-  const [jobCount, contactCount, unreadContactCount, applicationCount, unreadApplicationCount] =
-    await Promise.all([
-      MaitriiJob.countDocuments(),
-      MaitriiContactSubmission.countDocuments(),
-      MaitriiContactSubmission.countDocuments({ read: false }),
-      MaitriiJobApplication.countDocuments(),
-      MaitriiJobApplication.countDocuments({ read: false }),
-    ]);
+  const [
+    jobCount,
+    contactCount,
+    unreadContactCount,
+    applicationCount,
+    unreadApplicationCount,
+    blogPostCount,
+  ] = await Promise.all([
+    MaitriiJob.countDocuments(),
+    MaitriiContactSubmission.countDocuments(),
+    MaitriiContactSubmission.countDocuments({ read: false }),
+    MaitriiJobApplication.countDocuments(),
+    MaitriiJobApplication.countDocuments({ read: false }),
+    MaitriiBlogPost.countDocuments(),
+  ]);
 
   const cards = [
     { label: "Open Job Postings", count: jobCount, href: "/admin/jobs" },
@@ -35,18 +43,18 @@ export default async function AdminDashboardPage() {
       sub: unreadApplicationCount ? `${unreadApplicationCount} unread` : undefined,
       href: "/admin/applications",
     },
+    { label: "Blog Posts", count: blogPostCount, href: "/admin/blog" },
   ];
 
   return (
-    <>
-      <AdminNav />
+    <AdminShell>
       <AdminPageHeader
         eyebrow="Overview"
         title="Dashboard"
         description="Live counts across job postings, contact enquiries, and candidate applications."
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
           <Link
             key={card.href}
@@ -74,6 +82,6 @@ export default async function AdminDashboardPage() {
           </Link>
         ))}
       </div>
-    </>
+    </AdminShell>
   );
 }

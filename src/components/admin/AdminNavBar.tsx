@@ -10,6 +10,7 @@ import {
   LayoutGrid,
   LogOut,
   Mail,
+  Newspaper,
   type LucideIcon,
 } from "lucide-react";
 
@@ -19,6 +20,7 @@ export type AdminStats = {
   unreadContacts: number;
   applications: number;
   unreadApplications: number;
+  blogPosts: number;
 };
 
 type NavLink = {
@@ -55,12 +57,19 @@ const LINKS: NavLink[] = [
       unread: s.unreadApplications > 0,
     }),
   },
+  {
+    label: "Blog",
+    href: "/admin/blog",
+    Icon: Newspaper,
+    badge: (s) => ({ value: s.blogPosts, unread: false }),
+  },
 ];
 
 function isActive(pathname: string, href: string) {
   return href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
 }
 
+/** Left sidebar on desktop, horizontal scroller on mobile. */
 export default function AdminNavBar({ stats }: { stats: AdminStats }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -74,70 +83,81 @@ export default function AdminNavBar({ stats }: { stats: AdminStats }) {
   };
 
   return (
-    <header className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-maitrii-navy/10 pb-0">
+    <aside className="w-full shrink-0 lg:w-56">
       {/* NOTE: intentionally a <div role="navigation">, not <nav> — the site-wide
           `nav { position: absolute; ... }` rule in portfolio.css hijacks a bare <nav>. */}
-      <div
-        role="navigation"
-        aria-label="Admin sections"
-        className="admin-nav-scroll -mb-px flex gap-6 overflow-x-auto"
-      >
-        {LINKS.map(({ label, href, Icon, badge }) => {
-          const active = isActive(pathname, href);
-          const count = badge?.(stats);
+      <div className="flex flex-col gap-1 lg:sticky lg:top-10">
+        <div className="mb-2 hidden lg:block">
+          <p className="font-rader text-lg text-maitrii-navy">Maitrii</p>
+          <p className="font-mono text-[10px] uppercase tracking-wide text-maitrii-navy/40">
+            Admin
+          </p>
+        </div>
 
-          return (
-            <Link
-              key={href}
-              href={href}
-              aria-current={active ? "page" : undefined}
-              className={`flex shrink-0 items-center gap-2 border-b-2 pb-3 font-mono text-xs uppercase tracking-wide transition-colors ${
-                active
-                  ? "border-maitrii-red text-maitrii-navy"
-                  : "border-transparent text-maitrii-navy/45 hover:border-maitrii-navy/20 hover:text-maitrii-navy"
-              }`}
-            >
-              <Icon
-                size={15}
-                strokeWidth={2}
-                className={active ? "text-maitrii-red" : "text-current"}
-              />
-              {label}
-              {count && count.value > 0 && (
-                <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${
-                    count.unread
-                      ? "bg-maitrii-red text-white"
-                      : "bg-maitrii-navy/10 text-maitrii-navy/50"
-                  }`}
-                  title={count.unread ? `${count.value} unread` : `${count.value} total`}
-                >
-                  {count.value > 99 ? "99+" : count.value}
-                </span>
-              )}
-            </Link>
-          );
-        })}
-      </div>
+        <div
+          role="navigation"
+          aria-label="Admin sections"
+          className="admin-nav-scroll flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0"
+        >
+          {LINKS.map(({ label, href, Icon, badge }) => {
+            const active = isActive(pathname, href);
+            const count = badge?.(stats);
 
-      <div className="mb-2 flex shrink-0 items-center gap-4">
-        <Link
-          href="/"
-          target="_blank"
-          className="hidden items-center gap-1 font-mono text-[11px] uppercase tracking-wide text-maitrii-navy/50 transition-colors hover:text-maitrii-navy sm:inline-flex"
-        >
-          View site
-          <ArrowUpRight size={13} strokeWidth={2} />
-        </Link>
-        <button
-          onClick={handleLogout}
-          disabled={loggingOut}
-          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wide text-maitrii-red transition-colors hover:text-maitrii-red-dark disabled:opacity-50"
-        >
-          <LogOut size={13} strokeWidth={2} />
-          {loggingOut ? "Signing out" : "Log out"}
-        </button>
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 font-mono text-xs uppercase tracking-wide transition-colors ${
+                  active
+                    ? "bg-maitrii-navy text-white"
+                    : "text-maitrii-navy/60 hover:bg-maitrii-navy/5 hover:text-maitrii-navy"
+                }`}
+              >
+                <Icon
+                  size={15}
+                  strokeWidth={2}
+                  className={active ? "text-maitrii-red" : "text-current"}
+                />
+                <span className="flex-1">{label}</span>
+                {count && count.value > 0 && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none ${
+                      count.unread
+                        ? "bg-maitrii-red text-white"
+                        : active
+                          ? "bg-white/15 text-white"
+                          : "bg-maitrii-navy/10 text-maitrii-navy/50"
+                    }`}
+                    title={count.unread ? `${count.value} unread` : `${count.value} total`}
+                  >
+                    {count.value > 99 ? "99+" : count.value}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </div>
+
+        <div className="mt-4 flex flex-col gap-1 border-t border-maitrii-navy/10 pt-4">
+          <Link
+            href="/"
+            target="_blank"
+            className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-wide text-maitrii-navy/50 transition-colors hover:bg-maitrii-navy/5 hover:text-maitrii-navy"
+          >
+            <ArrowUpRight size={14} strokeWidth={2} />
+            View site
+          </Link>
+          <button
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-wide text-maitrii-red transition-colors hover:bg-maitrii-red/5 hover:text-maitrii-red-dark disabled:opacity-50"
+          >
+            <LogOut size={14} strokeWidth={2} />
+            {loggingOut ? "Signing out" : "Log out"}
+          </button>
+        </div>
       </div>
-    </header>
+    </aside>
   );
 }

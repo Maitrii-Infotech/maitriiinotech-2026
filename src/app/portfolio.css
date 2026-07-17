@@ -661,6 +661,20 @@
     background-size: 2400px 1600px;
   }
 
+  /* Mobile/tablet: swap to a small repeating tile (watermark-tile-mobile.svg)
+     instead of the desktop's oversized baked canvas — tiles cleanly to any
+     hero height with no gaps, and stays a tiny asset on phones. No logo slot
+     on this tile; that lockup only needs to appear once and already sits in
+     the mobile nav bar. */
+  @media (max-width: 1000px) {
+    .hero2-bg-text {
+      background-image: url("/hero2/watermark-tile-mobile.svg");
+      background-repeat: repeat;
+      background-position: top left;
+      background-size: 270px 42px;
+    }
+  }
+
   .hero ::selection {
     background: var(--maitrii-red);
     color: #fff;
@@ -6192,5 +6206,283 @@
     .eraser-cursor {
       display: none;
     }
+  }
+}
+
+/* ---------- blog ---------- */
+@layer components {
+  .blog-page {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 8em 1.5em 6em;
+  }
+
+  .blog-hero {
+    max-width: 40rem;
+    margin: 0 auto 3.5em;
+    text-align: center;
+  }
+
+  .blog-eyebrow {
+    color: var(--maitrii-red);
+    margin-bottom: 0.75em;
+  }
+
+  .blog-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--maitrii-navy);
+    line-height: 1.1;
+  }
+
+  .blog-hero-sub {
+    margin-top: 1em;
+    color: color-mix(in srgb, var(--maitrii-navy) 65%, transparent);
+    font-size: 1.05rem;
+  }
+
+  .blog-empty {
+    text-align: center;
+    padding: 4em 0;
+    color: color-mix(in srgb, var(--maitrii-navy) 50%, transparent);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2em;
+  }
+
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.5em;
+    overflow: hidden;
+    background-color: var(--bg2, #f2f2f0);
+    border: 1px solid rgba(11, 20, 40, 0.08);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+  }
+
+  .blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(11, 20, 40, 0.12);
+  }
+
+  .blog-card-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+
+  .blog-card-img--empty {
+    background: var(--gradient-navy);
+  }
+
+  .blog-card-body {
+    padding: 1.5em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .blog-card-date {
+    color: var(--maitrii-red);
+  }
+
+  .blog-card-body h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--maitrii-navy);
+    line-height: 1.25;
+  }
+
+  .blog-card-excerpt {
+    color: color-mix(in srgb, var(--maitrii-navy) 65%, transparent);
+    font-size: 0.925rem;
+    line-height: 1.5;
+  }
+
+  .blog-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-top: 0.5em;
+  }
+
+  .blog-tag {
+    font-size: 0.7rem;
+    padding: 0.3em 0.75em;
+    border-radius: 999px;
+    background-color: rgba(11, 20, 40, 0.06);
+    color: var(--maitrii-navy);
+  }
+
+  /* ── single post ─────────────────────────────────────────────── */
+  .blog-article {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 8em 1.5em 6em;
+  }
+
+  .blog-article-header h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    color: var(--maitrii-navy);
+    line-height: 1.15;
+    margin-top: 0.5em;
+  }
+
+  .blog-article-meta {
+    margin-top: 1em;
+    color: color-mix(in srgb, var(--maitrii-navy) 55%, transparent);
+  }
+
+  .blog-article-cover {
+    width: 100%;
+    border-radius: 1.5em;
+    margin: 2.5em 0;
+    object-fit: cover;
+  }
+
+  /* ── rendered Tiptap content (also reused live inside the admin editor) ── */
+  .blog-content {
+    font-family: var(--font-narrow);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--maitrii-navy);
+    /* a long unbroken run of characters (no spaces) must still wrap inside
+       the box instead of overflowing it — this is what broke in the editor */
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .blog-content > * + * {
+    margin-top: 1.25em;
+  }
+
+  .blog-content h2 {
+    font-family: var(--font-rader);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 2em;
+  }
+
+  .blog-content h3 {
+    font-family: var(--font-rader);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.75em;
+  }
+
+  .blog-content a {
+    color: var(--maitrii-red);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .blog-content ul,
+  .blog-content ol {
+    padding-left: 1.5em;
+  }
+
+  .blog-content ul {
+    list-style: disc;
+  }
+
+  .blog-content ol {
+    list-style: decimal;
+  }
+
+  .blog-content li + li {
+    margin-top: 0.4em;
+  }
+
+  .blog-content blockquote {
+    border-left: 3px solid var(--maitrii-red);
+    padding-left: 1.25em;
+    color: color-mix(in srgb, var(--maitrii-navy) 70%, transparent);
+    font-style: italic;
+  }
+
+  .blog-content img {
+    width: 100%;
+    border-radius: 1em;
+  }
+
+  .blog-content code {
+    font-family: var(--font-mono);
+    background-color: rgba(11, 20, 40, 0.06);
+    padding: 0.15em 0.4em;
+    border-radius: 0.35em;
+    font-size: 0.9em;
+  }
+
+  .blog-content pre {
+    font-family: var(--font-mono);
+    background-color: var(--maitrii-navy);
+    color: var(--bg);
+    padding: 1em 1.25em;
+    border-radius: 0.75em;
+    overflow-x: auto;
+  }
+
+  .blog-content pre code {
+    background-color: transparent;
+    padding: 0;
+    font-size: 0.85em;
+  }
+
+  .blog-content mark {
+    background-color: color-mix(in srgb, var(--maitrii-red) 25%, transparent);
+    color: inherit;
+    border-radius: 0.2em;
+    padding: 0 0.15em;
+  }
+
+  .blog-content hr {
+    border: none;
+    border-top: 1px solid color-mix(in srgb, var(--maitrii-navy) 15%, transparent);
+    margin: 2em 0;
+  }
+
+  .blog-content ul[data-type="taskList"] {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .blog-content ul[data-type="taskList"] li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6em;
+  }
+
+  .blog-content ul[data-type="taskList"] li > label {
+    margin-top: 0.3em;
+    user-select: none;
+  }
+
+  .blog-content ul[data-type="taskList"] li > div {
+    flex: 1;
+  }
+
+  /* ── same .blog-content class is reused live inside the admin Tiptap editor ── */
+  .blog-editor-content {
+    overflow-x: hidden;
+  }
+
+  .blog-editor-body {
+    min-height: 320px;
+    outline: none;
+  }
+
+  .blog-editor-content .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+    color: color-mix(in srgb, var(--maitrii-navy) 35%, transparent);
   }
 }
