@@ -6338,6 +6338,16 @@
     color: color-mix(in srgb, var(--maitrii-navy) 55%, transparent);
   }
 
+  .blog-article-author-links {
+    display: flex;
+    gap: 1em;
+    margin-top: 0.5em;
+  }
+
+  .blog-article-author-links a {
+    color: var(--maitrii-red);
+  }
+
   .blog-article-cover {
     width: 100%;
     border-radius: 1.5em;
@@ -6427,6 +6437,8 @@
     padding: 1em 1.25em;
     border-radius: 0.75em;
     overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   .blog-content pre code {

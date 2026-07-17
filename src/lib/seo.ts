@@ -41,10 +41,29 @@ export function buildBlogPostingJsonLd(post: {
   slug: string;
   excerpt: string;
   coverImage: string;
+  authorName: string;
+  authorLinkedin: string;
+  authorX: string;
+  authorDesignation: string;
   publishedAt: string | null;
   updatedAt: string | null;
 }) {
   const url = `${SITE_URL}/blog/${post.slug}`;
+
+  // A real byline (not the generic org fallback) gets a proper E-E-A-T
+  // Person entry — jobTitle + social profiles improve AI/search citation trust.
+  const isPersonByline = post.authorName && post.authorName !== SITE_NAME;
+  const sameAs = [post.authorLinkedin, post.authorX].filter(Boolean);
+  const author = isPersonByline
+    ? {
+        "@type": "Person",
+        name: post.authorName,
+        ...(post.authorDesignation ? { jobTitle: post.authorDesignation } : {}),
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+      }
+    : { "@type": "Organization", "@id": `${SITE_URL}/#organization` };
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -55,7 +74,7 @@ export function buildBlogPostingJsonLd(post: {
     image: post.coverImage ? [`${SITE_URL}${post.coverImage}`] : undefined,
     datePublished: post.publishedAt || post.updatedAt || undefined,
     dateModified: post.updatedAt || post.publishedAt || undefined,
-    author: { "@type": "Organization", "@id": `${SITE_URL}/#organization` },
+    author,
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
 }

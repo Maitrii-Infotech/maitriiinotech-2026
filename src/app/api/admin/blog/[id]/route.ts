@@ -45,7 +45,11 @@ function toPostJson(post: {
   seoDescription?: string;
   tags?: string[];
   keywords?: string[];
-  author?: string;
+  authorName?: string;
+  authorEmail?: string;
+  authorDesignation?: string;
+  authorLinkedin?: string;
+  authorX?: string;
   publishedAt?: Date | null;
   updatedAt?: Date;
   createdAt?: Date;
@@ -62,7 +66,11 @@ function toPostJson(post: {
     seoDescription: post.seoDescription || "",
     tags: post.tags || [],
     keywords: post.keywords || [],
-    author: post.author || "",
+    authorName: post.authorName || "",
+    authorEmail: post.authorEmail || "",
+    authorDesignation: post.authorDesignation || "",
+    authorLinkedin: post.authorLinkedin || "",
+    authorX: post.authorX || "",
     publishedAt: post.publishedAt ? post.publishedAt.toISOString() : null,
     updatedAt: post.updatedAt ? post.updatedAt.toISOString() : null,
     createdAt: post.createdAt ? post.createdAt.toISOString() : null,
@@ -129,7 +137,11 @@ export async function PUT(
   const coverImage = sanitizeLine(body.coverImage, 300);
   const seoTitle = sanitizeLine(body.seoTitle, 70);
   const seoDescription = sanitizeText(body.seoDescription, 160);
-  const author = sanitizeLine(body.author, 100) || "Maitrii Infotech";
+  const authorName = sanitizeLine(body.authorName, 100) || "Maitrii Infotech";
+  const authorEmail = sanitizeLine(body.authorEmail, 200);
+  const authorDesignation = sanitizeLine(body.authorDesignation, 100);
+  const authorLinkedin = sanitizeLine(body.authorLinkedin, 300);
+  const authorX = sanitizeLine(body.authorX, 300);
   const tags = sanitizeTags(body.tags);
   const keywords = sanitizeTags(body.keywords);
   const status = body.status === "published" ? "published" : "draft";
@@ -177,7 +189,11 @@ export async function PUT(
       seoDescription,
       tags,
       keywords,
-      author,
+      authorName,
+      authorEmail,
+      authorDesignation,
+      authorLinkedin,
+      authorX,
       publishedAt,
     },
     { new: true }

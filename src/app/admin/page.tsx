@@ -6,6 +6,7 @@ import MaitriiJob from "@/models/MaitriiJob";
 import MaitriiContactSubmission from "@/models/MaitriiContactSubmission";
 import MaitriiJobApplication from "@/models/MaitriiJobApplication";
 import MaitriiBlogPost from "@/models/MaitriiBlogPost";
+import MaitriiAdmin from "@/models/MaitriiAdmin";
 import AdminShell from "@/components/admin/AdminShell";
 import AdminPageHeader from "@/components/admin/AdminPageHeader";
 
@@ -20,6 +21,7 @@ export default async function AdminDashboardPage() {
     applicationCount,
     unreadApplicationCount,
     blogPostCount,
+    adminCount,
   ] = await Promise.all([
     MaitriiJob.countDocuments(),
     MaitriiContactSubmission.countDocuments(),
@@ -27,6 +29,7 @@ export default async function AdminDashboardPage() {
     MaitriiJobApplication.countDocuments(),
     MaitriiJobApplication.countDocuments({ read: false }),
     MaitriiBlogPost.countDocuments(),
+    MaitriiAdmin.countDocuments(),
   ]);
 
   const cards = [
@@ -44,6 +47,7 @@ export default async function AdminDashboardPage() {
       href: "/admin/applications",
     },
     { label: "Blog Posts", count: blogPostCount, href: "/admin/blog" },
+    { label: "Admins", count: adminCount, href: "/admin/users" },
   ];
 
   return (

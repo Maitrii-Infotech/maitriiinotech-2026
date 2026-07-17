@@ -12,7 +12,11 @@ const MaitriiBlogPostSchema = new Schema(
     seoDescription: { type: String, default: "" },
     tags: { type: [String], default: [] },
     keywords: { type: [String], default: [] },
-    author: { type: String, default: "Maitrii Infotech" },
+    authorName: { type: String, default: "Maitrii Infotech" },
+    authorEmail: { type: String, default: "" },
+    authorDesignation: { type: String, default: "" },
+    authorLinkedin: { type: String, default: "" },
+    authorX: { type: String, default: "" },
     publishedAt: { type: Date, default: null },
   },
   { timestamps: true }

@@ -37,7 +37,11 @@ export default async function AdminEditBlogPostPage({
           seoDescription: post.seoDescription || "",
           tags: post.tags || [],
           keywords: post.keywords || [],
-          author: post.author || "",
+          authorName: post.authorName || "",
+          authorEmail: post.authorEmail || "",
+          authorDesignation: post.authorDesignation || "",
+          authorLinkedin: post.authorLinkedin || "",
+          authorX: post.authorX || "",
         }}
       />
     </AdminShell>

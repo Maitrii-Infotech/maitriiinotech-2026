@@ -11,6 +11,7 @@ import {
   LogOut,
   Mail,
   Newspaper,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -21,6 +22,7 @@ export type AdminStats = {
   applications: number;
   unreadApplications: number;
   blogPosts: number;
+  admins: number;
 };
 
 type NavLink = {
@@ -62,6 +64,12 @@ const LINKS: NavLink[] = [
     href: "/admin/blog",
     Icon: Newspaper,
     badge: (s) => ({ value: s.blogPosts, unread: false }),
+  },
+  {
+    label: "Admins",
+    href: "/admin/users",
+    Icon: Users,
+    badge: (s) => ({ value: s.admins, unread: false }),
   },
 ];
 

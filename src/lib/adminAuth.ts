@@ -23,27 +23,32 @@ export function createSessionToken(email: string): string {
   return Buffer.from(`${payload}|${signature}`).toString("base64url");
 }
 
-export function verifySessionToken(token: string | undefined | null): boolean {
-  if (!token) return false;
+/** Decodes + verifies a session token, returning the signed-in email or null. */
+function decodeSessionToken(token: string | undefined | null): string | null {
+  if (!token) return null;
 
   try {
     const decoded = Buffer.from(token, "base64url").toString("utf-8");
     const parts = decoded.split("|");
-    if (parts.length !== 3) return false;
+    if (parts.length !== 3) return null;
     const [email, expiresStr, signature] = parts;
 
     const expires = Number(expiresStr);
-    if (!email || !Number.isFinite(expires) || Date.now() > expires) return false;
+    if (!email || !Number.isFinite(expires) || Date.now() > expires) return null;
 
     const expected = sign(`${email}|${expiresStr}`);
     const a = Buffer.from(signature);
     const b = Buffer.from(expected);
-    if (a.length !== b.length) return false;
+    if (a.length !== b.length) return null;
 
-    return timingSafeEqual(a, b);
+    return timingSafeEqual(a, b) ? email : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export function verifySessionToken(token: string | undefined | null): boolean {
+  return decodeSessionToken(token) !== null;
 }
 
 export { SESSION_MAX_AGE_SECONDS };
@@ -55,6 +60,11 @@ export function requireAdminApi(req: NextRequest): NextResponse | null {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
   return null;
+}
+
+/** Email of the currently signed-in admin, for routes that need the identity (not just the gate). */
+export function getSessionEmailFromApiRequest(req: NextRequest): string | null {
+  return decodeSessionToken(req.cookies.get(ADMIN_COOKIE_NAME)?.value);
 }
 
 /** Server Component guard — call at the top of every protected /admin/* page. */

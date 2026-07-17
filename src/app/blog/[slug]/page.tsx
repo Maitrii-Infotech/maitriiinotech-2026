@@ -73,7 +73,8 @@ export default async function BlogPostPage({
         )}
         <h1 className="font-rader">{post.title}</h1>
         <p className="mn blog-article-meta">
-          {post.author}
+          {post.authorName}
+          {post.authorDesignation && ` · ${post.authorDesignation}`}
           {post.publishedAt &&
             ` · ${new Date(post.publishedAt).toLocaleDateString("en-US", {
               year: "numeric",
@@ -81,6 +82,20 @@ export default async function BlogPostPage({
               day: "numeric",
             })}`}
         </p>
+        {(post.authorLinkedin || post.authorX) && (
+          <p className="mn blog-article-author-links">
+            {post.authorLinkedin && (
+              <a href={post.authorLinkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            )}
+            {post.authorX && (
+              <a href={post.authorX} target="_blank" rel="noopener noreferrer">
+                X
+              </a>
+            )}
+          </p>
+        )}
       </header>
 
       {post.coverImage && (

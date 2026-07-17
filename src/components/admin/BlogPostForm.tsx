@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ImagePlus } from "lucide-react";
 import { slugify } from "@/lib/slugify";
@@ -18,7 +18,11 @@ export type BlogPostInitial = {
   seoDescription: string;
   tags: string[];
   keywords: string[];
-  author: string;
+  authorName: string;
+  authorEmail: string;
+  authorDesignation: string;
+  authorLinkedin: string;
+  authorX: string;
 };
 
 const inputClass =
@@ -44,10 +48,32 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
   const [seoTitle, setSeoTitle] = useState(initialPost?.seoTitle || "");
   const [seoDescription, setSeoDescription] = useState(initialPost?.seoDescription || "");
   const [status, setStatus] = useState<"draft" | "published">(initialPost?.status || "draft");
-  const [author, setAuthor] = useState(initialPost?.author || "Maitrii Infotech");
+  const [authorName, setAuthorName] = useState(initialPost?.authorName || "Maitrii Infotech");
+  const [authorEmail, setAuthorEmail] = useState(initialPost?.authorEmail || "");
+  const [authorDesignation, setAuthorDesignation] = useState(initialPost?.authorDesignation || "");
+  const [authorLinkedin, setAuthorLinkedin] = useState(initialPost?.authorLinkedin || "");
+  const [authorX, setAuthorX] = useState(initialPost?.authorX || "");
   const [submitting, setSubmitting] = useState(false);
   const [submitProgress, setSubmitProgress] = useState("");
   const [error, setError] = useState("");
+
+  // New posts only — pre-fill the byline from the signed-in admin's profile
+  // so it doesn't have to be retyped on every post (still fully editable below).
+  useEffect(() => {
+    if (initialPost) return;
+    fetch("/api/admin/me")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!data.ok) return;
+        setAuthorName(data.admin.name);
+        setAuthorEmail(data.admin.email);
+        setAuthorDesignation(data.admin.designation);
+        setAuthorLinkedin(data.admin.linkedinUrl);
+        setAuthorX(data.admin.xUrl);
+      })
+      .catch(() => {});
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleTitleChange = (value: string) => {
     setTitle(value);
@@ -81,7 +107,11 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
       status,
       seoTitle,
       seoDescription,
-      author,
+      authorName,
+      authorEmail,
+      authorDesignation,
+      authorLinkedin,
+      authorX,
       tags: tagsInput
         .split(",")
         .map((t) => t.trim())
@@ -258,10 +288,62 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
           </div>
 
           <div className="rounded-2xl border border-maitrii-navy/10 bg-bg p-4">
-            <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wide text-maitrii-navy/60">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-wide text-maitrii-navy/60">
               Author
-            </label>
-            <input value={author} onChange={(e) => setAuthor(e.target.value)} className={inputClass} />
+            </p>
+            <div className="flex flex-col gap-3">
+              <div>
+                <label className="mb-1.5 block font-narrow text-xs text-maitrii-navy/50">Name</label>
+                <input
+                  value={authorName}
+                  onChange={(e) => setAuthorName(e.target.value)}
+                  required
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block font-narrow text-xs text-maitrii-navy/50">
+                  Email (optional)
+                </label>
+                <input
+                  type="email"
+                  value={authorEmail}
+                  onChange={(e) => setAuthorEmail(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block font-narrow text-xs text-maitrii-navy/50">
+                  Designation
+                </label>
+                <input
+                  value={authorDesignation}
+                  onChange={(e) => setAuthorDesignation(e.target.value)}
+                  placeholder="e.g. Founder"
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block font-narrow text-xs text-maitrii-navy/50">
+                  LinkedIn URL (optional)
+                </label>
+                <input
+                  value={authorLinkedin}
+                  onChange={(e) => setAuthorLinkedin(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className="mb-1.5 block font-narrow text-xs text-maitrii-navy/50">
+                  X (Twitter) URL (optional)
+                </label>
+                <input
+                  value={authorX}
+                  onChange={(e) => setAuthorX(e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-maitrii-navy/10 bg-bg p-4">
