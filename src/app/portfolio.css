@@ -5578,6 +5578,25 @@
     margin-bottom: 0.25rem;
   }
 
+  .wgl-card__confidential-badge {
+    display: inline-block;
+    margin-left: 0.6em;
+    padding: 0.15em 0.6em;
+    border-radius: 999px;
+    border: 1px solid var(--maitrii-navy);
+    color: var(--maitrii-navy);
+    letter-spacing: 0.1em;
+  }
+
+  .wgl-card__confidential-note {
+    font-family: "formula-narrow", sans-serif;
+    font-style: italic;
+    font-size: clamp(0.72rem, 0.8vw, 0.82rem);
+    color: color-mix(in srgb, var(--maitrii-navy) 55%, transparent);
+    margin-bottom: 0.75rem;
+    margin-top: -0.4rem;
+  }
+
   .wgl-card__title {
     font-family: "rader", sans-serif;
     font-weight: 600;
