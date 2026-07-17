@@ -5680,6 +5680,9 @@
     padding: 4vw;
     pointer-events: none;
     overflow: hidden;
+    /* soft blur so the wordmark reads as ambient background, not competing
+       with the cards floating above it */
+    filter: blur(3px);
     /* hidden until GSAP has scattered the characters — otherwise the
        assembled, full-opacity wordmark flashes for a frame on mount */
     opacity: 0;
