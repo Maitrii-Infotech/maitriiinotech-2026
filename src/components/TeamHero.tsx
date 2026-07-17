@@ -3,10 +3,12 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { User } from "lucide-react";
 
 // Floating cards: the two real directors sit front-and-center; the rest
 // stay abstract brand-toned placeholders (no fake stock-photo "team").
+// The two `tone: navy` cards are invisible spacers — they keep the fan's
+// symmetry (bookend slots) but render nothing visible to users. They still
+// exist in the DOM/HTML (aria-hidden), just never shown as a blank card.
 const CARD_DATA = [
   { tone: "navy" as const },
  { image: "/ourTeam/deelip.png", name: "Dileep" },
@@ -16,21 +18,24 @@ const CARD_DATA = [
   { image: "/maitriiinfotechmedia/team/utkarsh-goyal.png", name: "Utkarsh Goyal" },
   { image: "/maitriiinfotechmedia/team/kanishk-goyal.jpg", name: "Kanishk Goyal" },
   { image: "/ourTeam/vishvajeetshukla.in.png", name: "Vishvajeet Shukla" },
+  { image: "/ourTeam/arvindkumawat.jpg", name: "Arvind Kumawat" },
   {image: "/ourTeam/kartik.jpg" as const },
   { tone: "navy" as const },
 ];
-const ROTATIONS = [-9, -5, -2, 3, 0, 4, 7, -4];
-const DEPTHS = [14, 10, 8, 12, 6, 11, 9, 13];
+// One entry per CARD_DATA card — a symmetric 9-card fan.
+const ROTATIONS = [-9, -6, -4, -2, 0, 2, 4, 6, 9];
+const DEPTHS = [14, 11, 9, 7, 6, 8, 10, 12, 13];
 
 const FAN_MOVES = [
-  { x: -260, y: -40, rot: -25 },
-  { x: -200, y: 20, rot: -18 },
-  { x: -120, y: 80, rot: -10 },
-  { x: -40, y: 120, rot: -4 },
-  { x: 40, y: 120, rot: 4 },
-  { x: 120, y: 80, rot: 12 },
-  { x: 200, y: 20, rot: 22 },
-  { x: 260, y: -40, rot: 28 },
+  { x: -280, y: -40, rot: -28 },
+  { x: -210, y: 10, rot: -21 },
+  { x: -140, y: 60, rot: -14 },
+  { x: -70, y: 100, rot: -7 },
+  { x: 0, y: 120, rot: 0 },
+  { x: 70, y: 100, rot: 7 },
+  { x: 140, y: 60, rot: 14 },
+  { x: 210, y: 10, rot: 21 },
+  { x: 280, y: -40, rot: 28 },
 ];
 
 /**
@@ -277,7 +282,7 @@ export default function TeamHero() {
     <section className="tm-hero" ref={rootRef}>
       <h1 className="tm-small-team">
         <span className="word">
-          <span>Small</span>
+          <span>Our</span>
         </span>
         &nbsp;
         <span className="word">
@@ -301,9 +306,13 @@ export default function TeamHero() {
                 <img src={card.image} alt={card.name} className="tm-card-img" />
               </div>
             ) : (
-              <div className={`tm-card tm-card--${card.tone}`} key={i}>
-                <User />
-              </div>
+              // invisible spacer — holds the fan slot, hidden from users
+              <div
+                className="tm-card tm-card--photo"
+                key={i}
+                style={{ visibility: "hidden" }}
+                aria-hidden
+              />
             )
           )}
         </div>
@@ -318,11 +327,7 @@ export default function TeamHero() {
             <div className="tm-mcard tm-mcard--photo" key={i}>
               <img src={card.image} alt={card.name} className="tm-card-img" />
             </div>
-          ) : (
-            <div className={`tm-mcard tm-mcard--${card.tone}`} key={i}>
-              <User />
-            </div>
-          )
+          ) : null
         )}
       </div>
     </section>

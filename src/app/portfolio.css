@@ -5542,6 +5542,15 @@
     object-fit: cover;
   }
 
+  /* no screenshot yet — ambient gradient tile instead of a broken image */
+  .wgl-card__content--empty {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-navy);
+  }
+
   /* Once the WebGL texture is live, the plane behind the (transparent) card is
      the image — hide the DOM <img>. Never set if the texture fails to load. */
   .wgl-card__content.wgl-ready img {

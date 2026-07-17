@@ -6,9 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { User } from "lucide-react";
 import { LEADERSHIP_TEAM } from "@/data/about";
 
-const PLACEHOLDER_SLOTS = 6;
+const PLACEHOLDER_SLOTS = 0;
 
-/** "The Crew" roster grid — real leadership + open placeholder slots. */
+/** "The Crew" roster grid — full team, no open placeholder slots. */
 export default function TeamRoster() {
   const rootRef = useRef<HTMLElement>(null);
 

@@ -13,9 +13,9 @@ gsap.registerPlugin(ScrollTrigger);
 // CSS file was missing, so it's re-authored in spotlight-gallery.css, themed
 // to the brand palette + project fonts. Uses the real project data/images
 // (same set as the grid below), not stock placeholders.
-const spotlightItems = PORTFOLIO_PROJECTS.map((project) => ({
+const spotlightItems = PORTFOLIO_PROJECTS.filter((project) => project.image).map((project) => ({
   name: project.title,
-  img: project.image,
+  img: project.image as string,
 }));
 
 export default function SpotlightGallery() {

@@ -91,6 +91,14 @@ export const LEADERSHIP_TEAM = [
     email: "anjali.jangid@maitriiinfotech.com"
   },
   {
+    name: "Arvind Kumawat",
+    role: "FullStack Developer",
+    bio: "Arvind is a dedicated FullStack Developer who builds clean, reliable web applications end to end. He pairs solid engineering fundamentals with a sharp eye for detail to turn ideas into polished, production-ready products.",
+    image: "/ourTeam/arvindkumawat.jpg",
+    linkedin: "#",
+    email: "arvind.kumawat@maitriiinfotech.com"
+  },
+  {
     name: "Kartik Sharma",
     role: "FullStack Developer",
     bio: "Kartik is a versatile FullStack Developer who thrives on building scalable, performant web applications. With a strong command of modern frameworks and a keen eye for detail, he turns complex requirements into elegant, user-friendly solutions.",

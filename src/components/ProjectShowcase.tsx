@@ -652,20 +652,34 @@ export default function ProjectShowcase() {
         {PORTFOLIO_PROJECTS.map((project) => (
           <div className="wgl-card" key={project.title}>
             <div className="wgl-card__content">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                decoding="async"
-              />
+              {project.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="wgl-card__content--empty" aria-hidden />
+              )}
             </div>
             {/* Info panel — sits BELOW the image (both desktop & mobile),
                 always visible, never overlaps the artwork. */}
             <div className="wgl-card__details">
-              <span className="wgl-card__category">{project.category}</span>
+              <span className="wgl-card__category">
+                {project.category}
+                {project.confidential && (
+                  <span className="wgl-card__confidential-badge">Confidential</span>
+                )}
+              </span>
               <h3 className="wgl-card__title">{project.title}</h3>
               <p className="wgl-card__desc">{project.description}</p>
+              {project.confidential && (
+                <p className="wgl-card__confidential-note">
+                  Project details withheld under confidentiality policy.
+                </p>
+              )}
               <div className="wgl-card__tech">
                 {project.technologies.map((tech) => (
                   <span key={tech} className="wgl-card__tech-chip">
