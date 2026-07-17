@@ -1,6 +1,7 @@
 // Real project data — ported from maitrii_portfolio_FINAL.md (July 2026, 21 projects).
 
 const BANNER = "/maitriiinfotechmedia/projectbanner";
+const SHOT = "/newporjectiamges";
 
 export type PortfolioProject = {
   title: string;
@@ -23,7 +24,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A full-stack SaaS platform covering loan origination, collection, bookkeeping, HRMS, task management, and smart reporting — built and owned by Maitrii Infotech.",
     technologies: ["Next.js", "PostgreSQL", "Multi-Tenant Architecture", "RBAC"],
     results: "Own product — end-to-end lending SaaS, live",
-    image: `${BANNER}/fundflick.png`,
+    image: `${SHOT}/fundlfick.png`,
     link: "https://fundflick.in",
   },
   {
@@ -33,7 +34,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A custom-trained YOLO + GPT-4o plant disease diagnosis app — live on Google Play Store. Not a wrapper. A real ML pipeline with species detection, structured pathology analysis, and treatment product matching.",
     technologies: ["YOLOv8 (custom)", "GPT-4o", "React Native", "FastAPI"],
     results: "Live on Google Play Store",
-    image: `${BANNER}/gennai2-16x10.jpg`,
+    image: `${SHOT}/genaai-garden.png`,
     link: "/product/gardengenai",
   },
   {
@@ -43,6 +44,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'A subscription-based mobile app letting users build a personal profile — Q&A, photo albums, and legacy content — and grant trusted "Protectors" granular access. Live on both App Store and Google Play.',
     technologies: ["React Native", "Expo SDK 54", "Node.js", "MongoDB"],
     results: "Live on App Store & Google Play",
+    image: `${SHOT}/Chronicle.png`,
     confidential: true,
   },
   {
@@ -52,6 +54,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A full-stack WhatsApp automation platform that handles incoming customer conversations using a RAG knowledge base — with natural typing indicators, multi-agent orchestration, and always-available human override.",
     technologies: ["LangChain", "OpenAI API", "RAG Pipeline", "Socket.IO"],
     results: "24/7 automated customer coverage",
+    image: `${SHOT}/whatsappapi.png`,
     confidential: true,
   },
   {
@@ -61,7 +64,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A complete Transportation Management System with live GPS fleet tracking, admin and client portals, end-to-end dispatch workflows, and full billing and ledger reconciliation — live in production.",
     technologies: ["Next.js", "GPS Telematics API", "Socket.IO", "PWA"],
     results: "Live in production, real-time fleet visibility",
-    image: "/img/fleet-logistics-1.png",
+    image: `${SHOT}/fleet.jpeg`,
     link: "/product/fleet-logistics",
     confidential: true,
   },
@@ -72,6 +75,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A multi-tenant HRMS with automated payroll, facial recognition attendance, an AI HR assistant, and PF/ESI/TDS statutory compliance — live and in use at Maitrii Infotech.",
     technologies: ["React.js", "Node.js", "OpenAI API", "Puppeteer"],
     results: "100% elimination of manual payroll, live internally",
+    image: `${SHOT}/hrms.png`,
   },
   {
     title: "SparkServe DMS",
@@ -80,6 +84,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A complete DMS covering every stage of a vehicle service visit — digital intake, token queue, job cards, multi-technician assignment, inventory, TVS-standard invoicing, and gate pass clearance.",
     technologies: ["React.js", "AWS Rekognition OCR", "Redis", "MongoDB"],
     results: "Billing time cut from 10–15 min to under 60s",
+    image: `${SHOT}/dbmssparkserv.png`,
   },
   {
     title: "Campaign Portal",
@@ -88,6 +93,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A production-grade multi-channel campaign platform dispatching bulk Email, SMS, and IVR voice campaigns through a fully queue-driven, event-based pipeline.",
     technologies: ["Node.js", "AWS SQS/SES", "Redis", "React.js"],
     results: "35% throughput gain, 100K+ messages/day",
+    image: `${SHOT}/campaignprottal.png`,
     confidential: true,
   },
   {
@@ -97,7 +103,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A secure SaaS for individuals to record assets, digital accounts, nominees, and final wishes — with family access gated behind verified death-certificate release.",
     technologies: ["React 18", "Firebase", "Razorpay", "Framer Motion"],
     results: "Live SaaS, ₹5,100 lifetime pricing",
-    image: `${BANNER}/aakhripal.png`,
+    image: `${SHOT}/akhirpal.png`,
     link: "https://aakhripal.com",
   },
   {
@@ -107,7 +113,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A full-stack B2B digital commerce portal for a premium natural stone exporter — enabling international trade buyers to discover, filter, wishlist, and inquire around the clock.",
     technologies: ["Next.js 16", "MongoDB", "Cloudinary", "GSAP"],
     results: "Live and indexed in international search",
-    image: `${BANNER}/lamsorexport.avif`,
+    image: `${SHOT}/lamsorexport.png`,
     link: "https://www.lamsorexports.com/",
   },
   {
@@ -117,7 +123,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Web platform development for Pollstar — the authoritative source for live entertainment industry data, concert tours, ticket information, and venue analytics serving the global music industry.",
     technologies: ["Web Development", "Frontend Engineering", "Performance Optimization"],
     results: "International production-standard delivery",
-    image: `${BANNER}/poll%20star.png`,
+    image: `${SHOT}/pollstar.png`,
     link: "https://www.pollstar.com/",
   },
   {
@@ -127,6 +133,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A multi-sided marketplace connecting job seekers with employees at verified companies — with payment escrow, automated refund protection via BullMQ, real-time chat, and 3D immersive UI.",
     technologies: ["React 19", "Three.js", "Node.js", "BullMQ"],
     results: "Built-in financial protection, own product",
+    image: `${SHOT}/jobreffreal.png`,
   },
   {
     title: "Dr. Gunjan Mittal Clinic",
@@ -135,7 +142,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A digital clinic and pharmacy management system for a gynaecology clinic in Agra — patient records, prescription management, batch-level pharmacy inventory, and multi-format PDF billing.",
     technologies: ["React", "Node.js", "MongoDB", "jsPDF"],
     results: "Faster intake, live at a 4.8★ Agra clinic",
-    image: "/products/clinic.jpg",
+    image: `${SHOT}/doctor.jpeg`,
     link: "/product/clinic",
   },
   {
@@ -145,6 +152,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A floral subscription platform with wallet-based checkout, recurring delivery scheduling, automated route planning, and a full customer support ticket system.",
     technologies: ["React", "Prisma ORM", "PostgreSQL", "Razorpay"],
     results: "Automated recurring revenue model",
+    image: `${SHOT}/PetalLoop.png`,
     confidential: true,
   },
   {

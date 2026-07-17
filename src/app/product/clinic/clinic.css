@@ -475,7 +475,11 @@
   .cl-bento {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 1fr;
+    /* was `1fr` — in an auto-height grid, fr row tracks compute shorter than
+       their content, so the taller wide cards overflowed into the next row
+       and visually overlapped. min-content floor keeps every row at least as
+       tall as its content; 1fr still equalises the leftover space. */
+    grid-auto-rows: minmax(min-content, 1fr);
     gap: 1.25rem;
   }
   .cl-bento-card {

@@ -5630,7 +5630,7 @@
     max-width: 440px;
     height: auto;
     margin: 18vh auto;
-    opacity: 0;
+    opacity: 1;
   }
 
   .wgl-card:nth-child(odd) {
@@ -5640,32 +5640,27 @@
     transform: translateX(-15vw);
   }
 
-  .wgl-card.is-visible {
-    opacity: 1;
-    transition: opacity 0.5s ease;
-  }
-
+  /* card entrance/bulge animation removed — cards render as static images */
   .wgl-card__content {
     position: relative;
     width: 100%;
+    /* fallback shape for the empty (no-image) gradient tile; cards WITH an
+       image drop this and size to the image so nothing is cropped (see :has) */
     aspect-ratio: 16 / 10;
     border-radius: 2vw;
     overflow: hidden;
     cursor: pointer;
-    transform: scale(0.5);
-    transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  .wgl-card.is-visible .wgl-card__content {
-    transform: scale(1);
+  /* image cards: let the picture define the height — full image, no crop */
+  .wgl-card__content:has(img) {
+    aspect-ratio: auto;
   }
 
   .wgl-card__content img {
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
   }
 
   /* no screenshot yet — ambient gradient tile instead of a broken image */
@@ -5675,6 +5670,22 @@
     width: 100%;
     height: 100%;
     background: var(--gradient-navy);
+  }
+
+  /* Confidential — solid red cover over the artwork, static (no animation) */
+  .wgl-card__confidential-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--maitrii-red);
+    color: #fff;
+    font-family: "supply-mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: clamp(0.9rem, 1.5vw, 1.25rem);
   }
 
   /* Once the WebGL texture is live, the plane behind the (transparent) card is

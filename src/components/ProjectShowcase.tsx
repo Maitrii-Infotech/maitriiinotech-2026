@@ -338,19 +338,17 @@ export default function ProjectShowcase() {
     ).matches;
     const finePointer = window.matchMedia("(pointer: fine)").matches;
 
+    // Card bulge/entrance animation removed — cards render as plain static
+    // images (the DOM <img>). Force the no-WebGL path so nothing hides the
+    // <img> and no hover-distortion runs.
+    const CARD_FX_DISABLED: boolean = true;
+
     const cards = Array.from(track.querySelectorAll<HTMLElement>(".wgl-card"));
 
-    /* ── Static / no-WebGL path: just the CSS bounce-in via IntersectionObserver ── */
-    if (reduce || !finePointer) {
-      const io = new IntersectionObserver(
-        (obs) =>
-          obs.forEach((o) => {
-            if (o.isIntersecting) o.target.classList.add("is-visible");
-          }),
-        { threshold: 0.15 },
-      );
-      cards.forEach((c) => io.observe(c));
-      return () => io.disconnect();
+    /* ── Static / no-WebGL path ── */
+    if (CARD_FX_DISABLED || reduce || !finePointer) {
+      cards.forEach((c) => c.classList.add("is-visible"));
+      return;
     }
 
     const contents = cards.map(
@@ -662,6 +660,11 @@ export default function ProjectShowcase() {
                 />
               ) : (
                 <div className="wgl-card__content--empty" aria-hidden />
+              )}
+              {/* Confidential client — mask the screenshot with a solid red
+                  cover so the client identity in the artwork isn't exposed. */}
+              {project.confidential && (
+                <div className="wgl-card__confidential-cover">Confidential</div>
               )}
             </div>
             {/* Info panel — sits BELOW the image (both desktop & mobile),
