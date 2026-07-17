@@ -16,7 +16,7 @@ const CARD_DATA = [
   { image: "/maitriiinfotechmedia/team/utkarsh-goyal.png", name: "Utkarsh Goyal" },
   { image: "/maitriiinfotechmedia/team/kanishk-goyal.jpg", name: "Kanishk Goyal" },
   { image: "/ourTeam/vishvajeetshukla.in.png", name: "Vishvajeet Shukla" },
-  { tone: "coral" as const },
+  {image: "/ourTeam/kartik.jpg" as const },
   { tone: "navy" as const },
 ];
 const ROTATIONS = [-9, -5, -2, 3, 0, 4, 7, -4];
