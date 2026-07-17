@@ -11,8 +11,18 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/blog` },
 };
 
-export default async function BlogIndexPage() {
+export default async function BlogIndexPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category: activeCategory } = await searchParams;
   const posts = await getPublishedPosts();
+
+  const categories = [...new Set(posts.map((p) => p.category).filter(Boolean))].sort();
+  const filteredPosts = activeCategory
+    ? posts.filter((p) => p.category === activeCategory)
+    : posts;
 
   return (
     <div className="blog-page">
@@ -24,11 +34,33 @@ export default async function BlogIndexPage() {
         </p>
       </section>
 
-      {posts.length === 0 ? (
-        <p className="blog-empty font-narrow">No posts yet — check back soon.</p>
+      {categories.length > 0 && (
+        <div className="blog-filter-bar">
+          <Link
+            href="/blog"
+            className={`mn blog-filter-pill${!activeCategory ? " blog-filter-pill--active" : ""}`}
+          >
+            All
+          </Link>
+          {categories.map((cat) => (
+            <Link
+              key={cat}
+              href={`/blog?category=${encodeURIComponent(cat)}`}
+              className={`mn blog-filter-pill${activeCategory === cat ? " blog-filter-pill--active" : ""}`}
+            >
+              {cat}
+            </Link>
+          ))}
+        </div>
+      )}
+
+      {filteredPosts.length === 0 ? (
+        <p className="blog-empty font-narrow">
+          {activeCategory ? `No posts in "${activeCategory}" yet.` : "No posts yet — check back soon."}
+        </p>
       ) : (
         <div className="blog-grid">
-          {posts.map((post) => (
+          {filteredPosts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
               {post.coverImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -37,15 +69,18 @@ export default async function BlogIndexPage() {
                 <div className="blog-card-img blog-card-img--empty" aria-hidden />
               )}
               <div className="blog-card-body">
-                {post.publishedAt && (
-                  <p className="mn blog-card-date">
-                    {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "short",
-                      day: "numeric",
-                    })}
-                  </p>
-                )}
+                <div className="blog-card-meta-row">
+                  {post.publishedAt && (
+                    <p className="mn blog-card-date">
+                      {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </p>
+                  )}
+                  {post.category && <span className="mn blog-card-category">{post.category}</span>}
+                </div>
                 <h2 className="font-rader">{post.title}</h2>
                 <p className="blog-card-excerpt font-narrow">{post.excerpt}</p>
                 {post.tags.length > 0 && (

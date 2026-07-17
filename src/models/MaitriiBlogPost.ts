@@ -10,6 +10,7 @@ const MaitriiBlogPostSchema = new Schema(
     status: { type: String, enum: ["draft", "published"], default: "draft" },
     seoTitle: { type: String, default: "" },
     seoDescription: { type: String, default: "" },
+    category: { type: String, default: "" },
     tags: { type: [String], default: [] },
     keywords: { type: [String], default: [] },
     authorName: { type: String, default: "Maitrii Infotech" },

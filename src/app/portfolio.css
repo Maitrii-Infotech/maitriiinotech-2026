@@ -6247,6 +6247,48 @@
     color: color-mix(in srgb, var(--maitrii-navy) 50%, transparent);
   }
 
+  .blog-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6em;
+    margin: 0 auto 3em;
+  }
+
+  .blog-filter-pill {
+    padding: 0.5em 1.1em;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 20, 40, 0.12);
+    color: color-mix(in srgb, var(--maitrii-navy) 70%, transparent);
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+  }
+
+  .blog-filter-pill:hover {
+    border-color: var(--maitrii-red);
+    color: var(--maitrii-red);
+  }
+
+  .blog-filter-pill--active {
+    background: var(--gradient-coral);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .blog-filter-pill--active:hover {
+    color: #fff;
+  }
+
+  .blog-card-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+  }
+
+  .blog-card-category {
+    color: color-mix(in srgb, var(--maitrii-navy) 55%, transparent);
+  }
+
   .blog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -6290,11 +6332,23 @@
     color: var(--maitrii-red);
   }
 
-  .blog-card-body h2 {
+  .blog-card-body h2,
+  .blog-card-body h3 {
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--maitrii-navy);
     line-height: 1.25;
+  }
+
+  .blog-related {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1.5em 8em;
+  }
+
+  .blog-related-heading {
+    color: var(--maitrii-red);
+    margin-bottom: 1.5em;
   }
 
   .blog-card-excerpt {
@@ -6371,6 +6425,17 @@
     margin-top: 1.25em;
   }
 
+  /* pasted/imported content sometimes carries its own h1 (duplicating the
+     post title above) or h4-h6 — style every heading level so nothing falls
+     back to the browser's unstyled default look */
+  .blog-content h1 {
+    font-family: var(--font-rader);
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 2em;
+  }
+
   .blog-content h2 {
     font-family: var(--font-rader);
     font-size: 1.5rem;
@@ -6385,6 +6450,16 @@
     font-weight: 700;
     line-height: 1.3;
     margin-top: 1.75em;
+  }
+
+  .blog-content h4,
+  .blog-content h5,
+  .blog-content h6 {
+    font-family: var(--font-rader);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.5em;
   }
 
   .blog-content a {

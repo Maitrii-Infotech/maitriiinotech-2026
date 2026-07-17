@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPublishedPostBySlug } from "@/lib/blog";
+import { getPublishedPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { SITE_URL, buildBlogPostingJsonLd } from "@/lib/seo";
 
 export const revalidate = 60;
@@ -52,8 +53,10 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const jsonLd = buildBlogPostingJsonLd(post);
+  const relatedPosts = await getRelatedPosts(post.slug, post.category, post.tags);
 
   return (
+    <>
     <article className="blog-article">
       {/* Inline (not next/script) so JS-less crawlers still see it. */}
       <script
@@ -105,5 +108,37 @@ export default async function BlogPostPage({
 
       <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
     </article>
+
+    {relatedPosts.length > 0 && (
+      <section className="blog-related">
+        <h2 className="mn blog-related-heading">Related posts</h2>
+        <div className="blog-grid">
+          {relatedPosts.map((related) => (
+            <Link key={related.slug} href={`/blog/${related.slug}`} className="blog-card">
+              {related.coverImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={related.coverImage} alt={related.title} className="blog-card-img" />
+              ) : (
+                <div className="blog-card-img blog-card-img--empty" aria-hidden />
+              )}
+              <div className="blog-card-body">
+                {related.publishedAt && (
+                  <p className="mn blog-card-date">
+                    {new Date(related.publishedAt).toLocaleDateString("en-US", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
+                  </p>
+                )}
+                <h3 className="font-rader">{related.title}</h3>
+                <p className="blog-card-excerpt font-narrow">{related.excerpt}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    )}
+    </>
   );
 }

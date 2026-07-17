@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
+import { revalidateTag, revalidatePath } from "next/cache";
 import { requireAdminApi } from "@/lib/adminAuth";
 import { dbConnect } from "@/lib/mongodb";
 import MaitriiBlogPost from "@/models/MaitriiBlogPost";
 import { slugify } from "@/lib/slugify";
 import { resolveChunkedContent } from "@/lib/blogContentChunks";
+import { BLOG_CACHE_TAG } from "@/lib/blog";
 
 export const runtime = "nodejs";
 
@@ -43,6 +45,7 @@ function toPostJson(post: {
   status: string;
   seoTitle?: string;
   seoDescription?: string;
+  category?: string;
   tags?: string[];
   keywords?: string[];
   authorName?: string;
@@ -64,6 +67,7 @@ function toPostJson(post: {
     status: post.status,
     seoTitle: post.seoTitle || "",
     seoDescription: post.seoDescription || "",
+    category: post.category || "",
     tags: post.tags || [],
     keywords: post.keywords || [],
     authorName: post.authorName || "",
@@ -137,6 +141,7 @@ export async function PUT(
   const coverImage = sanitizeLine(body.coverImage, 300);
   const seoTitle = sanitizeLine(body.seoTitle, 70);
   const seoDescription = sanitizeText(body.seoDescription, 160);
+  const category = sanitizeLine(body.category, 100);
   const authorName = sanitizeLine(body.authorName, 100) || "Maitrii Infotech";
   const authorEmail = sanitizeLine(body.authorEmail, 200);
   const authorDesignation = sanitizeLine(body.authorDesignation, 100);
@@ -187,6 +192,7 @@ export async function PUT(
       status,
       seoTitle,
       seoDescription,
+      category,
       tags,
       keywords,
       authorName,
@@ -202,6 +208,11 @@ export async function PUT(
   if (!post) {
     return NextResponse.json({ ok: false, error: "Post not found" }, { status: 404 });
   }
+
+  revalidateTag(BLOG_CACHE_TAG, { expire: 0 });
+  revalidatePath("/blog");
+  revalidatePath(`/blog/${slug}`);
+  if (existing.slug !== slug) revalidatePath(`/blog/${existing.slug}`);
 
   return NextResponse.json({ ok: true, post: toPostJson(post) });
 }
@@ -223,6 +234,10 @@ export async function DELETE(
   if (!post) {
     return NextResponse.json({ ok: false, error: "Post not found" }, { status: 404 });
   }
+
+  revalidateTag(BLOG_CACHE_TAG, { expire: 0 });
+  revalidatePath("/blog");
+  revalidatePath(`/blog/${post.slug}`);
 
   return NextResponse.json({ ok: true });
 }

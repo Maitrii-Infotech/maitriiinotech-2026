@@ -21,6 +21,7 @@ const NAV_ITEMS = [
   },
   { label: "Team", href: "/team" },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Blog", href: "/blog" },
   { label: "Do I Need AI", href: "/do-i-need-ai" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },

@@ -16,6 +16,7 @@ export type BlogPostInitial = {
   status: "draft" | "published";
   seoTitle: string;
   seoDescription: string;
+  category: string;
   tags: string[];
   keywords: string[];
   authorName: string;
@@ -43,6 +44,7 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
   const [content, setContent] = useState(initialPost?.content || "");
   const [coverImage, setCoverImage] = useState(initialPost?.coverImage || "");
   const [coverUploading, setCoverUploading] = useState(false);
+  const [category, setCategory] = useState(initialPost?.category || "");
   const [tagsInput, setTagsInput] = useState((initialPost?.tags || []).join(", "));
   const [keywordsInput, setKeywordsInput] = useState((initialPost?.keywords || []).join(", "));
   const [seoTitle, setSeoTitle] = useState(initialPost?.seoTitle || "");
@@ -107,6 +109,7 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
       status,
       seoTitle,
       seoDescription,
+      category,
       authorName,
       authorEmail,
       authorDesignation,
@@ -273,6 +276,21 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
                 e.target.value = "";
               }}
             />
+          </div>
+
+          <div className="rounded-2xl border border-maitrii-navy/10 bg-bg p-4">
+            <label className="mb-1.5 block font-mono text-[11px] uppercase tracking-wide text-maitrii-navy/60">
+              Category
+            </label>
+            <input
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              placeholder="e.g. Engineering"
+              className={inputClass}
+            />
+            <p className="mt-1.5 font-narrow text-xs text-maitrii-navy/40">
+              Used to surface related posts on the article page.
+            </p>
           </div>
 
           <div className="rounded-2xl border border-maitrii-navy/10 bg-bg p-4">

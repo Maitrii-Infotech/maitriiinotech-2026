@@ -35,6 +35,7 @@ export default async function AdminEditBlogPostPage({
           status: post.status as "draft" | "published",
           seoTitle: post.seoTitle || "",
           seoDescription: post.seoDescription || "",
+          category: post.category || "",
           tags: post.tags || [],
           keywords: post.keywords || [],
           authorName: post.authorName || "",

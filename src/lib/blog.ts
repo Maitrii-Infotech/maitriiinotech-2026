@@ -1,6 +1,9 @@
-import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { dbConnect } from "@/lib/mongodb";
 import MaitriiBlogPost from "@/models/MaitriiBlogPost";
+
+/** Bust with revalidateTag(BLOG_CACHE_TAG) from the admin create/update/delete routes. */
+export const BLOG_CACHE_TAG = "blog-posts";
 
 export type PublicBlogPost = {
   title: string;
@@ -10,6 +13,7 @@ export type PublicBlogPost = {
   coverImage: string;
   seoTitle: string;
   seoDescription: string;
+  category: string;
   tags: string[];
   keywords: string[];
   authorName: string;
@@ -29,6 +33,7 @@ type LeanBlogPost = {
   coverImage?: string;
   seoTitle?: string;
   seoDescription?: string;
+  category?: string;
   tags?: string[];
   keywords?: string[];
   authorName?: string;
@@ -49,6 +54,7 @@ function toPublicPost(post: LeanBlogPost): PublicBlogPost {
     coverImage: post.coverImage || "",
     seoTitle: post.seoTitle || "",
     seoDescription: post.seoDescription || "",
+    category: post.category || "",
     tags: post.tags || [],
     keywords: post.keywords || [],
     authorName: post.authorName || "Maitrii Infotech",
@@ -62,22 +68,77 @@ function toPublicPost(post: LeanBlogPost): PublicBlogPost {
 }
 
 const SELECT_FIELDS =
-  "title slug excerpt content coverImage seoTitle seoDescription tags keywords authorName authorEmail authorDesignation authorLinkedin authorX publishedAt updatedAt";
+  "title slug excerpt content coverImage seoTitle seoDescription category tags keywords authorName authorEmail authorDesignation authorLinkedin authorX publishedAt updatedAt";
 
-/** Cached per-request so generateMetadata + the page body don't double-query Mongo. */
-export const getPublishedPosts = cache(async (): Promise<PublicBlogPost[]> => {
-  await dbConnect();
-  const posts = await MaitriiBlogPost.find({ status: "published" })
-    .sort({ publishedAt: -1 })
-    .select(SELECT_FIELDS)
-    .lean();
-  return posts.map(toPublicPost);
-});
+export const getPublishedPosts = unstable_cache(
+  async (): Promise<PublicBlogPost[]> => {
+    await dbConnect();
+    const posts = await MaitriiBlogPost.find({ status: "published" })
+      .sort({ publishedAt: -1 })
+      .select(SELECT_FIELDS)
+      .lean();
+    return posts.map(toPublicPost);
+  },
+  ["blog-published-posts"],
+  { tags: [BLOG_CACHE_TAG] }
+);
 
-export const getPublishedPostBySlug = cache(
+export const getPublishedPostBySlug = unstable_cache(
   async (slug: string): Promise<PublicBlogPost | null> => {
     await dbConnect();
     const post = await MaitriiBlogPost.findOne({ slug, status: "published" }).lean();
     return post ? toPublicPost(post) : null;
-  }
+  },
+  ["blog-published-post-by-slug"],
+  { tags: [BLOG_CACHE_TAG] }
+);
+
+/** Same category first, then shared tags, then just-recent — always tries to fill up to `limit`. */
+export const getRelatedPosts = unstable_cache(
+  async (currentSlug: string, category: string, tags: string[], limit = 3): Promise<PublicBlogPost[]> => {
+    await dbConnect();
+    const picked = new Map<string, PublicBlogPost>();
+
+    if (category) {
+      const byCategory = await MaitriiBlogPost.find({
+        status: "published",
+        slug: { $ne: currentSlug },
+        category,
+      })
+        .sort({ publishedAt: -1 })
+        .limit(limit)
+        .select(SELECT_FIELDS)
+        .lean();
+      byCategory.forEach((p) => picked.set(p.slug, toPublicPost(p)));
+    }
+
+    if (picked.size < limit && tags.length > 0) {
+      const byTags = await MaitriiBlogPost.find({
+        status: "published",
+        slug: { $ne: currentSlug, $nin: [...picked.keys()] },
+        tags: { $in: tags },
+      })
+        .sort({ publishedAt: -1 })
+        .limit(limit - picked.size)
+        .select(SELECT_FIELDS)
+        .lean();
+      byTags.forEach((p) => picked.set(p.slug, toPublicPost(p)));
+    }
+
+    if (picked.size < limit) {
+      const recent = await MaitriiBlogPost.find({
+        status: "published",
+        slug: { $ne: currentSlug, $nin: [...picked.keys()] },
+      })
+        .sort({ publishedAt: -1 })
+        .limit(limit - picked.size)
+        .select(SELECT_FIELDS)
+        .lean();
+      recent.forEach((p) => picked.set(p.slug, toPublicPost(p)));
+    }
+
+    return [...picked.values()];
+  },
+  ["blog-related-posts"],
+  { tags: [BLOG_CACHE_TAG] }
 );
