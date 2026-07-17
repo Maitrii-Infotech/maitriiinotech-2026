@@ -132,6 +132,64 @@
     }
   }
 
+  /* ---------------------- mobile menu ---------------------- */
+  .fl-nav-hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    color: var(--fl-ink);
+    flex-shrink: 0;
+  }
+  @media (min-width: 1000px) {
+    .fl-nav-hamburger {
+      display: none;
+    }
+  }
+
+  .fl-mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: 2rem;
+    background: var(--fl-cream);
+    transform: translateY(-8%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+  }
+  .fl-mobile-menu--open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+  }
+  @media (min-width: 1000px) {
+    .fl-mobile-menu {
+      display: none;
+    }
+  }
+  .fl-mobile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 1.05rem;
+    color: rgba(20, 16, 15, 0.65);
+    padding: 0.5em 1em;
+    transition: color 0.25s ease;
+  }
+  .fl-mobile-link:hover {
+    color: var(--fl-ink);
+  }
+
   /* offset in-page anchors so the sticky nav doesn't cover section tops */
   #overview,
   #route,
@@ -227,6 +285,19 @@
     align-items: center;
     gap: 1rem;
     margin-top: 2.4rem;
+  }
+  /* stack + match widths on mobile — a wide primary pill next to a
+     content-sized secondary pill read as misaligned at narrow widths */
+  @media (max-width: 640px) {
+    .fl-hero-cta {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .fl-hero-cta .cta-consult,
+    .fl-hero-cta .fl-outline-btn {
+      justify-content: center;
+      width: 100%;
+    }
   }
 
   .fl-outline-btn {
@@ -521,9 +592,14 @@
     border-radius: 999px;
   }
   .fl-why-heading {
-    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    /* min was 2.6rem fixed regardless of viewport — "operators" (its own
+       hard-broken line, no wrap point) overflowed the card's padding and got
+       clipped by .fl-why-left's overflow:hidden on narrow phones. Scale down
+       harder (8vw) instead of holding a too-large floor. */
+    font-size: clamp(1.75rem, 8vw, 4.5rem);
     line-height: 0.95;
     color: #fff;
+    overflow-wrap: break-word;
   }
   .fl-why-sub {
     max-width: 34ch;

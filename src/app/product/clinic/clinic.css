@@ -130,6 +130,64 @@
     }
   }
 
+  /* ---------------------- mobile menu ---------------------- */
+  .cl-nav-hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    color: var(--cl-ink);
+    flex-shrink: 0;
+  }
+  @media (min-width: 1000px) {
+    .cl-nav-hamburger {
+      display: none;
+    }
+  }
+
+  .cl-mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: 2rem;
+    background: var(--cl-bg);
+    transform: translateY(-8%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+  }
+  .cl-mobile-menu--open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+  }
+  @media (min-width: 1000px) {
+    .cl-mobile-menu {
+      display: none;
+    }
+  }
+  .cl-mobile-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 1.05rem;
+    color: rgba(0, 0, 0, 0.6);
+    padding: 0.5em 1em;
+    transition: color 0.25s ease;
+  }
+  .cl-mobile-link:hover {
+    color: var(--cl-ink);
+  }
+
   #overview,
   #capabilities,
   #why,
@@ -284,6 +342,19 @@
     align-items: center;
     gap: 1rem;
     margin-top: 2.4rem;
+  }
+  /* stack + match widths on mobile — a wide primary pill next to a
+     content-sized secondary pill read as misaligned at narrow widths */
+  @media (max-width: 640px) {
+    .cl-hero-cta {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cl-hero-cta .cta-consult,
+    .cl-hero-cta .cl-outline-btn {
+      justify-content: center;
+      width: 100%;
+    }
   }
   .cl-hero-ecg {
     position: absolute;
@@ -486,9 +557,12 @@
     gap: 1.25rem;
   }
   .cl-why-title {
-    font-size: clamp(2.4rem, 5vw, 4rem);
+    /* scale harder on narrow phones instead of holding a large floor — the
+       fleet page's equivalent heading overflowed its card at a fixed 2.6rem min */
+    font-size: clamp(1.75rem, 8vw, 4rem);
     line-height: 0.98;
     color: var(--cl-ink);
+    overflow-wrap: break-word;
   }
   .cl-why-sub {
     max-width: 40ch;
