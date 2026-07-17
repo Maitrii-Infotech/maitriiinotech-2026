@@ -1,5 +1,5 @@
 // Real content ported from maitriiinfotech.com/about.
-import { Target, Eye, Lightbulb, Award, Users, Heart } from "lucide-react";
+import { Target, Eye, Lightbulb, Award, Users, Heart, ShieldCheck, Rocket } from "lucide-react";
 
 export const MISSION_VISION = [
   {
@@ -41,6 +41,16 @@ export const ABOUT_VALUES = [
     icon: Heart,
     title: "Integrity",
     description: "Building trust through transparency and ethical practices.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Reliability",
+    description: "Delivering dependable systems our clients can build their business on.",
+  },
+  {
+    icon: Rocket,
+    title: "Ownership",
+    description: "Taking full accountability for outcomes, from first line of code to launch.",
   },
 ];
 

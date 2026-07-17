@@ -661,17 +661,17 @@
     background-size: 2400px 1600px;
   }
 
-  /* Mobile/tablet: swap to a small repeating tile (watermark-tile-mobile.svg)
-     instead of the desktop's oversized baked canvas — tiles cleanly to any
-     hero height with no gaps, and stays a tiny asset on phones. No logo slot
-     on this tile; that lockup only needs to appear once and already sits in
-     the mobile nav bar. */
+  /* Mobile/tablet: one baked no-repeat canvas (watermark-tile-mobile.svg),
+     same approach as the desktop grid — a dense dim wall with ONE brighter
+     accent cell that REPLACES a row (~70% down), so nothing draws behind the
+     accent and it appears exactly once. Oversized + anchored to cover the
+     mobile hero. */
   @media (max-width: 1000px) {
     .hero2-bg-text {
       background-image: url("/hero2/watermark-tile-mobile.svg");
-      background-repeat: repeat;
-      background-position: top left;
-      background-size: 270px 42px;
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: 270px 1120px;
     }
   }
 
@@ -6211,204 +6211,6 @@
 
 /* ---------- blog ---------- */
 @layer components {
-  .blog-page {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 8em 1.5em 6em;
-  }
-
-  .blog-hero {
-    max-width: 40rem;
-    margin: 0 auto 3.5em;
-    text-align: center;
-  }
-
-  .blog-eyebrow {
-    color: var(--maitrii-red);
-    margin-bottom: 0.75em;
-  }
-
-  .blog-hero h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    color: var(--maitrii-navy);
-    line-height: 1.1;
-  }
-
-  .blog-hero-sub {
-    margin-top: 1em;
-    color: color-mix(in srgb, var(--maitrii-navy) 65%, transparent);
-    font-size: 1.05rem;
-  }
-
-  .blog-empty {
-    text-align: center;
-    padding: 4em 0;
-    color: color-mix(in srgb, var(--maitrii-navy) 50%, transparent);
-  }
-
-  .blog-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.6em;
-    margin: 0 auto 3em;
-  }
-
-  .blog-filter-pill {
-    padding: 0.5em 1.1em;
-    border-radius: 999px;
-    border: 1px solid rgba(11, 20, 40, 0.12);
-    color: color-mix(in srgb, var(--maitrii-navy) 70%, transparent);
-    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
-  }
-
-  .blog-filter-pill:hover {
-    border-color: var(--maitrii-red);
-    color: var(--maitrii-red);
-  }
-
-  .blog-filter-pill--active {
-    background: var(--gradient-coral);
-    border-color: transparent;
-    color: #fff;
-  }
-
-  .blog-filter-pill--active:hover {
-    color: #fff;
-  }
-
-  .blog-card-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5em;
-  }
-
-  .blog-card-category {
-    color: color-mix(in srgb, var(--maitrii-navy) 55%, transparent);
-  }
-
-  .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 2em;
-  }
-
-  .blog-card {
-    display: flex;
-    flex-direction: column;
-    border-radius: 1.5em;
-    overflow: hidden;
-    background-color: var(--bg2, #f2f2f0);
-    border: 1px solid rgba(11, 20, 40, 0.08);
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
-  }
-
-  .blog-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(11, 20, 40, 0.12);
-  }
-
-  .blog-card-img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    display: block;
-  }
-
-  .blog-card-img--empty {
-    background: var(--gradient-navy);
-  }
-
-  .blog-card-body {
-    padding: 1.5em;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5em;
-  }
-
-  .blog-card-date {
-    color: var(--maitrii-red);
-  }
-
-  .blog-card-body h2,
-  .blog-card-body h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--maitrii-navy);
-    line-height: 1.25;
-  }
-
-  .blog-related {
-    max-width: 72rem;
-    margin: 0 auto;
-    padding: 0 1.5em 8em;
-  }
-
-  .blog-related-heading {
-    color: var(--maitrii-red);
-    margin-bottom: 1.5em;
-  }
-
-  .blog-card-excerpt {
-    color: color-mix(in srgb, var(--maitrii-navy) 65%, transparent);
-    font-size: 0.925rem;
-    line-height: 1.5;
-  }
-
-  .blog-card-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em;
-    margin-top: 0.5em;
-  }
-
-  .blog-tag {
-    font-size: 0.7rem;
-    padding: 0.3em 0.75em;
-    border-radius: 999px;
-    background-color: rgba(11, 20, 40, 0.06);
-    color: var(--maitrii-navy);
-  }
-
-  /* ── single post ─────────────────────────────────────────────── */
-  .blog-article {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 8em 1.5em 6em;
-  }
-
-  .blog-article-header h1 {
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 700;
-    color: var(--maitrii-navy);
-    line-height: 1.15;
-    margin-top: 0.5em;
-  }
-
-  .blog-article-meta {
-    margin-top: 1em;
-    color: color-mix(in srgb, var(--maitrii-navy) 55%, transparent);
-  }
-
-  .blog-article-author-links {
-    display: flex;
-    gap: 1em;
-    margin-top: 0.5em;
-  }
-
-  .blog-article-author-links a {
-    color: var(--maitrii-red);
-  }
-
-  .blog-article-cover {
-    width: 100%;
-    border-radius: 1.5em;
-    margin: 2.5em 0;
-    object-fit: cover;
-  }
-
   /* ── rendered Tiptap content (also reused live inside the admin editor) ── */
   .blog-content {
     font-family: var(--font-narrow);

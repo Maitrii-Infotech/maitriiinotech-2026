@@ -57,25 +57,30 @@ export default async function BlogPostPage({
 
   return (
     <>
-    <article className="blog-article">
+    <article className="mx-auto max-w-2xl px-6 pt-32 pb-24">
       {/* Inline (not next/script) so JS-less crawlers still see it. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <header className="blog-article-header">
+      <header>
         {post.tags.length > 0 && (
-          <div className="blog-card-tags">
+          <div className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <span key={tag} className="mn blog-tag">
+              <span
+                key={tag}
+                className="mn rounded-full bg-maitrii-navy/[0.06] px-[0.525rem] py-[0.21rem] text-[0.7rem] text-maitrii-navy"
+              >
                 {tag}
               </span>
             ))}
           </div>
         )}
-        <h1 className="font-rader">{post.title}</h1>
-        <p className="mn blog-article-meta">
+        <h1 className="font-rader mt-[0.5em] text-[clamp(2rem,4vw,2.75rem)] font-bold leading-[1.15] text-maitrii-navy">
+          {post.title}
+        </h1>
+        <p className="mn mt-3.5 text-maitrii-navy/55">
           {post.authorName}
           {post.authorDesignation && ` · ${post.authorDesignation}`}
           {post.publishedAt &&
@@ -86,14 +91,14 @@ export default async function BlogPostPage({
             })}`}
         </p>
         {(post.authorLinkedin || post.authorX) && (
-          <p className="mn blog-article-author-links">
+          <p className="mn mt-[0.4375rem] flex gap-3.5">
             {post.authorLinkedin && (
-              <a href={post.authorLinkedin} target="_blank" rel="noopener noreferrer">
+              <a href={post.authorLinkedin} target="_blank" rel="noopener noreferrer" className="text-maitrii-red">
                 LinkedIn
               </a>
             )}
             {post.authorX && (
-              <a href={post.authorX} target="_blank" rel="noopener noreferrer">
+              <a href={post.authorX} target="_blank" rel="noopener noreferrer" className="text-maitrii-red">
                 X
               </a>
             )}
@@ -103,27 +108,32 @@ export default async function BlogPostPage({
 
       {post.coverImage && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={post.coverImage} alt={post.title} className="blog-article-cover" />
+        <img src={post.coverImage} alt={post.title} className="my-10 w-full rounded-3xl object-cover" />
       )}
 
+      {/* raw Tiptap HTML — nested tags can't carry Tailwind classes, styled via .blog-content in portfolio.css (shared with the admin editor) */}
       <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.content }} />
     </article>
 
     {relatedPosts.length > 0 && (
-      <section className="blog-related">
-        <h2 className="mn blog-related-heading">Related posts</h2>
-        <div className="blog-grid">
+      <section className="mx-auto max-w-6xl px-6 pb-32">
+        <h2 className="mn mb-[1.3125rem] text-maitrii-red">Related posts</h2>
+        <div className="grid gap-8 [grid-template-columns:repeat(auto-fill,minmax(300px,1fr))]">
           {relatedPosts.map((related) => (
-            <Link key={related.slug} href={`/blog/${related.slug}`} className="blog-card">
+            <Link
+              key={related.slug}
+              href={`/blog/${related.slug}`}
+              className="flex flex-col overflow-hidden rounded-3xl border border-maitrii-navy/[0.08] bg-bg2 transition-[transform,box-shadow] duration-[350ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(11,20,40,0.12)]"
+            >
               {related.coverImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={related.coverImage} alt={related.title} className="blog-card-img" />
+                <img src={related.coverImage} alt={related.title} className="block aspect-video w-full object-cover" />
               ) : (
-                <div className="blog-card-img blog-card-img--empty" aria-hidden />
+                <div className="aspect-video w-full bg-gradient-navy" aria-hidden />
               )}
-              <div className="blog-card-body">
+              <div className="flex flex-col gap-2 p-6">
                 {related.publishedAt && (
-                  <p className="mn blog-card-date">
+                  <p className="mn text-maitrii-red">
                     {new Date(related.publishedAt).toLocaleDateString("en-US", {
                       year: "numeric",
                       month: "short",
@@ -131,8 +141,8 @@ export default async function BlogPostPage({
                     })}
                   </p>
                 )}
-                <h3 className="font-rader">{related.title}</h3>
-                <p className="blog-card-excerpt font-narrow">{related.excerpt}</p>
+                <h3 className="font-rader text-xl font-bold leading-tight text-maitrii-navy">{related.title}</h3>
+                <p className="font-narrow text-[0.925rem] leading-normal text-maitrii-navy/65">{related.excerpt}</p>
               </div>
             </Link>
           ))}

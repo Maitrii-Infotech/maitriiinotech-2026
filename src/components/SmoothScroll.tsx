@@ -27,10 +27,14 @@ export default function SmoothScroll() {
       orientation: "vertical" as const,
       gestureOrientation: "vertical" as const,
       smoothWheel: true,
-      syncTouch: true,
+      // Mobile: let the browser's native touch momentum drive scroll. syncTouch
+      // hijacks the finger and re-emits it through Lenis's rAF/lerp loop, which
+      // at lerp 0.05 made content chase the finger — the "lag" on touch scroll.
+      // Native touch feels instant; smoothWheel still smooths desktop wheels.
+      syncTouch: false,
       touchMultiplier: isMobile ? 1.5 : 2,
       wheelMultiplier: 1,
-      lerp: isMobile ? 0.05 : 0.1,
+      lerp: isMobile ? 0.1 : 0.1,
       infinite: false,
     });
 
