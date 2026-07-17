@@ -590,6 +590,16 @@
     padding: 0.5em 1.1em;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 999px;
+    white-space: nowrap;
+  }
+  /* "( Why Fleet Intelligence )" didn't fit the card's mobile width at the
+     base .mn size — it wrapped to 2 lines inside a 999px pill (built for a
+     single line), pinching the text against the curved edges. */
+  @media (max-width: 480px) {
+    .fl-why-left .fl-why-eyebrow {
+      font-size: 0.65rem;
+      padding: 0.5em 0.85em;
+    }
   }
   .fl-why-heading {
     /* min was 2.6rem fixed regardless of viewport — "operators" (its own
