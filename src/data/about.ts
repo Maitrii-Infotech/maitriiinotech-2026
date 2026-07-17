@@ -54,7 +54,18 @@ export const ABOUT_VALUES = [
   },
 ];
 
-export const LEADERSHIP_TEAM = [
+export type TeamMember = {
+  name: string;
+  role: string;
+  bio: string;
+  image: string;
+  linkedin: string;
+  email: string;
+  /** Optional dedicated profile page (e.g. the leadership SEO pages). */
+  profileUrl?: string;
+};
+
+export const LEADERSHIP_TEAM: TeamMember[] = [
   {
     name: "Kanishk Goyal",
     role: "Director",
@@ -70,6 +81,7 @@ export const LEADERSHIP_TEAM = [
     image: "/maitriiinfotechmedia/team/utkarsh-goyal.png",
     linkedin: "#",
     email: "utkarsh@maitriiinfotech.com",
+    profileUrl: "/about/utkarsh-goyal",
   },
     {
 

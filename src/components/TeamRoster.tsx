@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { User } from "lucide-react";
@@ -67,16 +68,34 @@ export default function TeamRoster() {
       </div>
 
       <div className="tm-grid">
-        {LEADERSHIP_TEAM.map((person) => (
-          <div className="tm-tcard" key={person.name}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={person.image} alt={person.name} loading="lazy" decoding="async" />
-            <div className="tm-tmeta">
-              <div className="tm-nm">{person.name}</div>
-              <div className="tm-rl">{person.role}</div>
+        {LEADERSHIP_TEAM.map((person) => {
+          const inner = (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={person.image} alt={person.name} loading="lazy" decoding="async" />
+              <div className="tm-tmeta">
+                <div className="tm-nm">{person.name}</div>
+                <div className="tm-rl">{person.role}</div>
+              </div>
+            </>
+          );
+          // Members with a dedicated profile page link to it; the rest stay static.
+          return person.profileUrl ? (
+            <Link className="tm-tcard tm-tcard--link" href={person.profileUrl} key={person.name}>
+              {inner}
+              <span className="tm-tcard-profile-btn mn" aria-hidden>
+                View Profile
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </Link>
+          ) : (
+            <div className="tm-tcard" key={person.name}>
+              {inner}
             </div>
-          </div>
-        ))}
+          );
+        })}
 
         {Array.from({ length: PLACEHOLDER_SLOTS }, (_, i) => (
           <div className="tm-tcard tm-tcard--placeholder" key={i}>

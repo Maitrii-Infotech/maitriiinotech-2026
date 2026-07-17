@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Mail } from "lucide-react";
@@ -65,7 +66,15 @@ export default function AboutTeam() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={person.image} alt={person.name} loading="lazy" decoding="async" />
               </div>
-              <h3>{person.name}</h3>
+              <h3>
+                {person.profileUrl ? (
+                  <Link className="abt-team-name-link" href={person.profileUrl}>
+                    {person.name}
+                  </Link>
+                ) : (
+                  person.name
+                )}
+              </h3>
               <span className="mn abt-team-role">{person.role}</span>
               <p>{person.bio}</p>
               <div className="abt-team-social">
@@ -81,6 +90,14 @@ export default function AboutTeam() {
                   <Mail />
                 </a>
               </div>
+              {person.profileUrl && (
+                <Link className="abt-team-profile-btn mn" href={person.profileUrl}>
+                  View Profile
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </Link>
+              )}
             </div>
           </div>
         ))}

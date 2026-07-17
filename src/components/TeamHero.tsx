@@ -19,7 +19,7 @@ const CARD_DATA = [
   { image: "/maitriiinfotechmedia/team/kanishk-goyal.jpg", name: "Kanishk Goyal" },
   { image: "/ourTeam/vishvajeetshukla.in.png", name: "Vishvajeet Shukla" },
   { image: "/ourTeam/arvindkumawat.jpg", name: "Arvind Kumawat" },
-  {image: "/ourTeam/kartik.jpg" as const },
+  { image: "/ourTeam/kartik.jpg", name: "Kartik Sharma" },
   { tone: "navy" as const },
 ];
 // One entry per CARD_DATA card — a symmetric 9-card fan.
@@ -304,15 +304,12 @@ export default function TeamHero() {
             "image" in card ? (
               <div className="tm-card tm-card--photo" key={i}>
                 <img src={card.image} alt={card.name} className="tm-card-img" />
+                {card.name && <span className="tm-card-name mn">{card.name}</span>}
               </div>
             ) : (
-              // invisible spacer — holds the fan slot, hidden from users
-              <div
-                className="tm-card tm-card--photo"
-                key={i}
-                style={{ visibility: "hidden" }}
-                aria-hidden
-              />
+              // transparent spacer — holds the fan slot but paints nothing
+              // (no bg/shadow), so GSAP's autoAlpha can't reveal a blank card.
+              <div className="tm-card tm-card--spacer" key={i} aria-hidden />
             )
           )}
         </div>
@@ -326,6 +323,7 @@ export default function TeamHero() {
           "image" in card ? (
             <div className="tm-mcard tm-mcard--photo" key={i}>
               <img src={card.image} alt={card.name} className="tm-card-img" />
+              {card.name && <span className="tm-card-name mn">{card.name}</span>}
             </div>
           ) : null
         )}

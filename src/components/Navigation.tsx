@@ -160,6 +160,9 @@ export default function Navigation() {
   // Admin panel is a separate internal tool — no public site nav.
   if (pathname?.startsWith("/admin")) return null;
 
+  // Utkarsh Goyal's profile page has its own breadcrumb nav — no site nav on top.
+  if (pathname === "/about/utkarsh-goyal") return null;
+
   return (
     <>
       <nav>

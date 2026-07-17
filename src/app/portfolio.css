@@ -4627,6 +4627,50 @@
     color: var(--maitrii-navy);
   }
 
+  /* name that links to a member's dedicated profile page */
+  .abt-team-name-link {
+    color: inherit;
+    text-decoration: none;
+    background-image: linear-gradient(var(--maitrii-red), var(--maitrii-red));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 2px;
+    transition: background-size 0.3s ease, color 0.3s ease;
+  }
+  .abt-team-name-link:hover {
+    color: var(--maitrii-red);
+    background-size: 100% 2px;
+  }
+
+  /* "View Profile" CTA on a visionary card that has a dedicated profile page */
+  .abt-team-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: 1.1em;
+    padding: 0.6em 1.15em;
+    border-radius: 100px;
+    background: var(--maitrii-red);
+    color: #fff;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    box-shadow: 0 8px 20px rgba(230, 55, 70, 0.35);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  .abt-team-profile-btn svg {
+    width: 0.9em;
+    height: 0.9em;
+    transition: transform 0.3s ease;
+  }
+  .abt-team-profile-btn:hover {
+    transform: translateY(-2px);
+    background: var(--maitrii-red-dark);
+  }
+  .abt-team-profile-btn:hover svg {
+    transform: translateX(3px);
+  }
+
   .abt-team-role {
     display: block;
     margin-top: 0.3em;
@@ -4800,11 +4844,39 @@
     background: var(--maitrii-navy);
   }
 
+  /* invisible fan-slot spacer — in the DOM for layout symmetry, paints
+     nothing so no blank card shows even when GSAP autoAlpha reveals it. */
+  .tm-card--spacer {
+    background: transparent;
+    box-shadow: none;
+  }
+
   .tm-card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+  }
+
+  /* name label pinned to the bottom of each photo card, sitting on a navy
+     scrim so it stays legible over any photo. */
+  .tm-card-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1.4em 0.6em 0.55em;
+    text-align: center;
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: linear-gradient(
+      to top,
+      rgba(11, 20, 40, 0.92) 0%,
+      rgba(11, 20, 40, 0.55) 55%,
+      rgba(11, 20, 40, 0) 100%
+    );
+    pointer-events: none;
   }
 
   /* Mobile swipeable strip — hidden on desktop, shown in place of the
@@ -4915,6 +4987,59 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* a roster card that links to a dedicated profile page (anchor element) */
+  .tm-tcard--link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .tm-tcard--link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 0 var(--maitrii-red);
+    transition: box-shadow 0.3s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .tm-tcard--link:hover::after {
+    box-shadow: inset 0 0 0 3px var(--maitrii-red);
+  }
+
+  /* "View Profile" CTA pill on a linked roster card — always visible so users
+     know the card leads to a dedicated page; lifts on hover. */
+  .tm-tcard-profile-btn {
+    position: absolute;
+    top: 0.75em;
+    right: 0.75em;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.5em 0.85em;
+    border-radius: 100px;
+    background: var(--maitrii-red);
+    color: #fff;
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 16px rgba(230, 55, 70, 0.4);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+  }
+  .tm-tcard-profile-btn svg {
+    width: 0.85em;
+    height: 0.85em;
+    transition: transform 0.3s ease;
+  }
+  .tm-tcard--link:hover .tm-tcard-profile-btn {
+    transform: translateY(-2px);
+    background: var(--maitrii-red-dark);
+  }
+  .tm-tcard--link:hover .tm-tcard-profile-btn svg {
+    transform: translateX(2px);
   }
 
   .tm-tcard-placeholder-icon {
@@ -5093,6 +5218,7 @@
     }
 
     .tm-mcard {
+      position: relative;
       flex: 0 0 auto;
       width: 60vw;
       max-width: 240px;
