@@ -661,28 +661,17 @@ export default function ProjectShowcase() {
               ) : (
                 <div className="wgl-card__content--empty" aria-hidden />
               )}
-              {/* Confidential client — mask the screenshot with a solid red
-                  cover so the client identity in the artwork isn't exposed. */}
-              {project.confidential && (
-                <div className="wgl-card__confidential-cover">Confidential</div>
-              )}
+
             </div>
             {/* Info panel — sits BELOW the image (both desktop & mobile),
                 always visible, never overlaps the artwork. */}
             <div className="wgl-card__details">
               <span className="wgl-card__category">
                 {project.category}
-                {project.confidential && (
-                  <span className="wgl-card__confidential-badge">Confidential</span>
-                )}
               </span>
               <h3 className="wgl-card__title">{project.title}</h3>
               <p className="wgl-card__desc">{project.description}</p>
-              {project.confidential && (
-                <p className="wgl-card__confidential-note">
-                  Project details withheld under confidentiality policy.
-                </p>
-              )}
+
               <div className="wgl-card__tech">
                 {project.technologies.map((tech) => (
                   <span key={tech} className="wgl-card__tech-chip">

@@ -162,6 +162,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A mobile dating application built around a proprietary compatibility matching algorithm — moving beyond swipe-based mechanics to deeper, intent-driven connections.",
     technologies: ["React Native", "Node.js", "MongoDB", "Firebase"],
     results: "Differentiated, matching-first platform",
+    image: `${SHOT}/axis.png`,
     confidential: true,
   },
   {
