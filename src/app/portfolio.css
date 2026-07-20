@@ -670,7 +670,9 @@
     .hero2-bg-text {
       background-image: url("/hero2/watermark-tile-mobile.svg");
       background-repeat: no-repeat;
-      background-position: center top;
+      /* shift canvas up so the single coral accent row lands just below the
+         hero CTA instead of sitting ~2/3 down. Uniform dim wall = no seam. */
+      background-position: center -90px;
       background-size: 270px 1120px;
     }
   }
