@@ -127,7 +127,50 @@ export default function StickyCols() {
       }
 
       const realCount = MOBILE_SLIDES.length;
-      let autoplay: gsap.core.Timeline | null = null;
+      // Recursive delayedCall loop (not timeline + repeat). A `repeat: -1`
+      // timeline that ends with `set(x:0)` after the clone slide would
+      // restart and almost skip the hold on slide 1 — first card flashed
+      // ~0.1s then jumped straight to card 2.
+      let currentIndex = 0;
+      let holdTween: gsap.core.Tween | null = null;
+      let moveTween: gsap.core.Tween | null = null;
+      let midTween: gsap.core.Tween | null = null;
+
+      const xFor = (i: number) => -(slides[i].offsetLeft - slides[0].offsetLeft);
+
+      const advance = () => {
+        const next = currentIndex + 1;
+        const isClone = next === realCount;
+
+        midTween?.kill();
+        // Flip dots/counter at the tween midpoint (incoming slide crosses centre)
+        midTween = gsap.delayedCall(0.45, () => {
+          setActiveSlide(next % realCount);
+        });
+
+        moveTween?.kill();
+        moveTween = gsap.to(track, {
+          x: () => xFor(next),
+          duration: 0.9,
+          ease: "power3.inOut",
+          onComplete: () => {
+            if (isClone) {
+              // Landed on clone of slide 1 — snap to real slide 1 invisibly
+              gsap.set(track, { x: 0 });
+              currentIndex = 0;
+            } else {
+              currentIndex = next;
+            }
+            setActiveSlide(currentIndex);
+            scheduleHold();
+          },
+        });
+      };
+
+      const scheduleHold = () => {
+        holdTween?.kill();
+        holdTween = gsap.delayedCall(2.6, advance);
+      };
 
       const ctx = gsap.context(() => {
         // entrance reveal — plays immediately on mount, no ScrollTrigger
@@ -135,34 +178,24 @@ export default function StickyCols() {
         root.classList.add("scm--ready");
         gsap.to(panel, { y: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" });
 
-        // auto-advancing carousel — the last slide is a clone of the
-        // first, so the repeat jumps back to x:0 invisibly. Runs continuously,
-        // not gated by scroll visibility.
-        autoplay = gsap.timeline({ repeat: -1 });
-        for (let i = 1; i < slides.length; i++) {
-          autoplay
-            .to(track, {
-              x: () => -(slides[i].offsetLeft - slides[0].offsetLeft),
-              delay: 2.6,
-              duration: 0.9,
-              ease: "power3.inOut",
-            })
-            // Flip the dots/counter at the tween's midpoint — that's the frame
-            // the incoming slide crosses the viewport centre. onStart fired
-            // ~0.4s too early (power3.inOut barely moves the track during its
-            // "in" ramp), so the counter read "01" while slide 3 was still
-            // fully on screen — most obvious at the wrap back to the clone.
-            .call(() => setActiveSlide(i % realCount), undefined, "-=0.45");
-        }
-        autoplay.set(track, { x: 0 });
+        // start hold on slide 1, then auto-advance continuously
+        gsap.set(track, { x: 0 });
+        setActiveSlide(0);
+        scheduleHold();
       }, root);
 
       // slide offsets are function-based; re-evaluate after orientation change
-      const onResize = () => autoplay?.invalidate();
+      const onResize = () => {
+        gsap.set(track, { x: xFor(currentIndex === 0 ? 0 : currentIndex) });
+        moveTween?.invalidate();
+      };
       window.addEventListener("resize", onResize);
 
       return () => {
         window.removeEventListener("resize", onResize);
+        holdTween?.kill();
+        moveTween?.kill();
+        midTween?.kill();
         ctx.revert();
       };
     });

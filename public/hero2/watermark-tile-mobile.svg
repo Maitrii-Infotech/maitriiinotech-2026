@@ -2,84 +2,84 @@
  <!-- Mobile watermark canvas: one baked no-repeat canvas like the desktop grid. Dense dim rows (font 26, pitch 28 = gap/font 1.075, same wall as desktop 46.5/50) with ONE brighter accent cell REPLACING a row (about 58pct down) so nothing draws behind the accent and it shows exactly once. Oversized and anchored to cover the mobile hero. ASCII-only (a stray non-UTF8 byte makes the whole SVG fail to parse). -->
  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="26">
   <text x="16" y="20"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="16.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="16.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="48"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="44.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="44.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="76"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="72.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="72.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="104"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="100.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="100.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="132"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="128.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="128.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="160"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="156.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="156.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="188"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="184.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="184.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="216"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="212.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="212.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="244"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="240.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="240.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="272"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="268.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="268.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="300"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="296.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="296.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="328"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="324.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="324.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="356"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="352.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="352.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="384"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="380.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="380.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="412"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="408.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="408.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="440"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="436.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="436.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="468"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="464.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="464.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="496"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="492.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="492.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="524"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="520.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="520.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="552"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="548.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="548.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="580"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="576.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="576.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="608"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="604.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="604.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="636"><tspan fill="#ffffff" fill-opacity="0.45">maitrii</tspan><tspan fill="#E63746" fill-opacity="0.9">i</tspan><tspan fill="#ffffff" fill-opacity="0.45">nfotech</tspan></text>
-  <circle cx="200" cy="632.5" r="2.6" fill="#E63746" fill-opacity="0.9"/>
+  <circle cx="195" cy="632.5" r="2.6" fill="#E63746" fill-opacity="0.9"/>
   <text x="16" y="664"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="660.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="660.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="692"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="688.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="688.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="720"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="716.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="716.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="748"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="744.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="744.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="776"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="772.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="772.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="804"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="800.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="800.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="832"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="828.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="828.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="860"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="856.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="856.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="888"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="884.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="884.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="916"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="912.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="912.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="944"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="940.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="940.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="972"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="968.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="968.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="1000"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="996.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="996.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="1028"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="1024.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="1024.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="1056"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="1052.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="1052.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="1084"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="1080.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="1080.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
   <text x="16" y="1112"><tspan fill="#ffffff" fill-opacity="0.1">maitrii</tspan><tspan fill="#ffffff" fill-opacity="0.1">i</tspan><tspan fill="#ffffff" fill-opacity="0.1">nfotech</tspan></text>
-  <circle cx="200" cy="1108.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="195" cy="1108.5" r="2.6" fill="#ffffff" fill-opacity="0.1"/>
  </g>
 </svg>
