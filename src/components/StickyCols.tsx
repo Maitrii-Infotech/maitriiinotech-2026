@@ -316,7 +316,6 @@ export default function StickyCols() {
         <div className="scm-panel">
           <div className="scm-top">
             <p className="mn scm-eyebrow">( Projects )</p>
-            <p className="mn scm-counter">0{activeSlide + 1}</p>
           </div>
           <div className="scm-viewport" data-lenis-prevent>
             <div className="scm-track">

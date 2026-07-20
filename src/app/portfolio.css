@@ -1923,17 +1923,11 @@
 
   .scm-top {
     display: flex;
-    justify-content: space-between;
     align-items: baseline;
   }
 
   .scm-eyebrow {
     color: var(--maitrii-red);
-  }
-
-  .scm-counter {
-    font-size: 1.1rem;
-    color: var(--bg);
   }
 
   .scm-viewport {
