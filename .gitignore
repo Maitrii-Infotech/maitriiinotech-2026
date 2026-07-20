@@ -42,7 +42,10 @@ next-env.d.ts
 
 # reference-only clones, not part of the shipped app
 /temp_calsul
+/tempwebgl
+/temp_portfolio
 /maitriiinfotech-main
+/awwwards-rebuilt-furrow-main
 
 # local-only stock video assets — large originals stay out of git
 /public/video/portfolioobg_original.webm
