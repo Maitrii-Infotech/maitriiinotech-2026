@@ -27,7 +27,10 @@ export default function Hero2() {
       if (cancelled || !rootRef.current) return;
       const q = gsap.utils.selector(root);
       const lines = q(".hero2-line") as HTMLElement[];
-      const underline = q(".hero2-underline")[0] as HTMLElement;
+      // two underlines share this class: the desktop one inside "Business." (in
+      // flow) and the mobile one anchored to .hero2 at --accent-y. Only one is
+      // visible per breakpoint; animating the display:none one is a harmless no-op.
+      const underline = q(".hero2-underline") as HTMLElement[];
       const subtext = q(".hero2-subtext")[0] as HTMLElement;
       const actions = q(".hero2-actions")[0] as HTMLElement;
 
@@ -66,8 +69,10 @@ export default function Hero2() {
             <span className="hero2-line block whitespace-nowrap">Manage Your</span>
             <span className="hero2-line relative inline-flex items-baseline whitespace-nowrap">
               Business.
+              {/* Desktop underline — grows from "Business." in flow. Hidden on
+                  mobile, where the .hero2 > .hero2-underline below takes over. */}
               <span
-                className="hero2-underline ml-3 h-[6px] w-[200vw] rounded-l-full md:h-2 lg:h-2.5"
+                className="hero2-underline ml-3 h-[6px] w-[200vw] rounded-l-full md:h-2 lg:h-2.5 max-[1000px]:hidden"
                 style={{
                   background: "var(--gradient-coral)",
                   boxShadow:
@@ -93,6 +98,22 @@ export default function Hero2() {
           </Link>
         </div>
       </div>
+
+      {/* Mobile-only coral line: a DIRECT child of .hero2 (which is `relative`),
+          so `position:absolute` anchors it to the section — not the nested,
+          also-relative headline/inner. Pinned to --accent-y (the baked watermark
+          accent's on-screen Y) by CSS, it grows out of the colored
+          "maitriiinfotech." row and stays locked to it on every screen. Hidden
+          on desktop (>1000px); GSAP scaleX-grows it like the desktop one. */}
+      <span
+        className="hero2-underline hidden max-[1000px]:block h-[6px] w-[200vw] rounded-l-full"
+        style={{
+          background: "var(--gradient-coral)",
+          boxShadow:
+            "0 0 25px color-mix(in srgb, var(--maitrii-red) 50%, transparent), 0 0 50px color-mix(in srgb, var(--maitrii-red) 20%, transparent)",
+        }}
+        aria-hidden
+      />
     </section>
   );
 }

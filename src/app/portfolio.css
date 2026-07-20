@@ -679,9 +679,10 @@
     .hero2-bg-text {
       background-image: url("/hero2/watermark-tile-mobile.svg");
       background-repeat: no-repeat;
-      /* shift canvas up so the single coral accent row lands just below the
-         hero CTA instead of sitting ~2/3 down. Uniform dim wall = no seam. */
-      background-position: 8px -290px;
+      /* The colored accent is baked into the SVG at canvas y=636. Its ON-SCREEN
+         Y is driven by the single --accent-y knob below, so the accent AND the
+         coral line (which reads the same var) move together and never drift. */
+      background-position: 8px calc(var(--accent-y) - 636px);
       background-size: 270px 1120px;
     }
 
@@ -691,6 +692,9 @@
        Desktop is untouched — these rules live only inside this media query. */
     .hero2 {
       justify-content: flex-start;
+      /* THE tuning knob: on-screen Y of the colored watermark accent baseline.
+         Change this one number → accent + coral line move together, locked. */
+      --accent-y: 428px;
     }
     .hero2-inner {
       flex: 1 1 auto;
@@ -701,18 +705,28 @@
     .hero2-subtext {
       margin-top: auto;
     }
-    /* drop the headline toward the middle (left-aligned, no wrap change) so the
-       Business. underline lands on the coral watermark accent row below. */
+    /* Headline stays at a DETERMINISTIC top (its natural flow position under the
+       section's pt-24), NOT vertically centered — a centered headline moves with
+       viewport HEIGHT, so it and the fixed-px accent drifted apart across
+       devices (XR vs 13 Pro vs S24). Anchoring the headline to the top makes it
+       and the accent both measured from hero-top → identical on every device.
+       (Only the subtext/CTA below stay bottom-anchored via margin-top:auto.)
+       A FIXED px margin drops the whole block down deterministically — must stay
+       in lock-step with --accent-y (same delta) so accent+line follow. */
     .hero2 h2 {
-      margin-top: auto;
+      margin-top: 140px;
     }
-    /* nudge the animated coral line down onto the colored "maitriiinfotech."
-       accent row (its red dot) so the line reads as growing from that text.
-       position/top (not margin — baseline flex absorbs it; not transform —
-       GSAP owns the underline's transform/scaleX). */
-    .hero2-underline {
-      position: relative;
-      top: 34px;
+    /* Mobile coral line — the DIRECT child of .hero2 (desktop one is nested in
+       the headline and hidden here). Pinned to the same --accent-y as the baked
+       watermark accent, so it grows out of the colored "maitriiinfotech." row
+       and stays locked to it on every screen. `left` starts it just past the
+       accent's red dot (dot centre ~x=208 on-screen: 8px bg-x + 200 svg-cx).
+       z-index sits it above the dim wall. GSAP scaleX-grows it from the left. */
+    .hero2 > .hero2-underline {
+      position: absolute;
+      top: calc(var(--accent-y) - 6px);
+      left: 208px;
+      z-index: 5;
     }
   }
 
@@ -1656,14 +1670,23 @@
     opacity: 1;
   }
 
-  .spline-hero__loader {
+  .spline-hero__loader,
+  .spline-hero__scene-loader {
     display: grid;
     place-items: center;
     width: 100%;
     height: 100%;
   }
 
-  .spline-hero__loader-ring {
+  /* Scene-local loader: only covers the 3D scene box, not the whole page */
+  .spline-hero__scene-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .spline-hero__loader-ring,
+  .spline-hero__scene-loader-ring {
     width: 3rem;
     height: 3rem;
     border-radius: 9999px;
@@ -1684,42 +1707,6 @@
 
   .spline-hero--ready .spline-hero2-fade {
     opacity: 1;
-  }
-
-  /* Intro loader — covers the hero until the Spline scene is ready (min 2s) */
-  .ai-hero-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 9000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.1rem;
-    background: var(--gradient-navy);
-    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
-  }
-
-  .ai-hero-loader.is-hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .ai-hero-loader__ring {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 9999px;
-    border: 2px solid rgba(255, 255, 255, 0.15);
-    border-top-color: var(--maitrii-red);
-    animation: spline-spin 0.9s linear infinite;
-  }
-
-  .ai-hero-loader__label {
-    color: rgba(255, 255, 255, 0.7);
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    font-size: 0.75rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1832,15 +1819,28 @@
     height: 100%;
   }
 
-  /* Zoomed-in start so the GSAP `scale: 1` tween on `.col-img-1 img` actually
-     has something to animate — without this the card looked "done" from
-     frame one while col-1/col-img-2 were still mid-transition, reading as
-     a stuck/half-finished pin instead of one synced reveal. Scoped to col-2
-     only — col-4 reuses the same "col-img-1" class but its image is never
-     scale-tweened (only slides in via col-4's own y transform), so a
-     blanket rule would leave it permanently cropped. */
+  /* Was a zoomed-in start (scale 1.35) so the GSAP `scale: 1` tween on
+     `.col-img-1 img` had something to animate — worked for the old fundflick
+     logo card (a small centered mark), but IMG1 is now a full dashboard
+     screenshot: that same static zoom cropped its heading/edges. Dropped so
+     the whole screenshot is visible; the GSAP tween just becomes a no-op
+     for this image. */
+
+  /* the shared `.col .col-img img { object-fit: cover }` rule crops top/
+     bottom to fill the card's aspect ratio — fine for a photo, but it cut
+     the FUND FLICK wordmark off the top of this dashboard screenshot.
+     contain shows the whole SVG without cropping. */
   .sticky-cols .col-2 .col-img-1 img {
-    transform: scale(1.35);
+    object-fit: contain;
+  }
+
+  /* contain letterboxes left/right (SVG is 800x900, taller than the card) —
+     the generic --maitrii-navy-deep wrapper bg was visibly lighter than the
+     SVG's own near-black gradient (#0A0F1E → #05070D), showing a seam at
+     the letterbox edge. Match it so the bars blend in instead of cropping
+     the artwork again. */
+  .sticky-cols .col-2 .col-img-1.col-img .col-img-wrapper {
+    background-color: #0a0f1e;
   }
 
   .sticky-cols .col-img-2 {
@@ -1848,16 +1848,20 @@
     transform: scale(1);
   }
 
-  /* card 2's second image is the Fleet & Logistics logo mark (transparent
-     SVG) — white card surface + contain fit so it isn't cropped by the
-     shared .col-img img { object-fit: cover } rule above */
+  /* card 2's second image WAS the Fleet & Logistics logo mark (a small
+     transparent SVG) — hence the white card surface + huge padding to frame
+     it like a logo card. fleet-mangement.svg is now a full dashboard graphic
+     (800x900, same shape as the fundflick one above) with its own dark theme
+     background (--bg-color: #050B14). The old white bg + 5rem padding
+     crushed that dashboard into a tiny letterboxed square with a mismatched
+     white surround. contain avoids cropping; the wrapper bg now matches the
+     SVG's own dark tone so nothing seams, same fix as col-img-1 above. */
   .sticky-cols .col-2 .col-img-2 .col-img-wrapper {
-    background-color: #fff;
+    background-color: #050b14;
   }
 
   .sticky-cols .col-2 .col-img-2 .col-img-wrapper img {
     object-fit: contain;
-    padding: 5rem;
   }
 
   .sticky-cols .line {
@@ -1978,6 +1982,14 @@
      so it isn't cropped at the top of the 3/2 mobile card */
   .scm-media--clinic img {
     object-position: center 25%;
+  }
+
+  /* FUND FLICK wordmark sits at the top of the 800x900 dashboard art — a
+     portrait source cover-fit into this 3/2 landscape box crops top+bottom
+     from center by default, cutting the wordmark clean off. Pin the focal
+     point to the top so the name stays visible on mobile. */
+  .scm-media--fundflick img {
+    object-position: center top;
   }
 
   .scm-body {

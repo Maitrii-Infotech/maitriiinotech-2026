@@ -10,34 +10,13 @@ const SPLINE_SCENE =
 
 const Spline = dynamic(() => import("@splinetool/react-spline"), {
   ssr: false,
-  loading: () => (
-    <div className="spline-hero__loader" aria-hidden>
-      <span className="spline-hero__loader-ring" />
-    </div>
-  ),
 });
 
 /** Interactive Spline robot hero for the "Do I Need AI?" page. */
 export default function SplineHero() {
   const rootRef = useRef<HTMLElement>(null);
   const [showScene, setShowScene] = useState(true);
-
-  // Intro loader: cover the page until the hero is ready. Ready = at least 2s
-  // elapsed AND (no Spline scene on this device, OR the scene finished loading).
-  // A 6s hard cap hides it even if Spline stalls / errors.
-  const [minPassed, setMinPassed] = useState(false);
   const [sceneLoaded, setSceneLoaded] = useState(false);
-  const [forced, setForced] = useState(false);
-  const ready = forced || (minPassed && (!showScene || sceneLoaded));
-
-  useEffect(() => {
-    const min = window.setTimeout(() => setMinPassed(true), 2000);
-    const cap = window.setTimeout(() => setForced(true), 6000);
-    return () => {
-      window.clearTimeout(min);
-      window.clearTimeout(cap);
-    };
-  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -85,16 +64,6 @@ export default function SplineHero() {
       className="spline-hero relative min-h-[92vh] overflow-hidden pt-36 pb-16 md:pt-40 md:pb-20"
       aria-label="AI solutions hero"
     >
-      <div
-        className={`ai-hero-loader${ready ? " is-hidden" : ""}`}
-        role="status"
-        aria-live="polite"
-        aria-hidden={ready}
-      >
-        <span className="ai-hero-loader__ring" />
-        <span className="ai-hero-loader__label mn">Loading</span>
-      </div>
-
       <div className="absolute inset-0 z-0 bg-gradient-navy" />
 
       <div className="absolute top-20 -right-32 h-96 w-96 rounded-full bg-gradient-coral opacity-30 blur-3xl animate-float-slow" />
@@ -141,6 +110,11 @@ export default function SplineHero() {
 
         {showScene ? (
           <div className="spline-hero__scene pointer-events-auto relative mx-auto mt-10 h-[340px] w-full max-w-[520px] lg:absolute lg:right-[-4%] lg:top-1/2 lg:mt-0 lg:h-[min(78vh,720px)] lg:max-w-none lg:w-[52%] lg:-translate-y-1/2 xl:right-[-2%] xl:w-[48%]">
+            {!sceneLoaded && (
+              <div className="spline-hero__scene-loader" aria-hidden>
+                <span className="spline-hero__scene-loader-ring" />
+              </div>
+            )}
             <Spline
               scene={SPLINE_SCENE}
               className="h-full w-full"

@@ -5,9 +5,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
-const IMG1 = "/stickycols/fundflick-logo-card.svg";
-const IMG2 = "/img/fleet-logistics-1.svg";
-const IMG3 = "/stickycols/clinic-card.png";
+const IMG1 = "/stickycols/new-fundflick-card-iamge.svg";
+const IMG2 = "/stickycols/fleet-mangement.svg";
+const IMG3 = "/stickycols/clinic-card.svg";
 
 const SLIDE_TEXT = [
   {
@@ -297,7 +297,9 @@ export default function StickyCols() {
                     aria-hidden={isClone || undefined}
                   >
                     <div className="scm-card">
-                      <div className={`scm-media${idx === 2 ? " scm-media--clinic" : ""}`}>
+                      <div
+                        className={`scm-media${idx === 0 ? " scm-media--fundflick" : idx === 2 ? " scm-media--clinic" : ""}`}
+                      >
                         <img src={img} alt="project" />
                       </div>
                       <div className="scm-body">
