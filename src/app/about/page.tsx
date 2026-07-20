@@ -10,7 +10,7 @@ import AboutTeam from "@/components/AboutTeam";
 export const metadata: Metadata = {
   title: "About Us | Your Trusted IT Partner",
   description:
-    "Learn about Maitrii Infotech's mission, vision, and core values. 10+ years of experience delivering innovative IT solutions and training programs.",
+    "Learn about Maitrii Infotech's mission, vision, and core values — a full-stack studio delivering innovative IT solutions.",
 };
 
 export default function About() {

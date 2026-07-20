@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 // Real figures, matching src/data/about.ts ABOUT_STATS.
 const STATS = [
   { count: 50, suffix: "+", label: "Projects shipped" },
-  { count: 10, suffix: "+", suffixSmall: "yrs", label: "Years of craft" },
+  { count: 2, suffix: "+", suffixSmall: "yrs", label: "Years of craft" },
   { count: 20, suffix: "+", label: "Happy clients" },
 ];
 

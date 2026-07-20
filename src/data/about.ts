@@ -15,10 +15,9 @@ export const MISSION_VISION = [
 ];
 
 export const ABOUT_STATS = [
-  { value: 10, suffix: "+", label: "Years IT Experience" },
+  { value: 2, suffix: "+", label: "Years IT Experience" },
   { value: 50, suffix: "+", label: "Projects Delivered" },
   { value: 20, suffix: "+", label: "Happy Clients" },
-  { value: 1200, suffix: "+", label: "Students Trained" },
 ];
 
 export const ABOUT_VALUES = [

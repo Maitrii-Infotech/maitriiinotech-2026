@@ -64,9 +64,9 @@ export default function Hero2() {
       <div className="hero2-inner relative z-10 flex mt-4 flex-col gap-10">
         <div className="hero2-headgroup">
           <h2 className="font-rader text-4xl font-bold leading-none tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
-            <span className="hero2-line block whitespace-nowrap">We Manage Your</span>
-            <span className="hero2-line block whitespace-nowrap">IT So You Can</span>
-            <span className="hero2-line block whitespace-nowrap">Manage Your</span>
+            <span className="hero2-line block whitespace-nowrap">We Build</span>
+            <span className="hero2-line block whitespace-nowrap">Software That</span>
+            <span className="hero2-line block whitespace-nowrap">Runs Your</span>
             <span className="hero2-line relative inline-flex items-baseline whitespace-nowrap">
               Business.
               {/* Desktop underline — grows from "Business." in flow. Hidden on
@@ -84,7 +84,8 @@ export default function Hero2() {
           </h2>
 
           <p className="hero2-subtext max-w-xl font-narrow text-lg leading-relaxed text-white/70 md:text-xl">
-           Expert Managed IT Services designed for your success and peace of mind.
+           Custom web platforms, mobile apps, and AI integrations — built end to
+            end by a team that has shipped 15+ production systems.
           </p>
         </div>
 

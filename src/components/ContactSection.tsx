@@ -20,7 +20,6 @@ const INFO_ITEMS = [
 
 const SUBJECTS = [
   "IT Services Inquiry",
-  "Training Programs",
   "Partnership Opportunity",
   "Career Opportunity",
   "Other",

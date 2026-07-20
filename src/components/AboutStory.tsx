@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { ABOUT_STATS } from "@/data/about";
 
-/** "Meet Our Team" story copy + a 2x2 panel of count-up stats. */
+/** "Meet Our Team" story copy + a panel of count-up stats. */
 export default function AboutStory() {
   const rootRef = useRef<HTMLElement>(null);
 
