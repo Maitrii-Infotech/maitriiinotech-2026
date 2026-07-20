@@ -661,6 +661,15 @@
     background-size: 2400px 1600px;
   }
 
+  /* Head group (headline + subtext). Base = the old `flex flex-col gap-6`
+     utilities, moved into a class so the mobile `display:contents` override
+     below actually wins (a Tailwind `flex` utility would beat it). */
+  .hero2-headgroup {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
   /* Mobile/tablet: one baked no-repeat canvas (watermark-tile-mobile.svg),
      same approach as the desktop grid — a dense dim wall with ONE brighter
      accent cell that REPLACES a row (~70% down), so nothing draws behind the
@@ -672,8 +681,38 @@
       background-repeat: no-repeat;
       /* shift canvas up so the single coral accent row lands just below the
          hero CTA instead of sitting ~2/3 down. Uniform dim wall = no seam. */
-      background-position: center -90px;
+      background-position: 8px -190px;
       background-size: 270px 1120px;
+    }
+
+    /* Mobile-only: headline stays at top, description + CTA drop to the bottom
+       of the hero. display:contents lifts the h2/subtext out of the head group
+       so subtext can margin-top:auto push itself (and the actions) down.
+       Desktop is untouched — these rules live only inside this media query. */
+    .hero2 {
+      justify-content: flex-start;
+    }
+    .hero2-inner {
+      flex: 1 1 auto;
+    }
+    .hero2-headgroup {
+      display: contents;
+    }
+    .hero2-subtext {
+      margin-top: auto;
+    }
+    /* drop the headline toward the middle (left-aligned, no wrap change) so the
+       Business. underline lands on the coral watermark accent row below. */
+    .hero2 h2 {
+      margin-top: auto;
+    }
+    /* nudge the animated coral line down onto the colored "maitriiinfotech."
+       accent row (its red dot) so the line reads as growing from that text.
+       position/top (not margin — baseline flex absorbs it; not transform —
+       GSAP owns the underline's transform/scaleX). */
+    .hero2-underline {
+      position: relative;
+      top: 50px;
     }
   }
 
