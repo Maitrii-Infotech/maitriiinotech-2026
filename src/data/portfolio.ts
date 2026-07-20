@@ -215,6 +215,6 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "A premium digital presence for an interior design and architecture studio — portfolio showcase, project galleries, and client inquiry capture. Design delivered, awaiting launch.",
     technologies: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
     results: "Design complete, production-ready",
-    image: `${BANNER}/ANJ.png`,
+    image: ``,
   },
 ];

@@ -649,27 +649,32 @@ export default function ProjectShowcase() {
       <div className="wgl-track" ref={trackRef}>
         {PORTFOLIO_PROJECTS.map((project) => (
           <div className="wgl-card" key={project.title}>
-            <div className="wgl-card__content">
-              {project.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
+            {project.image && (
+              <div className="wgl-card__content">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={project.image}
                   alt={project.title}
                   loading="lazy"
                   decoding="async"
                 />
-              ) : (
-                <div className="wgl-card__content--empty" aria-hidden />
-              )}
-
-            </div>
+                {project.confidential && (
+                  <span className="wgl-card__img-confidential">Confidential</span>
+                )}
+              </div>
+            )}
             {/* Info panel — sits BELOW the image (both desktop & mobile),
                 always visible, never overlaps the artwork. */}
             <div className="wgl-card__details">
               <span className="wgl-card__category">
                 {project.category}
               </span>
-              <h3 className="wgl-card__title">{project.title}</h3>
+              <h3 className="wgl-card__title">
+                {project.title}
+                {project.confidential && !project.image && (
+                  <span className="wgl-card__confidential-badge">Confidential</span>
+                )}
+              </h3>
               <p className="wgl-card__desc">{project.description}</p>
 
               <div className="wgl-card__tech">
