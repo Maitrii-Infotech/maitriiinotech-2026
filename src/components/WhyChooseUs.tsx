@@ -28,8 +28,8 @@ const DEFAULT_REASONS: Reason[] = [
     desc: "From strategy and design to deployment, one team owns the entire stack.",
   },
   {
-    title: "Award-Worthy Craft",
-    desc: "Pixel-perfect interfaces with motion that holds a steady 60fps.",
+    title: "Security-First Builds",
+    desc: "Secure coding practices, hardened deployments, and audited dependencies by default.",
   },
   {
     title: "Built to Scale",
@@ -53,7 +53,7 @@ export default function WhyChooseUs({
       out
     </>
   ),
-  subtitle = "We blend award-worthy design with production-grade engineering — one team, end to end.",
+  subtitle = "We blend thoughtful design with production-grade engineering — one team, end to end.",
   reasons = DEFAULT_REASONS,
   theme,
   className = "",
