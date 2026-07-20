@@ -5756,21 +5756,25 @@
   /* small "Confidential" chip overlaid on the image (top-right corner) */
   .wgl-card__img-confidential {
     position: absolute;
-    top: 0.6rem;
-    right: 0.6rem;
-    z-index: 2;
-    padding: 0.2em 0.55em;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--maitrii-navy) 72%, transparent);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35em 0.75em;
+    border-radius: 6px;
+    background: var(--maitrii-navy);
     color: #fff;
     font-family: "supply-mono", monospace;
-    font-size: clamp(0.55rem, 0.65vw, 0.68rem);
-    letter-spacing: 0.08em;
+    font-size: 0.65rem;
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     line-height: 1;
+    white-space: nowrap;
     pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   }
 
   /* no screenshot yet — ambient gradient tile instead of a broken image */
