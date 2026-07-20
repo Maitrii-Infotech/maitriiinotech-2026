@@ -681,7 +681,7 @@
       background-repeat: no-repeat;
       /* shift canvas up so the single coral accent row lands just below the
          hero CTA instead of sitting ~2/3 down. Uniform dim wall = no seam. */
-      background-position: 8px -190px;
+      background-position: 8px -300px;
       background-size: 270px 1120px;
     }
 
@@ -712,7 +712,7 @@
        GSAP owns the underline's transform/scaleX). */
     .hero2-underline {
       position: relative;
-      top: 50px;
+      top: -70px;
     }
   }
 
