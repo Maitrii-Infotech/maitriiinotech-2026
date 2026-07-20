@@ -5762,8 +5762,8 @@
     display: inline-flex;
     align-items: center;
     padding: 0.35em 0.75em;
-    border-radius: 6px;
-    background: var(--maitrii-navy);
+    border-radius: 999px;
+    background: var(--maitrii-red);
     color: #fff;
     font-family: "supply-mono", monospace;
     font-size: 0.65rem;
