@@ -1978,10 +1978,17 @@
     display: block;
   }
 
-  /* stethoscope icon sits high in the source art — shift focal point down
-     so it isn't cropped at the top of the 3/2 mobile card */
+  /* 800x900 dashboard art is taller than the 3/2 mobile card — cover cropped
+     either the top icon or the bottom badge row depending on focal point.
+     contain shows the whole thing uncropped; match the wrapper bg to the
+     SVG's own #060d1f base so the left/right letterbox bars don't seam
+     (same fix as .col-img-wrapper on desktop, above). */
+  .scm-media--clinic {
+    background-color: #060d1f;
+  }
+
   .scm-media--clinic img {
-    object-position: center 25%;
+    object-fit: contain;
   }
 
   /* FUND FLICK wordmark sits at the top of the 800x900 dashboard art — a
