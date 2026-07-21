@@ -7,8 +7,10 @@ import { getPublishedPosts } from "@/lib/blog";
 const STATIC_ROUTES = [
   "",
   "/about",
+  "/about/utkarsh-goyal",
   "/services",
   "/product",
+  "/product/gardengenai",
   "/portfolio",
   "/team",
   "/careers",
