@@ -72,12 +72,17 @@ const SELECT_FIELDS =
 
 export const getPublishedPosts = unstable_cache(
   async (): Promise<PublicBlogPost[]> => {
-    await dbConnect();
-    const posts = await MaitriiBlogPost.find({ status: "published" })
-      .sort({ publishedAt: -1 })
-      .select(SELECT_FIELDS)
-      .lean();
-    return posts.map(toPublicPost);
+    try {
+      await dbConnect();
+      const posts = await MaitriiBlogPost.find({ status: "published" })
+        .sort({ publishedAt: -1 })
+        .select(SELECT_FIELDS)
+        .lean();
+      return posts.map(toPublicPost);
+    } catch (error) {
+      console.error("Error fetching published posts:", error);
+      return [];
+    }
   },
   ["blog-published-posts"],
   { tags: [BLOG_CACHE_TAG] }
@@ -85,9 +90,14 @@ export const getPublishedPosts = unstable_cache(
 
 export const getPublishedPostBySlug = unstable_cache(
   async (slug: string): Promise<PublicBlogPost | null> => {
-    await dbConnect();
-    const post = await MaitriiBlogPost.findOne({ slug, status: "published" }).lean();
-    return post ? toPublicPost(post) : null;
+    try {
+      await dbConnect();
+      const post = await MaitriiBlogPost.findOne({ slug, status: "published" }).lean();
+      return post ? toPublicPost(post) : null;
+    } catch (error) {
+      console.error("Error fetching published post by slug:", error);
+      return null;
+    }
   },
   ["blog-published-post-by-slug"],
   { tags: [BLOG_CACHE_TAG] }
@@ -96,48 +106,53 @@ export const getPublishedPostBySlug = unstable_cache(
 /** Same category first, then shared tags, then just-recent — always tries to fill up to `limit`. */
 export const getRelatedPosts = unstable_cache(
   async (currentSlug: string, category: string, tags: string[], limit = 3): Promise<PublicBlogPost[]> => {
-    await dbConnect();
-    const picked = new Map<string, PublicBlogPost>();
+    try {
+      await dbConnect();
+      const picked = new Map<string, PublicBlogPost>();
 
-    if (category) {
-      const byCategory = await MaitriiBlogPost.find({
-        status: "published",
-        slug: { $ne: currentSlug },
-        category,
-      })
-        .sort({ publishedAt: -1 })
-        .limit(limit)
-        .select(SELECT_FIELDS)
-        .lean();
-      byCategory.forEach((p) => picked.set(p.slug, toPublicPost(p)));
+      if (category) {
+        const byCategory = await MaitriiBlogPost.find({
+          status: "published",
+          slug: { $ne: currentSlug },
+          category,
+        })
+          .sort({ publishedAt: -1 })
+          .limit(limit)
+          .select(SELECT_FIELDS)
+          .lean();
+        byCategory.forEach((p) => picked.set(p.slug, toPublicPost(p)));
+      }
+
+      if (picked.size < limit && tags.length > 0) {
+        const byTags = await MaitriiBlogPost.find({
+          status: "published",
+          slug: { $ne: currentSlug, $nin: [...picked.keys()] },
+          tags: { $in: tags },
+        })
+          .sort({ publishedAt: -1 })
+          .limit(limit - picked.size)
+          .select(SELECT_FIELDS)
+          .lean();
+        byTags.forEach((p) => picked.set(p.slug, toPublicPost(p)));
+      }
+
+      if (picked.size < limit) {
+        const recent = await MaitriiBlogPost.find({
+          status: "published",
+          slug: { $ne: currentSlug, $nin: [...picked.keys()] },
+        })
+          .sort({ publishedAt: -1 })
+          .limit(limit - picked.size)
+          .select(SELECT_FIELDS)
+          .lean();
+        recent.forEach((p) => picked.set(p.slug, toPublicPost(p)));
+      }
+
+      return [...picked.values()];
+    } catch (error) {
+      console.error("Error fetching related posts:", error);
+      return [];
     }
-
-    if (picked.size < limit && tags.length > 0) {
-      const byTags = await MaitriiBlogPost.find({
-        status: "published",
-        slug: { $ne: currentSlug, $nin: [...picked.keys()] },
-        tags: { $in: tags },
-      })
-        .sort({ publishedAt: -1 })
-        .limit(limit - picked.size)
-        .select(SELECT_FIELDS)
-        .lean();
-      byTags.forEach((p) => picked.set(p.slug, toPublicPost(p)));
-    }
-
-    if (picked.size < limit) {
-      const recent = await MaitriiBlogPost.find({
-        status: "published",
-        slug: { $ne: currentSlug, $nin: [...picked.keys()] },
-      })
-        .sort({ publishedAt: -1 })
-        .limit(limit - picked.size)
-        .select(SELECT_FIELDS)
-        .lean();
-      recent.forEach((p) => picked.set(p.slug, toPublicPost(p)));
-    }
-
-    return [...picked.values()];
   },
   ["blog-related-posts"],
   { tags: [BLOG_CACHE_TAG] }

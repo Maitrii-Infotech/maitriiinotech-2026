@@ -165,16 +165,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     image: `${SHOT}/axis.png`,
     confidential: true,
   },
-  {
-    title: "Garden Genie Shopify Store",
-    category: "E-Commerce",
-    description:
-      "A Shopify e-commerce store for Garden Genie — live on Amazon, Flipkart, Zepto, Swiggy Instamart, BigBasket, and DMart Ready simultaneously.",
-    technologies: ["Shopify", "D2C E-Commerce"],
-    results: "Live on 6 major Indian retail platforms",
-    image: `${BANNER}/gennai.png`,
-    link: "https://gardengenie.in",
-  },
+
   {
     title: "BiteRun",
     category: "Logistics & Operations",

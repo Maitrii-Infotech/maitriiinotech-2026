@@ -80,7 +80,7 @@ export default function StickyCols() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: ".sticky-cols",
-          start: "top 20%",
+          start: "top top",
           // was +=90% — too short for two full crossfade phases, so a normal
           // scroll pause landed mid-transition looking "stuck" (see the
           // col-img-2 clip-path reveal note below). Doubled so each phase
@@ -230,7 +230,7 @@ export default function StickyCols() {
           <div className="col-content">
             <div className="col-content-wrapper">
               <div>
-                <div className="flex items-center gap-0 justify-center mb-4">
+                <div className="flex items-center gap-0 justify-start mb-4">
                   <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">1</h3>
                   <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
                 </div>
@@ -273,7 +273,7 @@ export default function StickyCols() {
           <div className="col-content-wrapper">
             <div>
               <div
-                className={`stx-out flex items-center gap-0 justify-center mb-4 ${
+                className={`stx-out flex items-center gap-0 justify-start mb-4 ${
                   reveal ? "ml-0" : "ml-6"
                 }`}
               >
@@ -305,7 +305,7 @@ export default function StickyCols() {
           </div>
           <div className="col-content-wrapper-2">
             <div>
-              <div className="stx-in flex items-center gap-0 justify-center mb-4">
+              <div className="stx-in flex items-center gap-0 justify-start mb-4">
                 <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">3</h3>
                 <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
               </div>

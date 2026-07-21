@@ -1,4 +1,11 @@
 import mongoose from "mongoose";
+import dns from "node:dns";
+
+try {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+} catch {
+  // Ignore if custom DNS servers cannot be set in current environment
+}
 
 type MongooseCache = {
   conn: typeof mongoose | null;

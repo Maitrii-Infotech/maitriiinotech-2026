@@ -3,6 +3,7 @@ import { SITE_URL } from "@/lib/seo";
 import { getPublishedPosts } from "@/lib/blog";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 export const revalidate = 3600;
 
 /** Public JSON list of published posts — AI agents prefer this over scraping
