@@ -7,12 +7,28 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import ProductTestimonials from "@/components/ProductTestimonials";
 import Faq from "@/components/Faq";
 import "./fundflick.css";
+import { SITE_URL, SITE_NAME } from "@/lib/seo";
+
+const TITLE = "FUNDFLICK | Lending Operations Suite";
+const DESCRIPTION =
+  "FUNDFLICK is a full-stack lending operations suite — HRMS, collection, loan origination & management, smart reports, and bookkeeping in one platform.";
 
 export const metadata: Metadata = {
-  title: "FUNDFLICK | Lending Operations Suite",
-  description:
-    "FUNDFLICK is a full-stack lending operations suite — HRMS, collection, loan origination & management, smart reports, and bookkeeping in one platform.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: "/product/fundflick" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: `${SITE_URL}/product/fundflick`,
+    siteName: SITE_NAME,
+    images: [{ url: `${SITE_URL}/maitrii-infotech-logo.png` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 const FUNDFLICK_REASONS = [

@@ -9,7 +9,8 @@ import { SITE_URL, SITE_NAME, ORGANIZATION_JSON_LD, WEBSITE_JSON_LD } from "@/li
 const HOME_TITLE = "Custom Software Development in Jaipur | Maitrii Infotech";
 const HOME_DESCRIPTION =
   "Maitrii Infotech is a Jaipur-based studio building custom web apps, mobile apps, AI/ML integrations, and fintech platforms for startups and enterprises.";
-const HOME_LOGO_URL = `${SITE_URL}/maitrii-infotech-logo.svg`;
+// PNG, not SVG — LinkedIn/Facebook/Twitter often fail to render SVG og:image.
+const HOME_LOGO_URL = `${SITE_URL}/maitrii-infotech-logo.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
