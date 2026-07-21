@@ -95,7 +95,7 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
 
   { 
     name: "Anjali Jangid",
-    role: "FullStack Developer",
+    role: "Senior Full-Stack Platform Engineer",
     bio: "Anjali is a skilled FullStack Developer with a passion for creating seamless user experiences. She excels in both front-end and back-end development, bringing innovative solutions to complex problems.",
     image: "/ourTeam/anjli.jpg",
     linkedin: "#",
