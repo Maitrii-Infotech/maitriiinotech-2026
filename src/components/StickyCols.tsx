@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -13,14 +14,17 @@ const SLIDE_TEXT = [
   {
     heading: "FUNDFLICK — smart fund management for modern businesses",
     desc: "Smart fund allocation, real-time analytics, and secure transactions—everything a business needs to manage its finances.",
+    href: "/product/fundflick",
   },
   {
     heading: "FLEET & LOGISTICS — real-time tracking for every vehicle",
     desc: "Live GPS tracking, route optimization, and maintenance alerts—keep every vehicle moving and on schedule.",
+    href: "/product/fleet-logistics",
   },
   {
     heading: "CLINIC MANAGEMENT — smart care for growing practices",
     desc: "Patient records, appointment scheduling, and doctor workflows—everything a clinic needs to focus on care.",
+    href: "/product/clinic",
   },
 ];
 const MOBILE_SLIDES = [IMG1, IMG2, IMG3];
@@ -59,8 +63,19 @@ export default function StickyCols() {
 
       ScrollTrigger.refresh();
 
+      // Badge + "View Project" aren't text, so they can't ride the
+      // SplitText line-mask like h1/p — .col-content-wrapper-2 sits
+      // absolutely on top of .col-content-wrapper the whole time, so
+      // without their own show/hide these two non-text groups stayed
+      // permanently double-visible. autoAlpha (opacity + visibility) hides
+      // one and keeps it un-clickable while the other is showing.
+      const stxOut = root.querySelectorAll<HTMLElement>(".col-3 .stx-out");
+      const stxIn = root.querySelectorAll<HTMLElement>(".col-3 .stx-in");
+
       gsap.set(wrapper1Lines, { yPercent: 0 });
       gsap.set(wrapper2Lines, { yPercent: -125 });
+      gsap.set(stxOut, { autoAlpha: 1 });
+      gsap.set(stxIn, { autoAlpha: 0 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -94,14 +109,13 @@ export default function StickyCols() {
       tl.add(() => setReveal(false));
       tl.add(() => setReveal(true));
       // Phase 2: switch col-2 -> col-3 content
-      tl.to(".col-2", { opacity: 0, scale: 0.8, duration: 0.8 }).to(
-        wrapper1Lines,
-        { yPercent: -125, duration: 0.8 },
-        "<"
-      );
+      tl.to(".col-2", { opacity: 0, scale: 0.8, duration: 0.8 })
+        .to(wrapper1Lines, { yPercent: -125, duration: 0.8 }, "<")
+        .to(stxOut, { autoAlpha: 0, duration: 0.5 }, "<");
       tl.to(".col-3", { x: "0%", duration: 0.8 }, "-=0.8")
         .to(".col-4", { y: "0%", duration: 0.8 }, "<")
-        .to(wrapper2Lines, { yPercent: 0, delay: 0.4, duration: 0.8 }, "<");
+        .to(wrapper2Lines, { yPercent: 0, delay: 0.4, duration: 0.8 }, "<")
+        .to(stxIn, { autoAlpha: 1, delay: 0.4, duration: 0.5 }, "<");
 
       // matchMedia cleanup — runs when the breakpoint no longer matches
       return () => {
@@ -216,6 +230,10 @@ export default function StickyCols() {
           <div className="col-content">
             <div className="col-content-wrapper">
               <div>
+                <div className="flex items-center gap-0 justify-center mb-4">
+                  <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">1</h3>
+                  <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
+                </div>
                 <h1 className="font-rader text-2xl font-bold leading-none">
                   smart fund
                   <br />
@@ -224,16 +242,15 @@ export default function StickyCols() {
                   modern businesses
                 </h1>
               </div>
-              <div className="col-content-para flex items-center gap-4 justify-between">
-                <div className="flex items-center gap-0 justify-center">
-                  <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">1</h3>
-                  <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
-                </div>
+              <div className="col-content-para flex flex-col gap-3">
                 <p className={`font-narrow text-[12px] font-medium ${!reveal ? "mr-6" : "mr-0"}`}>
                   Smart fund allocation, real-time analytics, and secure
                   <br />
                   transactions—everything a business needs to manage its finances.
                 </p>
+                <Link href="/product/fundflick" className="col-view-btn">
+                  View Project <span aria-hidden>→</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -254,50 +271,63 @@ export default function StickyCols() {
 
         <div className="col col-3">
           <div className="col-content-wrapper">
-            <h1 className="font-rader text-2xl font-bold leading-none">
-              Real-time fleet
-              <br />
-              intelligence for
-              <br />
-              every vehicle,
-              <br />
-              every mile
-            </h1>
-            <div
-              className={`col-content-para flex items-center gap-4 justify-between ${
-                reveal ? "ml-0" : "ml-6"
-              }`}
-            >
-              <div className="flex items-center gap-0 justify-center">
+            <div>
+              <div
+                className={`stx-out flex items-center gap-0 justify-center mb-4 ${
+                  reveal ? "ml-0" : "ml-6"
+                }`}
+              >
                 <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">
                   {reveal ? "3" : "2"}
                 </h3>
                 <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
               </div>
+              <h1 className="font-rader text-2xl font-bold leading-none">
+                Real-time fleet
+                <br />
+                intelligence for
+                <br />
+                every vehicle,
+                <br />
+                every mile
+              </h1>
+            </div>
+            <div className="col-content-para flex flex-col gap-3">
               <p className="font-narrow text-[12px] font-medium">
                 Live GPS tracking, route optimization, and maintenance
                 <br />
                 alerts—keep every vehicle moving and on schedule.
               </p>
+              <Link href="/product/fleet-logistics" className="col-view-btn stx-out">
+                View Project <span aria-hidden>→</span>
+              </Link>
             </div>
           </div>
           <div className="col-content-wrapper-2">
-            <h1 className="font-rader text-2xl font-bold leading-none">
-              Smart care,
-              <br />
-              zero paperwork,
-              <br />
-              for growing
-              <br />
-              clinics
-            </h1>
-            <div className="col-content-para flex items-center gap-4 justify-between">
-              <div className="flex items-center gap-0 justify-center"></div>
+            <div>
+              <div className="stx-in flex items-center gap-0 justify-center mb-4">
+                <h3 className="font-mono border px-3 py-1 rounded-full text-maitrii-red">3</h3>
+                <h3 className="font-mono border px-3 py-1 rounded-full text-white/30">3</h3>
+              </div>
+              <h1 className="font-rader text-2xl font-bold leading-none">
+                Smart care,
+                <br />
+                zero paperwork,
+                <br />
+                for growing
+                <br />
+                clinics
+              </h1>
+            </div>
+            <div className="col-content-para flex flex-col gap-3">
               <p className={`font-narrow text-[12px] font-medium ${!reveal ? "mr-0" : "mr-6"}`}>
                 Patient records, appointment scheduling, and doctor
                 <br />
                 workflows—everything a clinic needs to focus on care.
               </p>
+              <Link href="/product/clinic" className="col-view-btn stx-in">
+                View Project <span aria-hidden>→</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -338,6 +368,9 @@ export default function StickyCols() {
                         <span className="scm-badge-num">0{idx + 1}</span>
                         <h3 className="scm-heading">{SLIDE_TEXT[idx].heading}</h3>
                         <p className="scm-desc">{SLIDE_TEXT[idx].desc}</p>
+                        <Link href={SLIDE_TEXT[idx].href} className="col-view-btn">
+                          View Project <span aria-hidden>→</span>
+                        </Link>
                       </div>
                     </div>
                   </div>

@@ -1798,6 +1798,26 @@
     overflow: hidden;
   }
 
+  .col-view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    width: max-content;
+    font-family: "supply-mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--maitrii-red);
+    border-bottom: 1px solid color-mix(in srgb, var(--maitrii-red) 50%, transparent);
+    padding-bottom: 0.2em;
+    transition: gap 0.25s ease, border-color 0.25s ease;
+  }
+
+  .col-view-btn:hover {
+    gap: 0.7em;
+    border-color: var(--maitrii-red);
+  }
+
   .sticky-cols .col-content-wrapper-2 {
     position: absolute;
     top: 0;
