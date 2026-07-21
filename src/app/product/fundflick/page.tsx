@@ -312,7 +312,7 @@ export default function FundflickPage() {
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-(--ff-emerald) opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-(--ff-emerald)"></span>
         </span>
-        <span>Vist Fundflick</span>
+        <span>Visit Fundflick</span>
         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </a>
     </div>
