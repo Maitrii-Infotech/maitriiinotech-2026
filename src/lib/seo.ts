@@ -1,4 +1,4 @@
-export const SITE_URL = "https://maitrii.vercel.app";
+export const SITE_URL = "https://www.maitriiinfotech.com";
 export const SITE_NAME = "Maitrii Infotech";
 
 export const ORGANIZATION_JSON_LD = {
