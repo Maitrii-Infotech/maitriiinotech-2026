@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import PageTransition from "@/components/PageTransition";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -15,19 +15,60 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
+  keywords: [
+    "custom software development Jaipur",
+    "IT services India",
+    "AI development company",
+    "fintech platform development",
+    "web app development",
+    "mobile app development",
+  ],
+  applicationName: SITE_NAME,
+  formatDetection: { email: false, address: false, telephone: false },
+  alternates: { canonical: "/" },
   icons: { icon: { url: "/maitrii-infotech-logo.svg", type: "image/svg+xml" } },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
     images: [{ url: HOME_LOGO_URL }],
+    locale: "en_US",
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: [HOME_LOGO_URL],
   },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  // Empty until keys are added to .env — Next omits unset meta tags, so this
+  // is safe to ship now and "just works" the moment a key is filled in.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
+    other: {
+      "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0B1428",
 };
 
 export default function RootLayout({

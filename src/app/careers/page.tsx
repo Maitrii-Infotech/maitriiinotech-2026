@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Careers | Maitrii Infotech",
   description:
     "Join Maitrii Infotech and build your career in technology. Explore job opportunities in web development, mobile apps, DevOps, and more.",
+  alternates: { canonical: "/careers" },
 };
 
 export default function Careers() {

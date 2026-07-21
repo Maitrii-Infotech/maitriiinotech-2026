@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Our Products | Maitrii Infotech",
   description:
     "Explore FUNDFLICK, our Clinic Management System, and Fleet & Logistics platform — software products built and run by Maitrii Infotech.",
+  alternates: { canonical: "/product" },
 };
 
 export default function ProductsPage() {

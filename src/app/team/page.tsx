@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Our Team | Maitrii Infotech",
   description:
     "Meet the people behind Maitrii Infotech — designers, engineers, and strategists shipping real work for real clients.",
+  alternates: { canonical: "/team" },
 };
 
 export default function Team() {

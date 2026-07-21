@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Fleet & Logistics | Maitrii Infotech",
   description:
     "Real-time fleet intelligence — live GPS tracking, route optimization, and maintenance management for fleet operators.",
+  alternates: { canonical: "/product/fleet-logistics" },
 };
 
 export default function FleetLogisticsPage() {

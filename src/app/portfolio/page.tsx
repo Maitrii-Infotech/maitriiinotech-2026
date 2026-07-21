@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Portfolio & Case Studies | Maitrii Infotech",
   description:
     "Explore Maitrii Infotech's portfolio of successful IT projects across web development, mobile apps, AI platforms, and enterprise software.",
+  alternates: { canonical: "/portfolio" },
 };
 
 export default function Portfolio() {

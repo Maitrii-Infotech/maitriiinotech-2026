@@ -22,6 +22,7 @@ export async function generateMetadata(
   return {
     title: `${service.title} | Maitrii Infotech`,
     description: service.description,
+    alternates: { canonical: `/services/${slug}` },
   };
 }
 

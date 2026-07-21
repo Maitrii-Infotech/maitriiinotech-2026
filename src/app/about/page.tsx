@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "About Us | Your Trusted IT Partner",
   description:
     "Learn about Maitrii Infotech's mission, vision, and core values — a full-stack studio delivering innovative IT solutions.",
+  alternates: { canonical: "/about" },
 };
 
 export default function About() {

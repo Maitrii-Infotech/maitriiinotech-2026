@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "FUNDFLICK | Lending Operations Suite",
   description:
     "FUNDFLICK is a full-stack lending operations suite — HRMS, collection, loan origination & management, smart reports, and bookkeeping in one platform.",
+  alternates: { canonical: "/product/fundflick" },
 };
 
 const FUNDFLICK_REASONS = [
