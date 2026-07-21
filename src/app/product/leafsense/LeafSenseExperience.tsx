@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, CheckCircle2, ChevronRight, Play } from "lucide-react";
-import "./gardengenai.css";
+import { ArrowRight } from "lucide-react";
+import "./leafsense.css";
 
-export default function GardenGenaiExperience() {
+export default function LeafSenseExperience() {
   useEffect(() => {
     const steps = document.querySelectorAll(".gg-pipeline-step");
     const observer = new IntersectionObserver(
@@ -39,19 +39,9 @@ export default function GardenGenaiExperience() {
             and a <em>diagnosis.</em>
           </h1>
           <p className="gg-hero-sub">
-            Garden Genie AI is not a vision API with a prompt in front of it.
+            LeafSense AI is not a vision API with a prompt in front of it.
             It is a purpose-trained object detection model, a computer vision preprocessing pipeline, a dual-AI cross-validation architecture, and a semantic fuzzy matching engine — deployed as a single production system.
           </p>
-
-          <a
-            href="https://play.google.com/store/apps/details?id=com.gardengenie.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="gg-play-store-btn"
-          >
-            <span>Get it on Google Play</span>
-            <ChevronRight size={18} />
-          </a>
 
           <div className="gg-hero-stats">
             <div className="gg-hero-stat">
@@ -325,7 +315,7 @@ export default function GardenGenaiExperience() {
         <div className="gg-section-inner">
           <div className="gg-section-eyebrow">Backend Engineering</div>
           <h2 className="gg-section-title">Production-grade infrastructure that makes AI usable at scale</h2>
-          <p className="gg-section-lead">The AI is only as good as the system surrounding it. These are the engineering decisions that make Garden Genie AI reliable in production.</p>
+          <p className="gg-section-lead">The AI is only as good as the system surrounding it. These are the engineering decisions that make LeafSense AI reliable in production.</p>
 
           <div className="gg-depth-grid">
             <div className="gg-depth-card">
@@ -391,7 +381,7 @@ export default function GardenGenaiExperience() {
               <tr>
                 <th className="gg-th-layer">Stage</th>
                 <th className="gg-th-wrapper">A Generic Wrapper</th>
-                <th className="gg-th-ours">Garden Genie AI</th>
+                <th className="gg-th-ours">LeafSense AI</th>
               </tr>
             </thead>
             <tbody>
@@ -517,8 +507,8 @@ export default function GardenGenaiExperience() {
 
       {/* FOOTER */}
       <footer className="gg-footer">
-        <div className="gg-f-brand">🌿 Garden Genie AI</div>
-        <p>v4.2.0 · Production · hydrofarmtech.com</p>
+        <div className="gg-f-brand">🌿 LeafSense AI</div>
+        <p>v4.2.0 · Production · Maitrii Infotech</p>
         <Link href="/portfolio" className="gg-footer-cta-btn">
           <span>Back to Portfolio</span>
           <ArrowRight size={14} />

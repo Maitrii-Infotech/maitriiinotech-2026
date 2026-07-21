@@ -13,24 +13,41 @@ import AdminPageHeader from "@/components/admin/AdminPageHeader";
 export default async function AdminDashboardPage() {
   if (!(await isAdminAuthed())) redirect("/admin/login");
 
-  await dbConnect();
-  const [
-    jobCount,
-    contactCount,
-    unreadContactCount,
-    applicationCount,
-    unreadApplicationCount,
-    blogPostCount,
-    adminCount,
-  ] = await Promise.all([
-    MaitriiJob.countDocuments(),
-    MaitriiContactSubmission.countDocuments(),
-    MaitriiContactSubmission.countDocuments({ read: false }),
-    MaitriiJobApplication.countDocuments(),
-    MaitriiJobApplication.countDocuments({ read: false }),
-    MaitriiBlogPost.countDocuments(),
-    MaitriiAdmin.countDocuments(),
-  ]);
+  let jobCount = 0;
+  let contactCount = 0;
+  let unreadContactCount = 0;
+  let applicationCount = 0;
+  let unreadApplicationCount = 0;
+  let blogPostCount = 0;
+  let adminCount = 0;
+  let dbError = "";
+
+  try {
+    await dbConnect();
+    [
+      jobCount,
+      contactCount,
+      unreadContactCount,
+      applicationCount,
+      unreadApplicationCount,
+      blogPostCount,
+      adminCount,
+    ] = await Promise.all([
+      MaitriiJob.countDocuments(),
+      MaitriiContactSubmission.countDocuments(),
+      MaitriiContactSubmission.countDocuments({ read: false }),
+      MaitriiJobApplication.countDocuments(),
+      MaitriiJobApplication.countDocuments({ read: false }),
+      MaitriiBlogPost.countDocuments(),
+      MaitriiAdmin.countDocuments(),
+    ]);
+  } catch (error) {
+    console.error("Admin dashboard counts failed:", error);
+    dbError =
+      error instanceof Error
+        ? error.message
+        : "Database unavailable — check MONGODB_URI / network";
+  }
 
   const cards = [
     { label: "Open Job Postings", count: jobCount, href: "/admin/jobs" },
@@ -57,6 +74,12 @@ export default async function AdminDashboardPage() {
         title="Dashboard"
         description="Live counts across job postings, contact enquiries, and candidate applications."
       />
+
+      {dbError && (
+        <div className="mb-4 rounded-xl border border-maitrii-red/30 bg-maitrii-red/5 px-4 py-3 font-narrow text-sm text-maitrii-red-dark">
+          Database error: {dbError}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (

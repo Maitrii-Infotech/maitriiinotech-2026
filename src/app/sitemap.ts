@@ -10,7 +10,7 @@ const STATIC_ROUTES = [
   "/about/utkarsh-goyal",
   "/services",
   "/product",
-  "/product/gardengenai",
+  "/product/leafsense",
   "/portfolio",
   "/team",
   "/careers",

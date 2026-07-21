@@ -33,7 +33,7 @@ ${SERVICES.map((s) => `- [${s.title}](${SITE_URL}/services/${s.slug}): ${s.descr
 ## Products (case studies)
 
 ${PRODUCTS.map((p) => `- [${p.name}](${SITE_URL}/product/${p.slug}): ${p.summary}`).join("\n")}
-- [Garden Genie AI](${SITE_URL}/product/gardengenai): Plant-disease diagnosis app — custom YOLOv8 detector + GPT-4o cross-validation, live on Google Play
+- [LeafSense AI](${SITE_URL}/product/leafsense): Plant-disease diagnosis system — custom YOLOv8 detector + vision-LLM cross-validation, production ML pipeline
 
 ## Blog posts
 

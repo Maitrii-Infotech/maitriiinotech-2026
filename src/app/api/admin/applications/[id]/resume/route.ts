@@ -29,12 +29,17 @@ export async function GET(
   }
 
   const resumeBuffer = application.resumeData as unknown as Buffer;
+  if (!resumeBuffer || !Buffer.isBuffer(resumeBuffer) || resumeBuffer.length === 0) {
+    return NextResponse.json({ ok: false, error: "Resume file missing" }, { status: 404 });
+  }
+
+  const safeName = (application.resumeFilename || "resume").replace(/[^\w.\- ()[\]]+/g, "_");
 
   return new NextResponse(new Uint8Array(resumeBuffer), {
     status: 200,
     headers: {
-      "Content-Type": application.resumeContentType,
-      "Content-Disposition": `attachment; filename="${application.resumeFilename.replace(/"/g, "")}"`,
+      "Content-Type": application.resumeContentType || "application/octet-stream",
+      "Content-Disposition": `attachment; filename="${safeName}"`,
       "Content-Length": String(resumeBuffer.length),
     },
   });

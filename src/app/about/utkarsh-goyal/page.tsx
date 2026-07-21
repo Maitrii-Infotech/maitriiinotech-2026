@@ -226,7 +226,7 @@ export default function UtkarshGoyalProfile() {
                     </svg>
                   ),
                   title: "AI & Intelligent Automation",
-                  desc: "Delivering role-aware AI assistants, LLM integrations, and Computer Vision applications — including Genie AI (live on Google Play Store) — that automate real business workflows.",
+                  desc: "Delivering role-aware AI assistants, LLM integrations, and Computer Vision applications — including LeafSense AI (custom YOLO + vision-LLM plant diagnosis) — that automate real business workflows.",
                 },
               ].map((item) => (
                 <div className="ug-expertise-card" key={item.title}>
@@ -432,7 +432,7 @@ export default function UtkarshGoyalProfile() {
             </div>
             {[
               { name: "FundFlick LOS", tag: "Fintech · Own IP" },
-              { name: "Genie AI", tag: "Live · Play Store" },
+              { name: "LeafSense AI", tag: "CV · Production ML" },
               { name: "Fleet Logistics Platform", tag: "Client · Delivered" },
               { name: "Enterprise HRMS", tag: "Multi-Tenant SaaS" },
               { name: "Clinic Management System", tag: "Healthcare · Live" },

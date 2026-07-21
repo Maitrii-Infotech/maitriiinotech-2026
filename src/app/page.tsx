@@ -6,6 +6,7 @@ import StickyCols from "@/components/StickyCols";
 import Services from "@/components/Services";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Testimonials from "@/components/Testimonials";
+import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
 
 export default function Home() {
@@ -24,20 +25,8 @@ export default function Home() {
 
       <Testimonials />
 
-      {/* old contact cta — replaced by <ContactSection /> (same form/backend
-          used on /contact, just reused here as the home page's closer)
-      <section className="contact-cta">
-        <div className="contact-button">
-          <Link href="/contact" aria-label="Get in touch" />
-          <div className="contact-text-small">
-            <p>Let&apos;s build something amazing together</p>
-          </div>
-          <div className="contact-text-large">
-            <h1>Get in touch</h1>
-          </div>
-        </div>
-      </section>
-      */}
+      <Faq />
+
       <ContactSection />
     </div>
   );

@@ -28,14 +28,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     link: "https://fundflick.in",
   },
   {
-    title: "Genie AI",
+    title: "LeafSense AI",
     category: "AI & Machine Learning",
     description:
-      "A custom-trained YOLO + GPT-4o plant disease diagnosis app — live on Google Play Store. Not a wrapper. A real ML pipeline with species detection, structured pathology analysis, and treatment product matching.",
-    technologies: ["YOLOv8 (custom)", "GPT-4o", "React Native", "FastAPI"],
-    results: "Live on Google Play Store",
-    image: `${SHOT}/genaai-garden.png`,
-    link: "/product/gardengenai",
+      "A custom-trained YOLO + vision-LLM plant disease diagnosis system. Not a wrapper — a real ML pipeline with species detection, structured pathology analysis, and treatment product matching.",
+    technologies: ["YOLOv8 (custom)", "Vision LLM", "React Native", "FastAPI"],
+    results: "Production ML pipeline · full case study",
+    image: `${SHOT}/leafsense-ai.png`,
+    link: "/product/leafsense",
   },
   {
     title: "Chronicle",
@@ -164,6 +164,15 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     results: "Differentiated, matching-first platform",
     image: `${SHOT}/axis.png`,
     confidential: true,
+  },
+  {
+    title: "Garden Genie Shopify Store",
+    category: "E-Commerce",
+    description:
+      "A Shopify e-commerce store for Garden Genie — live on Amazon, Flipkart, Zepto, Swiggy Instamart, BigBasket, and DMart Ready simultaneously.",
+    technologies: ["Shopify", "D2C E-Commerce"],
+    results: "Live on 6 major Indian retail platforms",
+    link: "https://gardengenie.in",
   },
 
   {

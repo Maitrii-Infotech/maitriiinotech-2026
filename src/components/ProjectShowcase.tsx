@@ -692,7 +692,7 @@ export default function ProjectShowcase() {
                 <div className="wgl-card__cta">
                   <a
                     href={project.link}
-                    target={project.link.startsWith("http") || project.link.includes("gardengenai") ? "_blank" : "_self"}
+                    target={project.link.startsWith("http") ? "_blank" : "_self"}
                     rel="noopener noreferrer"
                     className="wgl-card__cta-btn"
                   >

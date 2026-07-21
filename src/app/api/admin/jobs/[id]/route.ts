@@ -7,10 +7,16 @@ import MaitriiJob from "@/models/MaitriiJob";
 export const runtime = "nodejs";
 
 const MAX_LEN = 2000;
+const MAX_DESC = 5000;
 
 function sanitizeField(value: unknown): string {
   if (typeof value !== "string") return "";
   return value.replace(/[\r\n]+/g, " ").trim().slice(0, MAX_LEN);
+}
+
+function sanitizeDescription(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/\r\n/g, "\n").trim().slice(0, MAX_DESC);
 }
 
 export async function PUT(
@@ -36,7 +42,7 @@ export async function PUT(
   const type = sanitizeField(body.type);
   const location = sanitizeField(body.location);
   const experience = sanitizeField(body.experience);
-  const description = sanitizeField(body.description);
+  const description = sanitizeDescription(body.description);
 
   if (!title || !type || !location || !experience || !description) {
     return NextResponse.json({ ok: false, error: "All fields are required" }, { status: 400 });
