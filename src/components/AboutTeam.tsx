@@ -45,7 +45,7 @@ export default function AboutTeam() {
     return () => ctx.revert();
   }, []);
 
-  const directors = LEADERSHIP_TEAM.filter((person) => person.role === "Director");
+  const directors = LEADERSHIP_TEAM.filter((person) => person.role.includes("Director"));
 
   return (
     <section className="abt-team" ref={rootRef}>

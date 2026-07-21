@@ -75,7 +75,7 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
   },
   {
     name: "Utkarsh Goyal",
-    role: "Director",
+    role: "Founder & Director",
     bio: "Technology has immense potential to uplift human capabilities. What truly matters is how we identify the right problems to solve and apply tech with clarity and purpose.",
     image: "/maitriiinfotechmedia/team/utkarsh-goyal.png",
     linkedin: "#",
@@ -85,7 +85,7 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
     {
 
       name: "Dileep Rajoriya",
-      role: "DevOps Engineer",
+      role: "Enterprise Systems Architect",
       bio: "Dileep is a skilled DevOps Engineer who manages servers, AWS S3, and cloud infrastructure to keep everything running smoothly. He ensures reliable deployments, scalable architecture, and seamless CI/CD pipelines across all projects.",
       image: "/ourTeam/deelip.png",
       linkedin: "#",
@@ -119,7 +119,7 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
   },
   { 
     name: "Vishvajeet Shukla",
-    role: "FullStack Developer",
+    role: "AI & Automation Architect",
     bio: "Vishvajeet is a talented FullStack Developer with expertise in building robust web applications. He is dedicated to delivering high-quality code and innovative solutions that enhance user experiences.",
     image: "/ourTeam/vishvajeetshukla.in.png",
     linkedin: "#",
