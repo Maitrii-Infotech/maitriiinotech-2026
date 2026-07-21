@@ -35,7 +35,11 @@ export default function Hero2() {
       const actions = q(".hero2-actions")[0] as HTMLElement;
 
       gsap.set([lines, subtext, actions], { y: 20, opacity: 0 });
-      gsap.set(underline, { scaleX: 0, opacity: 0, transformOrigin: "left center" });
+      gsap.set(underline, {
+        scaleX: 0,
+        opacity: 0,
+        transformOrigin: "left center",
+      });
       root.classList.add("hero2--ready");
 
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
@@ -43,8 +47,16 @@ export default function Hero2() {
         .addLabel("underline", "-=0.3")
         // opacity snaps in fast — the bar keeps drawing rightward well after
         // it's already visible, decoupled durations (not a single synced tween)
-        .to(underline, { opacity: 1, duration: 0.3, ease: "power1.out" }, "underline")
-        .to(underline, { scaleX: 1, duration: 3, ease: "power2.out" }, "underline+=0.1")
+        .to(
+          underline,
+          { opacity: 1, duration: 0.3, ease: "power1.out" },
+          "underline",
+        )
+        .to(
+          underline,
+          { scaleX: 1, duration: 3, ease: "power2.out" },
+          "underline+=0.1",
+        )
         .to(subtext, { y: 0, opacity: 1, duration: 0.6 }, "underline")
         .to(actions, { y: 0, opacity: 1, duration: 0.6 }, "underline+=0.2");
     });
@@ -61,12 +73,16 @@ export default function Hero2() {
     >
       <div className="hero2-bg-text absolute inset-0" aria-hidden />
 
-      <div className="hero2-inner relative z-10 flex mt-10 flex-col gap-10">
+      <div className="hero2-inner relative z-10 flex lg:mt-10 flex-col gap-10">
         <div className="hero2-headgroup">
           <h2 className="font-rader text-4xl font-bold leading-none tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
             <span className="hero2-line block whitespace-nowrap">We Build</span>
-            <span className="hero2-line block whitespace-nowrap">Software That</span>
-            <span className="hero2-line block whitespace-nowrap">Runs Your</span>
+            <span className="hero2-line block whitespace-nowrap">
+              Software That
+            </span>
+            <span className="hero2-line block whitespace-nowrap">
+              Runs Your
+            </span>
             <span className="hero2-line relative inline-flex items-baseline whitespace-nowrap">
               Business.
               {/* Desktop underline — grows from "Business." in flow. Hidden on
@@ -84,13 +100,17 @@ export default function Hero2() {
           </h2>
 
           <p className="hero2-subtext max-w-xl font-narrow text-lg leading-relaxed text-white/70 md:text-xl">
-           Custom web platforms, mobile apps, and AI integrations — built end to
-            end by a team that has shipped 15+ production systems.
+            Custom web platforms, mobile apps, and AI integrations — built end
+            to end by a team that has shipped 15+ production systems.
           </p>
         </div>
 
         <div className="hero2-actions flex items-center gap-4">
-          <ConsultButton variant="hero" label="Free Consultation" href="/contact" />
+          <ConsultButton
+            variant="hero"
+            label="Free Consultation"
+            href="/contact"
+          />
           <Link
             href="/about"
             className="hidden font-mono text-sm uppercase tracking-wide text-white/70 transition-colors hover:text-white lg:inline-flex"
