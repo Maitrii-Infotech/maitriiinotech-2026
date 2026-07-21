@@ -20,6 +20,9 @@ import {
   Fuel,
   PackageCheck,
   Radar,
+  ScanSearch,
+  Brain,
+  Cpu,
 } from "lucide-react";
 
 export type ProductFeature = {
@@ -202,11 +205,40 @@ export const PRODUCTS: Product[] = [
         description:
           "Track deliveries end-to-end with proof-of-delivery and status updates.",
       },
+    ],
+  },
+  {
+    slug: "leafsense",
+    icon: ScanSearch,
+    name: "LeafSense AI",
+    badge: "AI & ML System",
+    heroDescription:
+      "Five layers of custom ML between a photo and a diagnosis — custom-trained YOLOv8 detector, dual-model cross-validation, and fuzzy product matching.",
+    summary:
+      "A production plant-disease diagnosis system: custom-trained YOLOv8 detector, dual-model cross-validation, fuzzy product matching, and FastAPI backend.",
+    tags: ["AI & ML", "YOLOv8", "Vision LLM", "Production System"],
+    media: { type: "image", src: "/newporjectiamges/leafsense-ai.png", alt: "LeafSense AI" },
+    ctaTitle: "Want to Build Custom AI for Your Product?",
+    ctaDescription:
+      "We design and deploy production-grade AI & Machine Learning pipelines tailored to your business domain.",
+    features: [
       {
-        icon: Radar,
-        title: "Driver Monitoring",
+        icon: ScanSearch,
+        title: "YOLOv8 Plant Gatekeeper",
         description:
-          "Keep tabs on driver behavior, trip history, and performance metrics.",
+          "Custom-trained YOLOv8 model runs inference to verify plant presence before vision-LLM processing.",
+      },
+      {
+        icon: Brain,
+        title: "Dual-Model Cross Validation",
+        description:
+          "Independent dual AI models validate species pathology to eliminate hallucinated diagnoses.",
+      },
+      {
+        icon: Cpu,
+        title: "Sub-2s Analysis Latency",
+        description:
+          "Optimized FastAPI backend processes edge detection, vision inference, and pathology matching in under 2 seconds.",
       },
     ],
   },

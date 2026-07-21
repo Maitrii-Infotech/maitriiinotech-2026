@@ -36,6 +36,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     results: "Production ML pipeline · full case study",
     image: `${SHOT}/leafsense-ai.png`,
     link: "/product/leafsense",
+    confidential: true,
   },
   {
     title: "Chronicle",

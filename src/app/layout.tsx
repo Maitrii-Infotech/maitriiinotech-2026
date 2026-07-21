@@ -58,10 +58,10 @@ export const metadata: Metadata = {
   // Empty until keys are added to .env — Next omits unset meta tags, so this
   // is safe to ship now and "just works" the moment a key is filled in.
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || "GHTNlfucNsHF468B9qPoUuWt5i_xjmysy0ERub6aGZU",
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION,
     other: {
-      "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
+      "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION || "DBF9B5CAA8AEDED2B3CACC67B61835C5",
     },
   },
 };
