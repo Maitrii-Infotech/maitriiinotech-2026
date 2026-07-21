@@ -36,6 +36,32 @@ export const WEBSITE_JSON_LD = {
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
+/** One Person node per team member. `linkedin` is dropped from `sameAs` when
+ * it's the "#" placeholder used for members without a real profile link yet —
+ * a fake URL there would be worse for SEO than omitting the field. */
+export function buildTeamJsonLd(
+  members: Array<{
+    name: string;
+    role: string;
+    email?: string;
+    linkedin?: string;
+    profileUrl?: string;
+  }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": members.map((m) => ({
+      "@type": "Person",
+      name: m.name,
+      jobTitle: m.role,
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+      ...(m.email ? { email: m.email } : {}),
+      ...(m.profileUrl ? { url: `${SITE_URL}${m.profileUrl}` } : {}),
+      ...(m.linkedin && m.linkedin !== "#" ? { sameAs: [m.linkedin] } : {}),
+    })),
+  };
+}
+
 export function buildBlogPostingJsonLd(post: {
   title: string;
   slug: string;
