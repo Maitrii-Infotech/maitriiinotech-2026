@@ -22,7 +22,10 @@ export default function ProductsPage() {
 
       <section className="prod-grid-section">
         <div className="prod-grid">
-          {PRODUCTS.map((product) => (
+          {/* LeafSense AI is a confidential-client case study (reachable from
+              its portfolio card), not one of "our products" — excluded here,
+              matching the metadata description above which never lists it. */}
+          {PRODUCTS.filter((product) => product.slug !== "leafsense").map((product) => (
             <Link
               href={`/product/${product.slug}`}
               className="prod-card"
