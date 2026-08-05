@@ -87,6 +87,7 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
     try {
       const formData = new FormData();
       formData.append("file", file);
+      formData.append("type", "cover");
       const res = await fetch("/api/admin/blog/upload", { method: "POST", body: formData });
       const data = await res.json();
       if (data.ok) setCoverImage(data.url);

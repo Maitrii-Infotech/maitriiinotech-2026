@@ -1,19 +1,26 @@
 // Seeds 6 long-form, original blog posts with brand-themed cover images.
 // Covers are generated locally (no stock photos) — a navy gradient canvas
 // (brand --gradient-navy) with a hand-drawn coral icon per topic, rendered
-// to SVG then rasterized to PNG via sharp. Content is grounded in this
-// project's own real, verifiable work (FundFlick multi-tenancy, the HRMS's
-// AWS Rekognition attendance, the Razorpay integrations already listed in
-// portfolio.ts, the live /do-i-need-ai page) — no invented clients/numbers.
+// to SVG, rasterized to PNG via sharp, and uploaded straight to MongoDB
+// GridFS (bucket "blogCovers", served via /api/blog/covers/[id]) — never
+// written to public/, so there's nothing that depends on a git push to
+// reach production. Content is grounded in this project's own real,
+// verifiable work (FundFlick multi-tenancy, the HRMS's AWS Rekognition
+// attendance, the Razorpay integrations already listed in portfolio.ts,
+// the live /do-i-need-ai page) — no invented clients/numbers.
 // Run: node --env-file=.env.local scripts/seed-it-blog-posts.mjs
 import mongoose from "mongoose";
+import { GridFSBucket } from "mongodb";
 import sharp from "sharp";
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const COVERS_DIR = path.join(__dirname, "..", "public", "blog-covers");
+function uploadToGridFs(bucket, filename, buffer, contentType) {
+  return new Promise((resolve, reject) => {
+    const uploadStream = bucket.openUploadStream(filename, { metadata: { contentType } });
+    uploadStream.on("finish", () => resolve(uploadStream.id));
+    uploadStream.on("error", reject);
+    uploadStream.end(buffer);
+  });
+}
 
 const NAVY = "#0B1428";
 const NAVY_DEEP = "#182543";
@@ -419,9 +426,8 @@ async function main() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI not set — run with: node --env-file=.env.local scripts/seed-it-blog-posts.mjs");
 
-  fs.mkdirSync(COVERS_DIR, { recursive: true });
-
   await mongoose.connect(uri);
+  const bucket = new GridFSBucket(mongoose.connection.db, { bucketName: "blogCovers" });
 
   for (const post of POSTS) {
     const slug = slugify(post.title);
@@ -437,9 +443,12 @@ async function main() {
       category: post.category,
       iconSvg: post.icon,
     });
-    const pngPath = path.join(COVERS_DIR, `${slug}.png`);
-    await sharp(Buffer.from(svg)).png().toFile(pngPath);
-    const coverImage = `/blog-covers/${slug}.png`;
+    // GridFS, not public/ — a static file only reaches production if
+    // someone remembers to git add + push it; a GridFS row is live the
+    // moment this script finishes.
+    const pngBuffer = await sharp(Buffer.from(svg)).png().toBuffer();
+    const fileId = await uploadToGridFs(bucket, `${slug}.png`, pngBuffer, "image/png");
+    const coverImage = `/api/blog/covers/${fileId}`;
 
     const created = await MaitriiBlogPost.create({
       title: post.title,

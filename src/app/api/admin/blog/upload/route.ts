@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/adminAuth";
 import { dbConnect } from "@/lib/mongodb";
 import MaitriiBlogImage from "@/models/MaitriiBlogImage";
+import { getCoverBucket } from "@/lib/blogCoverGridfs";
 
 export const runtime = "nodejs";
 
@@ -33,6 +34,27 @@ export async function POST(req: NextRequest) {
 
   await dbConnect();
   const buffer = Buffer.from(await file.arrayBuffer());
+
+  // Cover images (BlogPostForm's "Replace image") go to GridFS; inline
+  // Tiptap content images (this route's other caller) keep the existing
+  // Buffer-in-document MaitriiBlogImage path — no need to touch a flow
+  // that already works and wasn't asked to change.
+  const type = formData.get("type");
+  if (type === "cover") {
+    const bucket = getCoverBucket();
+    // mongodb driver v7 dropped the top-level `contentType` GridFS field —
+    // it lives in `metadata` now, read back the same way in the GET route.
+    const uploadStream = bucket.openUploadStream(file.name.slice(0, 200), {
+      metadata: { contentType: file.type },
+    });
+    await new Promise<void>((resolve, reject) => {
+      uploadStream.on("finish", () => resolve());
+      uploadStream.on("error", reject);
+      uploadStream.end(buffer);
+    });
+    return NextResponse.json({ ok: true, url: `/api/blog/covers/${uploadStream.id}` });
+  }
+
   const image = await MaitriiBlogImage.create({
     data: buffer,
     contentType: file.type,
