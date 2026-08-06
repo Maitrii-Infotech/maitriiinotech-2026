@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ImagePlus } from "lucide-react";
 import { slugify } from "@/lib/slugify";
+import { uploadBlogImage } from "@/lib/uploadBlogImage";
 import TiptapEditor from "./TiptapEditor";
 
 export type BlogPostInitial = {
@@ -44,6 +45,7 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
   const [content, setContent] = useState(initialPost?.content || "");
   const [coverImage, setCoverImage] = useState(initialPost?.coverImage || "");
   const [coverUploading, setCoverUploading] = useState(false);
+  const [coverProgress, setCoverProgress] = useState("");
   const [category, setCategory] = useState(initialPost?.category || "");
   const [tagsInput, setTagsInput] = useState((initialPost?.tags || []).join(", "));
   const [keywordsInput, setKeywordsInput] = useState((initialPost?.keywords || []).join(", "));
@@ -84,15 +86,18 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
 
   const handleCoverUpload = async (file: File) => {
     setCoverUploading(true);
+    setCoverProgress("");
+    setError("");
     try {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("type", "cover");
-      const res = await fetch("/api/admin/blog/upload", { method: "POST", body: formData });
-      const data = await res.json();
-      if (data.ok) setCoverImage(data.url);
+      const result = await uploadBlogImage(file, {
+        type: "cover",
+        onProgress: setCoverProgress,
+      });
+      if (result.ok) setCoverImage(result.url);
+      else setError(result.error);
     } finally {
       setCoverUploading(false);
+      setCoverProgress("");
     }
   };
 
@@ -264,7 +269,11 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
               className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-maitrii-navy/20 px-3 py-2.5 font-mono text-xs uppercase tracking-wide text-maitrii-navy/60 transition-colors hover:border-maitrii-red hover:text-maitrii-red disabled:opacity-50"
             >
               <ImagePlus size={14} strokeWidth={2} />
-              {coverUploading ? "Uploading…" : coverImage ? "Replace image" : "Upload image"}
+              {coverUploading
+                ? coverProgress || "Uploading…"
+                : coverImage
+                  ? "Replace image"
+                  : "Upload image"}
             </button>
             <input
               ref={coverInputRef}
@@ -416,7 +425,7 @@ export default function BlogPostForm({ initialPost }: { initialPost?: BlogPostIn
           className="rounded-full bg-gradient-coral px-5 py-2.5 font-mono text-xs uppercase tracking-wide text-white disabled:opacity-60"
         >
           {coverUploading
-            ? "Uploading cover…"
+            ? coverProgress || "Uploading cover…"
             : submitting
               ? submitProgress || "Saving…"
               : status === "published"
