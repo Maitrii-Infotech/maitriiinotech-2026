@@ -17,7 +17,13 @@ const NAV_ITEMS = [
   {
     label: "Products",
     href: "/product",
-    children: PRODUCTS.map((p) => ({ label: p.name, href: `/product/${p.slug}` })),
+    // LeafSense AI is a confidential-client case study reachable from its
+    // portfolio card ("View Case Study"), not a shipped product to promote
+    // in primary nav — excluded here, but the page itself stays live.
+    children: PRODUCTS.filter((p) => p.slug !== "leafsense").map((p) => ({
+      label: p.name,
+      href: `/product/${p.slug}`,
+    })),
   },
   { label: "Team", href: "/team" },
   { label: "Portfolio", href: "/portfolio" },

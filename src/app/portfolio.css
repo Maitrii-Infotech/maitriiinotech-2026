@@ -2695,6 +2695,16 @@
     box-shadow: 0 12px 28px rgba(230, 55, 70, 0.45);
   }
 
+  .ai-cta-btn:disabled {
+    opacity: 0.5;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .ai-cta-btn:disabled:hover {
+    transform: none;
+  }
+
   .ai-cta-btn-icon {
     width: 1.1em;
     height: 1.1em;

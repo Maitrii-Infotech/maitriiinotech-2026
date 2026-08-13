@@ -70,7 +70,12 @@ const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] 
   },
   {
     title: "Products",
-    links: PRODUCTS.map((p) => ({ label: p.name, href: `/product/${p.slug}` })),
+    // LeafSense AI is a confidential-client case study, not a shipped
+    // product — kept out of every "our products" listing (nav, /product, footer).
+    links: PRODUCTS.filter((p) => p.slug !== "leafsense").map((p) => ({
+      label: p.name,
+      href: `/product/${p.slug}`,
+    })),
   },
   {
     title: "Resources",

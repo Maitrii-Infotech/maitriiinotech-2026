@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { X } from "lucide-react";
+import { X, Send } from "lucide-react";
 import type { JobPosting } from "@/data/careers";
 
 const EMPTY_FORM = { name: "", email: "", phone: "", message: "" };
@@ -76,8 +76,14 @@ export default function CareersApplyModal({
               Thanks for applying to <strong>{job.title}</strong>. We&apos;ll get
               back to you within a few days.
             </p>
-            <button className="contact-form-submit" onClick={onClose}>
-              Close
+            <button
+              className="cta-consult cta-consult--hero contact-form-submit"
+              onClick={onClose}
+            >
+              <span className="cta-consult-roll">
+                <span>Close</span>
+                <span aria-hidden>Close</span>
+              </span>
             </button>
           </div>
         ) : (
@@ -149,8 +155,16 @@ export default function CareersApplyModal({
                 />
               </div>
 
-              <button className="contact-form-submit" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Sending..." : "Submit Application"}
+              <button
+                className="cta-consult cta-consult--hero contact-form-submit"
+                type="submit"
+                disabled={isSubmitting}
+              >
+                <span className="cta-consult-roll">
+                  <span>{isSubmitting ? "Sending..." : "Submit Application"}</span>
+                  <span aria-hidden>{isSubmitting ? "Sending..." : "Submit Application"}</span>
+                </span>
+                {!isSubmitting && <Send className="contact-form-submit-icon" />}
               </button>
 
               <div className={`contact-form-error${errorMsg ? " show" : ""}`}>

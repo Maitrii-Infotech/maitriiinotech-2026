@@ -9,13 +9,21 @@ import CareersApplyModal from "@/components/CareersApplyModal";
 export default function CareersPositions() {
   const [jobs, setJobs] = useState<JobPosting[]>([]);
   const [applyingTo, setApplyingTo] = useState<JobPosting | null>(null);
+  // When the DB is unreachable, /api/careers/jobs falls back to static
+  // listings with fake ids (e.g. "default-0") so the page still renders —
+  // but /api/careers/apply requires a real Mongo ObjectId, so applying
+  // against a degraded listing would always fail. Disable Apply instead of
+  // silently losing applications.
+  const [degraded, setDegraded] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     fetch("/api/careers/jobs")
       .then((res) => res.json())
       .then((data) => {
-        if (!cancelled && data.ok) setJobs(data.jobs);
+        if (cancelled || !data.ok) return;
+        setJobs(data.jobs);
+        setDegraded(Boolean(data.degraded));
       })
       .catch(() => {});
     return () => {
@@ -52,9 +60,11 @@ export default function CareersPositions() {
             <button
               className="ai-cta-btn careers-job-apply"
               onClick={() => setApplyingTo(job)}
+              disabled={degraded}
+              title={degraded ? "Applications are temporarily unavailable — please check back shortly" : undefined}
             >
-              Apply Now
-              <ArrowRight className="ai-cta-btn-icon" />
+              {degraded ? "Temporarily Unavailable" : "Apply Now"}
+              {!degraded && <ArrowRight className="ai-cta-btn-icon" />}
             </button>
           </div>
         ))}
